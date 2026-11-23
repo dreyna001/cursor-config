@@ -30,6 +30,15 @@
 - Record the actual command, source/build or installed-artifact identity, test environment and real versus doubled dependencies, collected/executed tests, failures, skips/xfails, retries, and relevant result artifacts. Report collection errors, all-skipped runs, and unavailable checks explicitly; do not present them as successful verification. Follow the repository's local/CI policy rather than enabling automation or live services merely to satisfy a checklist.
 - Keep tests that protect meaningful behavior. Consolidate or remove obsolete/redundant tests only after identifying the protected contract and showing where equivalent or stronger coverage remains. Do not remove a test solely because it is small, agent-written, or inconvenient; avoid accumulating trivial tests that mirror implementation details.
 
+## Concurrent user workflows
+
+Include overlapping user activity when in-depth testing covers a multi-user product.
+
+- Reuse product runners and test data. Run a serial baseline, then exercise critical normal workflows concurrently with independent sessions and authorized test identities. Use the product's expected workload and an agreed ceiling. Cover overlapping actions such as sign-in, navigation, saves, uploads, previews, or background jobs as applicable. Where users can act on the same record, verify the expected conflict or reconciliation. Where sessions should be isolated, reload in a fresh session and verify access and durable outcomes.
+- Where users share egress through NAT or a proxy, include simultaneous cold browser loads and normal navigation through that deployment's actual ingress. Confirm which client identity the limiter keys on. Capture required-asset and API responses, especially unexpected HTTP 429s, plus browser failures, visible behavior, recovery, and timings against the product's criteria. Keep production protections active. Use isolated fixtures and stop at the agreed workload or customer-impact threshold. Stress tests require separate scope.
+- In local regression, exercise applicable contention with isolated dependencies. For live qualification, use the deployed artifact and real ingress and dependencies. Cover at least one authorized on-premises deployment and one authorized cloud deployment when both models are supported and in scope. Track each target independently. Local packaging, mocks, and sequential runs provide separate evidence.
+- Record the target, revision or artifact, test roles, shared egress and cache conditions, workload, and pass criteria alongside the results. Record failed or unavailable checks and the next action in the project's existing backlog. Limit remediation to the user's authorized scope.
+
 ## Diagnosing intermittent tests
 
 Preserve the first failure and its evidence. Run a bounded, repeated selection of the affected tests in isolation with automatic retries disabled when the runner supports it. Compare with the original execution conditions if timing, ordering, or shared state may matter. Report a pass on retry as flaky and retain the earlier failure when reporting subsequent results.
