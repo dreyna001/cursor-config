@@ -25,6 +25,8 @@ For a request to run required, thorough, or in-depth testing, read the app's ver
 
 For multi-user products, run [concurrent user workflows](../engineering-guidance/references/correctness-and-testing.md#concurrent-user-workflows) in applicable local and live checks. When both on-premises and cloud paths are in scope, qualify at least one authorized deployed instance of each. Record unavailable or failed cases in the existing verification records and backlog.
 
+Include the [production capacity assessment](../engineering-guidance/references/correctness-and-testing.md#production-capacity-assessment) in the multi-user test report. When testing is limited to one dev instance, use its results and the deployment configuration to estimate production needs. Keep deployment qualification open where live evidence is missing.
+
 Include a short exploratory pass through normal entry points alongside the scripted checks. Pick a few high-risk interactions in the affected or adjacent workflow, such as concurrent edits, back navigation, or retry after interruption. Use controlled test data and record reproducible steps, expected behavior, and actual results for unexpected outcomes.
 
 Inspect [browser runtime diagnostics](../react/references/playwright-production.md#browser-runtime-diagnostics) even on visually successful browser journeys. Apply [intermittent test diagnosis](../engineering-guidance/references/correctness-and-testing.md#diagnosing-intermittent-tests) when a result is unstable. For live rollout testing, [repeat a user journey during the observation window](#user-journey-during-rollout).

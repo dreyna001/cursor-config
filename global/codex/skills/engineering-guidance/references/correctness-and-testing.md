@@ -39,6 +39,12 @@ Include overlapping user activity when in-depth testing covers a multi-user prod
 - In local regression, exercise applicable contention with isolated dependencies. For live qualification, use the deployed artifact and real ingress and dependencies. Cover at least one authorized on-premises deployment and one authorized cloud deployment when both models are supported and in scope. Track each target independently. Local packaging, mocks, and sequential runs provide separate evidence.
 - Record the target, revision or artifact, test roles, shared egress and cache conditions, workload, and pass criteria alongside the results. Record failed or unavailable checks and the next action in the project's existing backlog. Limit remediation to the user's authorized scope.
 
+### Production capacity assessment
+
+- When scope is limited to one local dev instance, run the bounded concurrent workload there. Record the resources allocated to the tested services, concurrent users and actions, response times and failures, and available measurements of CPU, memory, disk I/O, database pressure, and queue depth and wait time. Record dependency quotas or test doubles that limit what the results show.
+- Compare the measured workload with expected production use and the actual deployment configuration. Report estimated cloud compute by service, replica counts, and managed database and storage needs. Report estimated on-premises vCPU or cores, RAM, storage capacity and I/O, and any separate database or worker needs. Give assumptions and evidence gaps for each supported model. A local run informs the estimates. Live qualification requires evidence from the deployed path.
+- Identify whether existing code and infrastructure can support the expected workload and where changes are needed. Evaluate ingress quotas, database contention, and existing queue and worker capacity before proposing additions. Record evidence-backed code or stack gaps and a verification step in the project backlog. Remediate only when authorized.
+
 ## Diagnosing intermittent tests
 
 Preserve the first failure and its evidence. Run a bounded, repeated selection of the affected tests in isolation with automatic retries disabled when the runner supports it. Compare with the original execution conditions if timing, ordering, or shared state may matter. Report a pass on retry as flaky and retain the earlier failure when reporting subsequent results.

@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Global Operating Baseline
 
-For required, thorough, or in-depth testing, follow the project's verification and release acceptance rules. Include [concurrent user workflows](../skills/cursor-rules/references/correctness-and-testing.md#concurrent-user-workflows) in local regression and authorized live qualification for multi-user products.
+For required, thorough, or in-depth testing, follow the project's verification and release acceptance rules. For multi-user products, include [concurrent user workflows](../skills/cursor-rules/references/correctness-and-testing.md#concurrent-user-workflows) in local regression and authorized live qualification. Include the [production capacity assessment](../skills/cursor-rules/references/correctness-and-testing.md#production-capacity-assessment) in the test report.
 
 For UI/UX work, start at the permanent local baseline:
 `$HOME/.agents/ui-baseline/README.md` (Windows:
