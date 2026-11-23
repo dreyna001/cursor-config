@@ -1,6 +1,6 @@
 # Suite Vocabulary and Object Model
 
-Version: 1.0.0 | Agreed: 2026-10-19
+Version: 1.1.0 | Agreed: 2026-11-20
 
 This is the shared product-language contract for the three workspaces. Identical
 copies live at `docs/suite-vocabulary-and-object-model.md` in
@@ -114,6 +114,10 @@ Use **Create**, **Save draft**, **Run**, **Cancel**, **Review**, **Approve**,
 **Finalize**, **Export**, and **Archive** where the actual behavior matches.
 Do not substitute Archive for Delete or Finalize for Export.
 
+- **Can edit** and **Read-only**: the current user's effective access to the
+  named object. Present them as noninteractive text labels where access can vary.
+- **Save draft**: persist edits to a draft. Add the next action when the user is
+  authorizing both outcomes, as in **Save draft and continue**.
 - **Review**: examine content or a proposed action. State what is reviewed.
 - **Approve**: authorize a defined action or accept a specific result/version.
   Name the object: Approve plan, Approve SSP. Preserve permission and scope gates.
@@ -123,6 +127,9 @@ Do not substitute Archive for Delete or Finalize for Export.
   Completed, Failed, or Cancelled, only where supported.
 - **Review status**: disposition of a particular review, such as Draft,
   Awaiting review, Approved, or Rejected, only where supported.
+- **Ready for review**: saved content meets the applicable readiness criteria.
+  Use this label where that state exists. Keep any actual submission or approval
+  as its own action and state.
 - **Severity**: assessed impact or seriousness.
 - **Priority**: urgency or ordering of work.
 - **Confidence**: certainty of an assessment, with its basis identified. Model

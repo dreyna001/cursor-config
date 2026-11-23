@@ -1,6 +1,6 @@
 # Suite Workspace UI Standard
 
-Version: **1.15.0** (2026-10-24). Shared by ATO Workspace, Threat Hunt Workspace,
+Version: **1.16.0** (2026-11-20). Guidance update. Shared by ATO Workspace, Threat Hunt Workspace,
 and Incident Response Workspace, including its four deployment variants.
 
 ## Start here: the UI/UX index
@@ -19,6 +19,8 @@ source of shared rules.
   without importing prototype behavior or replacing an established stack.
 - [Workspace section surfaces](#workspace-section-surfaces): flat nested sections,
   notices and tabs while preserving the shared palette.
+- [ATO reference patterns](#ato-reference-patterns): shared defaults for object
+  headers, access and workflow states, and recovery near the task.
 - [Interaction and accessibility](#interaction-and-accessibility): keyboard,
   dialogs, feedback states, control contrast and scrolling checks.
 - [Workflow and popup regression coverage](#workflow-and-popup-regression-coverage): failure paths, dialog names and constrained desktop actions.
@@ -29,15 +31,10 @@ source of shared rules.
   and [sidebar geometry](#shared-sidebar-geometry-and-interaction): normative shared rules.
 - [Preservation and palette](#preservation-boundaries-and-shared-palette): the
   current login, account, typography, color and component boundaries.
-- [Visual companion](https://github.com/dreyna001/ai-enabled-threathunting/blob/main/design-previews/20261018/unified/visual-reference.html):
-  generated HTML examples, embedded contract and exportable reference assets.
 - [Vocabulary and object model](suite-vocabulary-and-object-model.md): shared
   names and the distinctions between app-specific states and domain objects.
-- Local exceptions and terminology mappings:
-  [Hunt](https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-terminology-audit.md),
-  [ATO](https://github.com/dreyna001/ai-enabled-ato/blob/main/docs/suite-terminology-audit.md),
-  [Incident Response](https://github.com/dreyna001/llm_notable_analysis/blob/main/docs/suite-terminology-audit.md).
-- [ATO theme mapping](https://github.com/dreyna001/ai-enabled-ato/blob/main/docs/PORTAL_THEME.md):
+- Local terminology exceptions are recorded in each app repository.
+- [ATO theme mapping](https://github.com/dreyna001/ai-enabled-ato/blob/main/brand/README.md#application-styling):
   product-specific token meanings and preservation boundaries, not another palette specification.
 - [Hunt report guidance](https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/threat-hunt-reporting-guidance.md):
   report content and export-specific requirements; do not replace them with screen UI rules.
@@ -46,8 +43,6 @@ source of shared rules.
   implementation and release checks for this contract.
 - [Maintenance and verification](#keeping-one-baseline): release copies,
   generated templates, browser checks and local/CI qualification boundaries.
-- [Reconciliation record](#reconciliation-record--2026-10-23): resolved conflicts
-  and why older template/theme instructions no longer override this version.
 
 ## Skill and rule routing
 
@@ -79,16 +74,12 @@ Order of precedence:
 1. Explicit user/customer requirements and the destination app's intended
    behavior, permissions, accessibility needs and domain meaning.
 2. This versioned baseline for shared appearance and approved shared UI roles.
-3. The [unified HTML visual companion](https://github.com/dreyna001/ai-enabled-threathunting/blob/main/design-previews/20261018/unified/visual-reference.html)
-   in the canonical repository, illustrating the same baseline. Its sample
-   layout, synthetic content and prototype interactions are not product features.
-4. App theme notes, general skills and older previews. They must link here and
-   cannot silently override the current baseline.
+3. App theme notes and general skills. They must link here and cannot silently
+   override the current baseline.
 
-The visual companion links back here and embeds this document's current text.
-The personal React/Development Stack skills route through the adaptation guide,
-which links to this authority. The companion and its current distributed copies
-are generated artifacts. Preserve dated historical prototypes and release evidence.
+The React/Development Stack guidance routes through the adaptation guide,
+which links to this authority. The application and its current shared stylesheet
+provide the maintained visual implementation.
 
 Shared appearance does not require identical pages, navigation structures,
 component compositions, table density, specialized inspectors or workflow order.
@@ -100,8 +91,7 @@ does not authorize a functional change or a deployment.
 
 ## Visual adaptation
 
-The October 18, 2026 unified Threat Hunting HTML and ATO comparisons established
-the suite's visual direction. The selected source-inspector pattern B means
+This standard and the shared stylesheet define the suite's visual direction. The selected source-inspector pattern B means
 compact source fields, visible citation/context, optional technical detail and
 an Open source action. It is one reusable pattern, not a mandatory page layout.
 Retain document/PDF/image viewers, long editors, comparison desks, structured
@@ -109,14 +99,49 @@ pickers, bulk actions and upload progress wherever the app needs them.
 
 Use the shared suite React/Radix component source and the destination's established
 Tailwind and icon integration.
-Native HTML and Phosphor assets in the companion are examples, not replacement
-dependencies. Translate semantic roles: the companion's accent token is a primary
-action, while an app's accent token may be a hover fill. Scope screen CSS; do not
+Translate semantic roles between existing application components deliberately. Scope screen CSS; do not
 paste prototype print rules over application exports. Keep full original evidence,
 precise citations, paging, approval boundaries and genuine loading/error states.
 Never invent scores, health checks, identities or service capabilities to match
 the sample. The [suite vocabulary](suite-vocabulary-and-object-model.md) owns
 terminology and domain distinctions; wording skills support that contract.
+
+## ATO reference patterns
+
+Use ATO's SSP workspace as the design reference when comparing equivalent
+workspace behaviors across the suite. Apply these defaults to new work and scoped
+alignment reviews. Keep Threat Hunting's investigation views, timeline and source
+inspector, and Incident Response's case queue, case detail and case-scoped
+assistant where those layouts support their workflows.
+
+- **Lead with the object.** Use the current object's name as the page title when
+  a view is scoped to one system, hunt, report or case. Put identifiers, type and
+  secondary metadata in supporting text when they help identify the object.
+  Use spacing, aligned headings and dividers to organize ordinary detail
+  sections on the workspace canvas. Use distinct surfaces for independent tools,
+  popups and notices that need visual separation.
+- **Give access, status and actions distinct roles.** When edit access can vary
+  on the visible object, put a small **Can edit** or **Read-only** badge beside
+  its title. Use text for the distinction and keep the object name in the title.
+  Show saved document or workflow state separately, such as **SSP status: Ready
+  for review**. Reserve action labels for controls with real outcomes. Use
+  **Save draft**, **Review report**, and **Finalize report** where those
+  actions exist, and name the affected object when the scope is unclear.
+- **Keep results and recovery near the task.** Put results immediately below
+  their filters in the same reading order. Expanded neighboring inspectors
+  should leave the results anchored near those filters. Distinguish an empty
+  collection, zero matches, a pending request and a failed request. Offer the
+  supported next action near the state, such as **Upload evidence** for an
+  authorized editor, **Clear filters** for an empty result set or **Retry
+  loading assessment** for a failed load. Preserve entered filters or drafts
+  through retries as the workflow allows. Restore focus to the affected control
+  or region if an action removes its trigger.
+
+For a desktop alignment review, check an editable and a read-only equivalent
+where available, one saved workflow state, an empty result or recoverable error,
+and a long selection in any adjacent inspector. Verify that interactive controls
+have accessible names and state feedback. Record roles, routes, states, and
+workflow-specific differences using the interaction and workflow checks below.
 
 ## Workspace section surfaces
 
@@ -204,8 +229,8 @@ dialog naming/focus/restoration, delayed failure/retry, duplicate submissions,
 constrained desktop fit, popup keyboard behavior, tabs and reduced motion.
 It uses simulated requests; also run the actual app workflow/role coverage below.
 Fixtures are test assets, not product routes or a production component explorer.
-The current [verification record](suite-foundation-verification.md) identifies
-actual browser/role/state coverage and the synthetic versus live boundaries.
+Record actual browser, role, route and state results with the applicable release
+acceptance, including whether the evidence is synthetic or live.
 
 Shared component source parity does **not** prove every product screen looks or behaves identically. The shared foundation contract below now owns routing, transport, state, form and validation parity, with domain-specific adapters preserving each product's semantics.
 
@@ -273,7 +298,7 @@ optional inputs to development-time drift checks, never application dependencies
   evidence preservation and rejection paths. Backend validation remains
   authoritative. Generated browser modules contain schemas only, excluding unused Zodios/Axios
   clients. Keep the checked-in schemas-only template in `generate:api`.
-  Zod stays on 3 while the installed generator requires it; Python 3.12 versus 3.14 does not create this hold.
+  Zod stays on 3 where the installed generator requires it. The hold is independent of the backend Python version.
 
 `suite-foundation-adapters.json` in each repository records the intentional product
 boundaries. Equivalent generic mechanisms must not fork. Change the canonical
@@ -285,7 +310,8 @@ Adding a state, form, query or HTTP framework requires a recorded decision and
 an update to the reviewed-package contract; it is not a silent app-local choice.
 Run `npm run test:foundation` in each frontend for its own standalone fixture;
 then run the product workflow and component checks. Record actual browser, role,
-route and state coverage in [the foundation verification record](suite-foundation-verification.md).
+route and state results with the applicable release acceptance, including
+whether the evidence is synthetic or live.
 
 
 ### Fast feedback and release qualification
@@ -328,7 +354,7 @@ errors. Keep per-app identity, permissions, revisions and deploy independence.
 
 ## Foundation decision review
 
-See the [current decision review and follow-up limits](suite-foundation-architecture-review.md) for the 1.14 candidate.
+See the [foundation contract](suite-foundation-contract.json) for current requirements.
 
 An aligned implementation is a reviewed default, not proof of optimality. When
 asked to standardize, review or materially replace a foundation, compare the
@@ -380,7 +406,9 @@ in [the frontend stack contract](suite-frontend-stack.json). The contract and
 the package manifests/lockfiles are released together. A newest-version lookup
 does not by itself qualify a release; upgrades must pass the checks below.
 
-The stable target verified against publisher metadata on **2026-10-24** is:
+The versions below describe the shared release verified on **2026-10-24**.
+Use the [stack contract](suite-frontend-stack.json) and the app's pinned
+manifests for current versions and app-specific upgrade candidates.
 
 - Node.js **24.22.1 LTS**, npm **11.19.1**; Node 26 is Current, not the selected LTS.
 - React and React DOM **19.3.1**, with matching React 19 type packages.
@@ -408,17 +436,17 @@ native dialogs, layout density, exports and customer identity providers intact.
 
 ### Python is a separate compatibility axis
 
-The suite's intended backend direction is **Python 3.14**. A backend may remain
-on its declared, verified Python 3.12 runtime while its frontend is upgraded.
-Browser libraries execute in JavaScript, and Vite/TypeScript execute under Node;
-Python 3.12 alone is not a reason to lower React, Router, Tailwind or Vite versions.
+Each backend follows its declared and qualified Python runtime. Browser
+libraries execute in JavaScript, and Vite/TypeScript execute under Node.
+Qualify frontend versions on their own runtime and review any generator or
+packaging dependency on Python explicitly.
 Node build stages and Python service stages remain separate. Do not change a
 backend runtime or cloud deployment merely to satisfy a frontend version target.
 
 A real coupling can exist in API/schema generation, Python browser-test bindings,
 offline installers, build scripts, native wheels, or hosting packages. Record the
 exact package, affected app/variant, tested version, concrete failing boundary,
-temporary pin, and removal condition. If Python 3.14 resolves that boundary,
+temporary pin, and removal condition. If a Python upgrade resolves that boundary,
 make the frontend recheck a named acceptance item of that app's Python migration.
 Recheck required SDKs, schema/client generation, browser tests and packaged static
 assets when either runtime changes. Use the target runtime's actual dependency
@@ -786,7 +814,7 @@ Existing shared typography, palette, account, sidebar and motion rules remain in
 ## Scope and maintenance
 
 The versioned `src/suite-workspace.css` is identical across all six frontend
-builds; copy deliberate shared changes together. The visual companion and adaptation guide point to this baseline.
+builds; copy deliberate shared changes together. The adaptation guide points to this baseline.
 Explicit customer branding, accessibility/localization requirements and measured
 workflow needs may justify a documented exception. Logo artwork, print/PDF sizing,
 and authored document typography have their own contracts; preserve complete
@@ -874,7 +902,7 @@ An approved shared UI change is incomplete until these are synchronized:
 1. Update the versioned suite baseline and shared stylesheet together where the
    approved change affects their contract; keep the same released version across
    Threat Hunting, ATO and all four Incident Response frontends.
-2. Regenerate the HTML companion and update the three app release copies,
+2. Update the three app release copies,
    terminology/theme exceptions and supporting references affected by the change.
    Preserve newer approved login/account flows, spacing, typography, colors,
    layouts, features and application-specific behavior.
@@ -902,10 +930,7 @@ shared rule. These instructions do not grant new deployment or merge permission.
 
 Edit this canonical document, the shared component source/manifest and canonical `frontend/src/suite-workspace.css`
 together when a shared rule changes. Bump both versions, publish identical
-released copies to the other five frontends and two repositories, and regenerate
-the visual companion with `python3 design-previews/20261018/unified/build-visual-reference.py`.
-Copy that generated companion to the current ATO reference and installed personal
-template. The adaptation guide and skills contain routing/scope guidance, not
+released copies to the other five frontends and two repositories. The adaptation guide and skills contain routing/scope guidance, not
 parallel numeric specifications. App theme documents record mappings/exceptions
 and link here rather than repeating the palette, font scale or sidebar geometry.
 
@@ -915,62 +940,7 @@ check proves source consistency, not usability: also run the existing rendered
 suite checks and app workflow regressions described above. Preserve root text-size behavior and specialized layout constraints. Default
 component geometry follows the approved shared component contract.
 
-## Reconciliation record — 2026-10-23
-
-- The HTML embedded an older adaptation text while the installed adaptation
-  guide and suite document had advanced independently. The versioned suite
-  document now owns the rules; the HTML is generated with its text and backlink.
-- Earlier ATO notes specified a 208px sidebar and Roboto Mono. The later approved
-  256px sidebar and shared typography above take precedence for screen UI.
-  Authored documents and exports retain their separate requirements.
-- Old template navigation used 18px icons and different spacing/selection colors.
-  The approved v1.3.0 sidebar/account rules above remain unchanged.
-- Equivalent action primitives have some app-specific decoration. v1.4.0
-  preserves their latest approved implementations instead of restoring older
-  template values; future alignment must be supported by rendered evidence.
-- Legacy claims that the HTML alone is the source of truth are superseded by
-  the authority order above. Historical snapshots describe their original release.
-
-## Form and palette alignment — 2026-10-23
-
-The cross-app visual comparison found 12/13/14px form values and an unselected
-New Hunt parent destination. Version 1.5 makes the form-value/label/compact-action
-roles explicit, keeps the current layout and action density, and selects the
-existing Hunts destination during creation. The already-matching page, surface,
-heading and text palette now references the same shared tokens. Existing app
-workflows, contextual surfaces, statuses, account and login behavior are preserved.
-
-## Shared text-role alignment — 2026-10-23
-
-Version 1.6 removes browser-default placeholder gray and aligns ordinary label
-color/weight across the six independent frontends. It preserves text content,
-control geometry, app workflows, identity handling and contextual status colors.
-The ATO creation-page title noted in the follow-up audit is a separate unresolved
-page-title mapping issue; this release does not silently redefine that role.
-
-## Patch correction — v1.6.1
-
-ATO’s creation page now uses its existing 28px page-title role instead of the
-18px card-title role. This corrects the mapping only; no shared color, font,
-spacing, layout, form behavior or other app presentation is changed.
-
-## Interaction parity correction — v1.8.0
-
-The October 24 broader audit reproduced IR dialog focus escape, incomplete
-loading/error announcements, stale IR skeleton column labels/order, insufficient
-neutral field-boundary contrast, missing IR bypass links and ATO standalone
-page-state title mappings. Version 1.8 corrects those six gaps and adds the
-interaction/accessibility check contract above. Existing layouts, authentication,
-workflow guards, decorative palette and motion standards remain in place.
-
-## Desktop accessibility correction — v1.9.0
-
-The desktop-only follow-up reproduced obstructed 400% reflow, IR chat waiting/error
-announcement gaps, missing reply-completion cues and ATO required-field semantics.
-This release corrects them in the five in-scope frontends and makes their validation
-explicit. Normal desktop layouts and all workflow/domain guards are preserved.
-
-## Flat workspace sections — v1.15.0
+## Flat workspace sections
 
 ATO System Setup uses the existing page canvas for its nested section and section
 tabs. The change removes only decorative section and tab fills and the section's

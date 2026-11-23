@@ -30,6 +30,10 @@
 - Record the actual command, source/build or installed-artifact identity, test environment and real versus doubled dependencies, collected/executed tests, failures, skips/xfails, retries, and relevant result artifacts. Report collection errors, all-skipped runs, and unavailable checks explicitly; do not present them as successful verification. Follow the repository's local/CI policy rather than enabling automation or live services merely to satisfy a checklist.
 - Keep tests that protect meaningful behavior. Consolidate or remove obsolete/redundant tests only after identifying the protected contract and showing where equivalent or stronger coverage remains. Do not remove a test solely because it is small, agent-written, or inconvenient; avoid accumulating trivial tests that mirror implementation details.
 
+## Diagnosing intermittent tests
+
+Preserve the first failure and its evidence. Run a bounded, repeated selection of the affected tests in isolation with automatic retries disabled when the runner supports it. Compare with the original execution conditions if timing, ordering, or shared state may matter. Report a pass on retry as flaky and retain the earlier failure when reporting subsequent results.
+
 ## Implicit state machines
 
 Apply when investigating workflow bugs or changing stateful behavior. Identify states, events, transition guards, side effects, and the authoritative state owner before editing. Include persisted state and async completions as well as UI flags.
