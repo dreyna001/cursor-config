@@ -42,6 +42,33 @@ notice treatment and independent control or panel surfaces.
 - Keep persistent context compact: show the current object or system, its relevant status, and the action needed to orient the user. Put detailed profile, version, or update metadata in a suitable overview or detail area rather than repeating it in the persistent header.
 - Choose widths for the content. Keep dense lists and detail forms readable instead of stretching them across an unnecessarily wide workspace. At narrow widths, let related regions stack and keep navigation and actions reachable.
 
+## Desktop browser QA
+
+- Use existing Playwright checks and fixtures for affected routes, roles, and
+  workflows. For a whole-app UI pass, cover each main screen and critical user
+  journey in the requested scope. Use the central baseline's desktop viewport
+  and native browser zoom matrix for applicable reflow and popup checks. Verify
+  keyboard access, visible focus, control states, text and essential control
+  contrast, and dismissal and focus return according to the component's guards.
+- Exercise applicable empty, loading, error, and populated states. Include long
+  labels, names and emails, missing avatars and null fields where the product
+  supports them. Use representative large lists or queues, such as 1,000+ rows
+  where realistic, and verify the applicable scrolling, filtering or paging flow.
+- Exercise relevant delayed responses, mid-action failures, repeated submits,
+  and retries. Verify accessible pending feedback for user-visible waits, stable
+  control placement during loading, preserved input, and the expected number of
+  requests and saved effects. Check when and where the error appears, whether it
+  explains the failure and next action, and when it clears. Inspect page
+  exceptions, console errors, and relevant request failures.
+  Report unexpected diagnostics and verify the intended outcome of injected failures.
+- For performance-sensitive journeys, run a controlled stress pass when relevant.
+  Slow 3G and 4× CPU throttling are example settings where supported. Record the
+  browser and throttle settings and check that controls, feedback, and recovery
+  remain usable. Use deterministic request delays and failures for regression assertions.
+- Check rendered copy and production-facing content. Replace vague claims with
+  specific wording and remove accidental demo data. Use established design tokens
+  for equivalent roles. Evaluate decorative effects within the approved visual scope.
+
 ## Informational hints
 
 Informational field help, tooltips and info-icon hints must open on pointer hover

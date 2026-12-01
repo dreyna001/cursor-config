@@ -63,6 +63,9 @@ Do not use for ordinary chat, unrelated security review, or authority decisions.
   belong in advanced inspection. Keep consequential coverage gaps visible.
 - In an existing chat-led workflow, keep the authorized conversation central and
   let it open supporting evidence/document views with the same object/version.
+  Let analysts request additional context in chat. Check candidate sources for
+  authorized scope, provenance, and relevance before using them as evidence.
+  Show which sources informed the answer and explain material gaps or conflicts.
   Keep consequential approvals explicit and server-enforced; opening a view or
   chatting is not approval. Preserve direct navigation and app-specific gates.
 - Continue conversations with the same authorized object and source versions.
