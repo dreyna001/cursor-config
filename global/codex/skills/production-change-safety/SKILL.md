@@ -23,6 +23,12 @@ For a request to run required, thorough, or in-depth testing, read the app's ver
 1. **Local regression.** Exercise rendered behavior and accessibility, API and middleware contracts, allowed and denied actions and their persisted effects, queue and database durability, migration and restore, deterministic model replay and evidence checks, IaC assertions, packaged startup, and representative performance. Use isolated real dependencies when their behavior is under test. See [correctness and testing](../engineering-guidance/references/correctness-and-testing.md#test-selection-and-trustworthy-evidence).
 2. **Live operational qualification.** Use the deployed artifact and real integration paths. Check actual identity and permissions, in-flight work across independent service and database restarts, backup restoration, integration degradation, operator alerts, workloads, and rollout and rollback as applicable. Use an authorized target and isolate interruption and recovery drills from customer traffic. A broad testing request does not authorize provisioning, disruptive operations on shared or production systems, or new external access. Continue independent checks when a target, dependency, or authorization is missing.
 
+When long-running work depends on a user's continuing authorization, revoke
+the relevant permission while work is in flight on an authorized isolated
+target. Verify that committed checkpoints remain intact, subsequent
+unauthorized effects stop even on retry, and the interface reflects the
+user's remaining access. Exercise session refresh if it applies the change.
+
 For multi-user products, run [concurrent user workflows](../engineering-guidance/references/correctness-and-testing.md#concurrent-user-workflows) in applicable local and live checks. When both on-premises and cloud paths are in scope, qualify at least one authorized deployed instance of each. Record unavailable or failed cases in the existing verification records and backlog.
 
 Include the [production capacity assessment](../engineering-guidance/references/correctness-and-testing.md#production-capacity-assessment) in the multi-user test report. When testing is limited to one dev instance, use its results and the deployment configuration to estimate production needs. Keep deployment qualification open where live evidence is missing.
@@ -54,3 +60,9 @@ For customer-visible changes, prepare [customer release notes](references/custom
 ### User journey during rollout
 
 When live rollout verification is in scope, run a small approved user journey against the serving release before the change. Repeat the same journey several times during the agreed post-rollout observation window using comparable inputs. Record each run's outcome, unexpected errors, and elapsed time. Compare with the prior release and the rollout thresholds. If the baseline is unavailable, record the gap and continue authorized post-rollout checks.
+
+For web releases that load versioned assets on demand, open a signed-in tab
+before promotion and leave a representative edit unsaved where supported.
+After promotion, open a feature that needs an asset the tab has never fetched.
+Repeat from a tab opened on the candidate before rollback. Verify that assets
+load and the session and draft survive each switch without a forced reload.
