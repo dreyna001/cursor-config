@@ -83,8 +83,8 @@
       "source_path": "docs/suite-ui-standard.md",
       "source_sha256": "e13307a5e49ba478c44daa4ef53f5aa9cb1133cee50a566c77de0bf04bfce866",
       "local_sha256": "e13307a5e49ba478c44daa4ef53f5aa9cb1133cee50a566c77de0bf04bfce866",
-      "source_base_commit": "6dfa0bc418e25f80649c5d853a8e5fa88e171a4e",
-      "source_state": "working tree"
+      "source_base_commit": "d8236300661f70bc0263a27902143d9335cbab88",
+      "source_state": "committed"
     },
     {
       "path": "references/ai-enabled-ato/docs/suite-terminology-audit.md",
@@ -113,8 +113,8 @@
       "source_path": "docs/suite-ui-standard.md",
       "source_sha256": "e13307a5e49ba478c44daa4ef53f5aa9cb1133cee50a566c77de0bf04bfce866",
       "local_sha256": "e13307a5e49ba478c44daa4ef53f5aa9cb1133cee50a566c77de0bf04bfce866",
-      "source_base_commit": "c78b3b104321a4ea3f489f9dff9cb4bcdcb501d3",
-      "source_state": "working tree"
+      "source_base_commit": "e0aeac120ac811da688bc6deddf7080d59109ad5",
+      "source_state": "committed"
     },
     {
       "path": "references/llm_notable_analysis/docs/suite-terminology-audit.md",
@@ -144,7 +144,7 @@
     },
     {
       "path": "verification.md",
-      "local_sha256": "af60d43f075484e7080b747b0dc6a555f076b53d0243e5a871fef1f70ba5e6ef",
+      "local_sha256": "34573b125cb64df16ec4f31faf8372365694df59cff38a46abcf3a18f872ce57",
       "note": "Local navigation edition or verification record; does not replace published source."
     },
     {

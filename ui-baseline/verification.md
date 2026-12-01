@@ -11,6 +11,12 @@ six frontends' stylesheets and opened the updated offline and skill
 companions. This test covers the primitive and guidance, with no claim about
 toolbar or typography conformance on individual production screens.
 
+Published the same documentation section to ATO `d823630`, Threat Hunting
+`54d00f3` and Incident Response `e0aeac12`. Suite UI, component and terminology
+checks passed on all three publication candidates. Threat Hunting's existing
+remote v1.15.0 baseline version remains in place. Each commit changes only
+`docs/suite-ui-standard.md`.
+
 ## Incident Response publication, 2026-12-01
 
 Incident Response remote main includes `ef7c1856`. The suite standard, vocabulary
