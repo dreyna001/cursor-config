@@ -1,5 +1,16 @@
 # ATO reference patterns — 1.16.0
 
+## Incident Response publication, 2026-12-01
+
+Incident Response remote main includes `ef7c1856`. The suite standard, vocabulary
+and shared contracts match ATO remote main at `6dfa0bc`. The four Incident
+Response CSS files changed only in the version comment. Source parity, shared
+components, foundation, terminology and four frontend type checks passed.
+Forty local Chromium tests passed using mocked services, including chat
+citations, evidence dialogs and case queue recovery. The local baseline check
+covered all six frontends. Threat Hunting has v1.16.0 locally and its remote
+main at `667458b` still carries v1.15.0.
+
 ## Local guidance validation — 2026-11-20
 
 ATO is the reference for object-first workspace headers and flat detail sections,

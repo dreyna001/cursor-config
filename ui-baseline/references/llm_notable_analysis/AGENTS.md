@@ -2,12 +2,14 @@
 
 ## Agentic incident-investigation workflow
 
-Use the shared [agentic-security-workflows skill](.agents/skills/agentic-security-workflows/SKILL.md)
+Use the installed `agentic-security-workflows` skill
 with its incident-response reference for case evidence, investigation, Q&A and
-handoff changes. The source-backed [review backlog](AGENTIC_WORKFLOW_REVIEW.json)
-separates all four native products and proposed scope extensions. Preserve
-retrieval-bound read-only chat, retired automatic-query boundaries and action gates;
-the review does not authorize response execution or deployment.
+handoff changes. Keep future work and review backlogs local and untracked.
+The [case-analysis contract](docs/case-analysis-contract.md) and
+[UI parity contract](docs/incident-response-ui-parity.md) describe current
+behavior across the four native products. Preserve retrieval-bound read-only
+chat, retired automatic-query boundaries and action gates. Documentation and
+local verification do not authorize response execution or deployment.
 
 ## Cloud infrastructure policy
 
@@ -57,19 +59,20 @@ reuse existing lesson IDs rather than creating duplicates.
 
 ## Suite terminology
 
-Before changing user-facing wording, follow the shared
-[Suite Vocabulary and Object Model](docs/suite-vocabulary-and-object-model.md).
-Use the agreed workspace and assistant names, preserve domain distinctions and
-existing API/storage contracts, and run `python3 scripts/check_suite_terminology.py`
-after UI copy changes. Shared definitions must retain the same version and content
-in all three repositories; record local exceptions in
-[the terminology audit](docs/suite-terminology-audit.md).
+For UI copy changes, follow **Suite terminology for UI copy** in the installed
+shared UI baseline. If the baseline is unavailable, use the implementation
+guidance in the [Suite Vocabulary and Object Model](docs/suite-vocabulary-and-object-model.md).
+See [the terminology audit](docs/suite-terminology-audit.md) for local exceptions.
 
 ## Shared workspace UI
 
 Read [the authoritative Suite Workspace UI Standard](docs/suite-ui-standard.md)
 before UI work. It defines precedence, adaptation, shared appearance and
 verification; the HTML companion is illustrative, not an independent authority.
+Use ATO's released SSP workspace as the default reference for equivalent new UI
+and scoped alignment work. Reuse the shared tokens, components and icons.
+Preserve Incident Response's approved appearance during maintenance and its
+case workflows when applying shared patterns.
 Keep released copies and shared `suite-workspace.css` identical across the suite.
 Run `python3 scripts/check_suite_ui.py` and relevant rendered/workflow checks.
 Preserve each app's layouts, accessible primitives, features, intended behavior,
