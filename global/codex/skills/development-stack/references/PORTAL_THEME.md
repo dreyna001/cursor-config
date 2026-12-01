@@ -6,22 +6,14 @@
 
 This compatibility path points to the current baseline; it defines no independent theme.
 
-## Current visual companion
+## Current visual reference
 
-Use the [unified HTML visual reference](../../investigation-desk-ui/assets/unified-workspace-template.html) as the baseline's current visual
-companion, with the [application-specific adaptation standard](../../investigation-desk-ui/references/visual-adaptation.md).
-Older Federal SOC Dark, Investigation Desk and refinement templates are retired
-and removed. This path remains a compatibility entry point for existing callers;
-it does not define a separate theme.
-
-Strongly prefer the selected palette, Public Sans typography hierarchy, density,
-spacing, surfaces, controls and progressive disclosure for new enterprise UI and
-authorized substantial redesigns. Source-inspector B is the selected compact
-source pattern, not a prescribed application workflow. Adapt to actual tasks;
-retain necessary viewers, editors, approvals, drafts, complete evidence, exact
-citations and the established accessible component stack. Explicit branding wins
-and unrelated local fixes remain local. The investigation-desk-ui workflow skill
-remains explicit-only. No existing application is changed by this documentation.
+For equivalent new suite UI and alignment work, use ATO's released SSP workspace
+with the baseline's **ATO reference patterns**. Use the baseline's ATO workspace
+example as a companion. Earlier mockups document prior designs and can illustrate
+their own workflows. Keep app-specific behavior, accessibility and the approved
+appearance during maintenance. Follow any explicit visual reference within the
+authorized redesign scope.
 
 ## Shared UI change completion
 

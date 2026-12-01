@@ -22,6 +22,12 @@ authorized visual scope; existing styles and older examples must not override it
 Preserve functionality, accessibility, permissions and workflow guards separately.
 The baseline's **Design authority and redesign scope** section defines this distinction.
 
+For ATO, Threat Hunting and Incident Response, use ATO's released SSP workspace
+as the default reference for equivalent new UI and alignment work. Reuse the
+shared tokens, components and icons. Generic design or prototype skills fill
+gaps within that design. Preserve each app's workflows and the scope of any
+explicitly selected visual reference.
+
 For a shared production rollout, follow the baseline's **Keeping one baseline**
 procedure across the versioned standard, companion, all three apps (six frontends),
 reference bundle and permanent local baseline. Report unverified scope or drift.

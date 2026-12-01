@@ -9,13 +9,10 @@ authorized visual scope; existing styles and older examples must not override it
 Preserve functionality, accessibility, permissions and workflow guards separately.
 The baseline's **Design authority and redesign scope** section defines this distinction.
 
-Use **[the user-selected visual reference]** as the visual authority for the
-authorized work in **[application/repository]**. Use the released Enterprise
-Workspace reference only when the user has not selected another design.
-Use the visual reference selected for this task. The historical default does not
-override a newer explicit selection.
-The released default originated in `ai-enabled-threathunting`, with ATO comparisons; it is not an ATO
-workflow specification. Read the accompanying visual adaptation contract.
+Use **[the user-selected visual reference]** for the authorized work in
+**[application/repository]**. For equivalent new suite UI or alignment work
+without a selected reference, use ATO's released SSP workspace and the baseline's
+**ATO reference patterns**. Read the accompanying visual adaptation contract.
 
 Match the palette, typography hierarchy, density, spacing and component treatment
 within the requested visual scope. Organize the UI around this application's real tasks, roles,

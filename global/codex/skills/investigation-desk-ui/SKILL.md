@@ -16,23 +16,25 @@ The baseline's **Design authority and redesign scope** section defines this dist
 
 This opt-in skill applies the user's preferred visual reference with application-
 specific judgment. Read the [visual adaptation contract](references/visual-adaptation.md)
-and inspect the [self-contained unified HTML reference](assets/unified-workspace-template.html).
+and inspect the ATO workspace example linked from the installed baseline when
+working on shared suite patterns.
 The skill remains explicit-only. Shared UI guidance can express a visual preference
 without implicitly invoking this workflow.
 
 ## Source of truth
 
-Use the visual reference explicitly selected for the task. When none is selected,
-the production default comes from the October 18, 2026 unified HTML mockup in
-`ai-enabled-threathunting`, with cross-application comparisons against ATO.
+Use the visual reference explicitly selected for the task. For equivalent new
+UI and alignment work in the suite, default to ATO's released SSP workspace and
+the baseline's **ATO reference patterns**. Inspect the equivalent ATO screen
+when available and use the baseline's ATO workspace example as a companion.
 The user selected source-inspector **B**: compact fields/context and an explicit
 Open source action. B is a preferred component pattern, not the name of an entire
 application or a prohibition on document viewing.
 
-The central UI/UX baseline owns shared rules; the unified HTML is its generated visual companion. Superseded concept,
-refinement and theme templates have been removed. Preserve included font/icon
-source notices and licenses when copying assets. Application specifications own
-behavior; the visual reference does not grant backend capabilities.
+The central UI/UX baseline owns shared rules. Use the October Threat Hunting
+mockup only when the task selects it or calls for a Threat Hunting-specific
+illustration. Preserve font and icon notices when copying assets. Application
+requirements own behavior and backend capabilities.
 
 ## Adapt, preserve and verify
 
