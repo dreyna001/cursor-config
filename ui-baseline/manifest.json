@@ -132,12 +132,12 @@
     },
     {
       "path": "README.md",
-      "local_sha256": "2a65a9c7a6dd2ecb64888f3729177a4950375f351d85a73b466484fc78974aec",
+      "local_sha256": "fad01bd48083713fee3d330cff2630672dfe6e5bfd04bbeb305e8c209003c61e",
       "note": "Local navigation edition or verification record; does not replace published source."
     },
     {
       "path": "visual-reference.html",
-      "local_sha256": "7877e357014b3f6bb6cf7ebd86fd0695db94ed292910dd2f5b851f0326a33333",
+      "local_sha256": "e9b25018d87c6495c01e91c9e680fb45b2d34f68a65d62b51e8b68902bc8a702",
       "note": "Local navigation edition or verification record; does not replace published source."
     },
     {
@@ -2726,6 +2726,11 @@
     {
       "path": "evidence/v115-release-20261025/ir-azure-components-chromium.png",
       "local_sha256": "6547ee7716f4d3b0a9d5fa1cb55abe3b8b60a0e658ff27b872927af3627f4c11"
+    },
+    {
+      "path": "ato-workspace-example.html",
+      "local_sha256": "af0c82e1d7322d01273a84e5298ce3686e41473273cf7ff2b6b42b9c4aa5e733",
+      "note": "Illustrative ATO workspace patterns from the reviewed ATO implementation."
     }
   ],
   "source_state": "Local 1.16.0 guidance. Updated app reference entries record their working-tree base commits. Other app snapshots retain the previously published sources listed under source_commits.",

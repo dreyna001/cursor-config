@@ -55,6 +55,7 @@ source of shared rules.
   generated HTML examples, embedded contract and exportable reference assets.
 - [Vocabulary and object model](references/ai-enabled-threathunting/docs/suite-vocabulary-and-object-model.md): shared
   names and the distinctions between app-specific states and domain objects.
+- [Suite terminology for UI copy](#suite-terminology-for-ui-copy): shared names and the local terminology check.
 - Local exceptions and terminology mappings:
   [Hunt](references/ai-enabled-threathunting/docs/suite-terminology-audit.md),
   [ATO](references/ai-enabled-ato/docs/suite-terminology-audit.md),
@@ -172,6 +173,17 @@ precise citations, paging, approval boundaries and genuine loading/error states.
 Never invent scores, health checks, identities or service capabilities to match
 the sample. The [suite vocabulary](references/ai-enabled-threathunting/docs/suite-vocabulary-and-object-model.md) owns
 terminology and domain distinctions; wording skills support that contract.
+
+## Suite terminology for UI copy
+
+Before editing UI copy in Threat Hunting, ATO, or Incident Response, read the
+repository's copy of the [Suite Vocabulary and Object Model](suite-vocabulary-and-object-model.md).
+Use the agreed workspace and assistant names, preserve domain distinctions and
+existing API and storage contracts, and run
+`python3 scripts/check_suite_terminology.py` from the affected repository.
+Keep shared definitions at the same version and content across all three
+repositories. Record product-specific terminology and exceptions in the
+affected repository's terminology audit or documentation index.
 
 ## ATO reference patterns
 

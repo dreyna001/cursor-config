@@ -18,12 +18,13 @@ PROFILE_LINKS = '''<script>
   const root = path.includes('/.cursor/skills/')
     ? '../../../../.agents/ui-baseline/'
     : path.includes('/.agents/skills/') ? '../../../ui-baseline/' : null;
-  if (root) {
-    const base = new URL(root, location.href);
-    document.querySelectorAll('[data-suite-reference]').forEach(link => {
-      link.href = new URL(link.dataset.suiteReference, base).href;
-    });
-  }
+  const base = new URL(root ?? '__SUITE_REPOSITORY_BASE__', location.href);
+  document.querySelectorAll('[data-suite-reference]').forEach(element => {
+    const attribute = element.hasAttribute('href') ? 'href' : 'src';
+    if (root || attribute === 'src') {
+      element.setAttribute(attribute, new URL(element.dataset.suiteReference, base).href);
+    }
+  });
 })();
 </script>'''
 
@@ -31,17 +32,22 @@ PROFILE_LINKS = '''<script>
 def render(source, target):
     prefix = '../' * (len(Path(target).parts) - 1) + 'ui-baseline/'
 
-    def link(match):
-        href = html.unescape(match[1])
-        if not href or href.startswith(('#', 'https:', 'http:', 'mailto:', 'data:')):
+    def reference(match):
+        attribute, url = match.groups()
+        url = html.unescape(url)
+        if not url or url.startswith(('#', 'https:', 'http:', 'mailto:', 'data:')):
             return match[0]
-        if ':' in href or href.startswith('/'):
-            raise ValueError(f'Nonportable baseline link: {href}')
-        value = html.escape(href, quote=True)
-        return f'href="{prefix}{value}" data-suite-reference="{value}"'
+        if ':' in url or url.startswith('/'):
+            raise ValueError(f'Nonportable baseline reference: {url}')
+        value = html.escape(url, quote=True)
+        data_attribute = f'data-suite-reference="{value}"'
+        if attribute == 'src':
+            return data_attribute
+        return f'href="{prefix}{value}" {data_attribute}'
 
-    content = re.sub(r'href="([^"]*)"', link, source)
-    return content.replace('</body>', PROFILE_LINKS + '\n</body>')
+    content = re.sub(r'(?<=\s)(href|src)="([^"]*)"', reference, source)
+    profile_links = PROFILE_LINKS.replace('__SUITE_REPOSITORY_BASE__', prefix)
+    return content.replace('</body>', profile_links + '\n</body>')
 
 
 def main():
