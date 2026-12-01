@@ -1,6 +1,6 @@
 ---
 name: react
-description: "Create or review React interfaces, components, hooks, and explicit UI states."
+description: "Create or review React interfaces, components, hooks, and explicit UI states. Diagnose React Doctor findings and unnecessary effects."
 ---
 # React Skill
 
@@ -15,7 +15,6 @@ Follow these rules:
 * Use functional components, hooks, and composition.
 * Keep components small and focused.
 * Separate UI, state, API calls, and business logic.
-* Prefer derived state over unnecessary `useEffect`.
 * Handle loading, error, empty, and success states.
 * Use stable keys; never use array index when an ID exists.
 * Keep forms accessible and predictable.
@@ -25,6 +24,14 @@ Follow these rules:
 * Remove dead code, unused imports, console logs, and duplicate logic.
 * Prefer simple, readable, production-ready code.
 * For layout, navigation, form-state, and scroll-area decisions, follow the shared [UI/UX organization](../engineering-guidance/references/ui-ux-organization.md) guidance. In the ATO portal, use the matching `.portal-scroll-*` utilities in `portal/src/index.css` to implement its scroll-area recommendations.
+
+## Derived state and React Doctor
+
+Compute values that depend only on current props or state during render. For example, use `const visibleItems = filterItems(items, query)` and remove the duplicate state and the effect that updates it. This avoids a render with stale data followed by an extra render. Handle user actions in their event handlers. Keep effects for external synchronization, such as subscriptions, and preserve their cleanup. See [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect).
+
+When changing or reviewing React components or hooks, run React Doctor locally on the affected files or frontend. Reuse the project's existing React Doctor command and pinned version. For a one-off scan, check installed tools and caches first, then use an explicit compatible version. For example, from the frontend root run `npx --yes react-doctor@0.9.23 --no-score --no-supply-chain src/Component.tsx` with the actual files under review. Use the installed version's equivalent flags to keep the scan local. See the [CLI reference](https://www.react.doctor/docs/reference/cli-reference).
+
+Confirm derived-state findings against the code, including [`react-doctor/no-derived-state`](https://www.react.doctor/docs/rules/react-doctor/no-derived-state) and [`react-doctor/no-derived-state-effect`](https://www.react.doctor/docs/rules/react-doctor/no-derived-state-effect). Fix confirmed issues within scope and rerun the scan and relevant project checks. Treat diagnostics as review evidence and report any scan limitation. Keep the scan advisory and leave project dependencies and CI configuration alone unless requested.
 
 ## Component styling and visual systems
 
