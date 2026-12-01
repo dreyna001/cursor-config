@@ -53,6 +53,13 @@ alone. Rejection/unavailability is a separate outcome, never an implicit benign
 decision. Preserve existing expected results; change an expectation only when the
 supplied evidence or contract justifies it, with an explicit explanation.
 
+When a fix affects multiple input sources, formats, or service integrations,
+run the same user workflow on representative data across the affected variants.
+Include relevant field-mapping differences, missing or partial data, and large
+inputs near the affected limits. Record the datasets, services, and outcomes.
+Distinguish fixtures and replays from authorized live checks, and record any
+unverified variants.
+
 Run focused checks and required native validation. Broaden only for affected
 boundaries or unresolved risks. For complex binding changes, use an independent
 bounded review when available and authorized. Stop grammar expansion when the
