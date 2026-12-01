@@ -29,3 +29,32 @@
 - For consequential or unfamiliar changes, use independent requirement-based review, additional cases not copied from implementation examples, or expert review where judgment is needed. A second agent/model is useful assistance, not an independent correctness oracle by itself. Keep LLM schema/grounding/retention checks distinct from analytical quality and live-provider behavior; use the existing LLM regression guidance when applicable.
 - Record the actual command, source/build or installed-artifact identity, test environment and real versus doubled dependencies, collected/executed tests, failures, skips/xfails, retries, and relevant result artifacts. Report collection errors, all-skipped runs, and unavailable checks explicitly; do not present them as successful verification. Follow the repository's local/CI policy rather than enabling automation or live services merely to satisfy a checklist.
 - Keep tests that protect meaningful behavior. Consolidate or remove obsolete/redundant tests only after identifying the protected contract and showing where equivalent or stronger coverage remains. Do not remove a test solely because it is small, agent-written, or inconvenient; avoid accumulating trivial tests that mirror implementation details.
+
+## Concurrent user workflows
+
+Include overlapping user activity when in-depth testing covers a multi-user product.
+
+- Reuse product runners and test data. Run a serial baseline, then exercise critical normal workflows concurrently with independent sessions and authorized test identities. Use the product's expected workload and an agreed ceiling. Cover overlapping actions such as sign-in, navigation, saves, uploads, previews, or background jobs as applicable. Where users can act on the same record, verify the expected conflict or reconciliation. Where sessions should be isolated, reload in a fresh session and verify access and durable outcomes.
+- Where users share egress through NAT or a proxy, include simultaneous cold browser loads and normal navigation through that deployment's actual ingress. Confirm which client identity the limiter keys on. Capture required-asset and API responses, especially unexpected HTTP 429s, plus browser failures, visible behavior, recovery, and timings against the product's criteria. Keep production protections active. Use isolated fixtures and stop at the agreed workload or customer-impact threshold. Stress tests require separate scope.
+- In local regression, exercise applicable contention with isolated dependencies. For live qualification, use the deployed artifact and real ingress and dependencies. Cover at least one authorized on-premises deployment and one authorized cloud deployment when both models are supported and in scope. Track each target independently. Local packaging, mocks, and sequential runs provide separate evidence.
+- Record the target, revision or artifact, test roles, shared egress and cache conditions, workload, and pass criteria alongside the results. Record failed or unavailable checks and the next action in the project's existing backlog. Limit remediation to the user's authorized scope.
+
+### Production capacity assessment
+
+- When scope is limited to one local dev instance, run the bounded concurrent workload there. Record the resources allocated to the tested services, concurrent users and actions, response times and failures, and available measurements of CPU, memory, disk I/O, database pressure, and queue depth and wait time. Record dependency quotas or test doubles that limit what the results show.
+- Compare the measured workload with expected production use and the actual deployment configuration. Report estimated cloud compute by service, replica counts, and managed database and storage needs. Report estimated on-premises vCPU or cores, RAM, storage capacity and I/O, and any separate database or worker needs. Give assumptions and evidence gaps for each supported model. A local run informs the estimates. Live qualification requires evidence from the deployed path.
+- Identify whether existing code and infrastructure can support the expected workload and where changes are needed. Evaluate ingress quotas, database contention, and existing queue and worker capacity before proposing additions. Record evidence-backed code or stack gaps and a verification step in the project backlog. Remediate only when authorized.
+
+## Diagnosing intermittent tests
+
+Preserve the first failure and its evidence. Run a bounded, repeated selection of the affected tests in isolation with automatic retries disabled when the runner supports it. Compare with the original execution conditions if timing, ordering, or shared state may matter. Report a pass on retry as flaky and retain the earlier failure when reporting subsequent results.
+
+## Implicit state machines
+
+Apply when investigating workflow bugs or changing stateful behavior. Identify states, events, transition guards, side effects, and the authoritative state owner before editing. Include persisted state and async completions as well as UI flags.
+
+- Demonstrate a reachable invalid transition, contradictory state, or missed recovery path. Separate a confirmed bug from a preference for a different representation. Prioritize real entry points and preserve existing valid flows.
+- Trace success, failure, retry, cancellation, navigation, and re-entry where supported. Separate independent state dimensions from mutually exclusive states. An enum still needs explicit transition and async-ordering rules.
+- Use the smallest suitable representation and transition guard. Keep simple workflows local. Use an existing reducer or state-machine abstraction when its complexity warrants it. Introduce a new library only when existing mechanisms cannot express the required behavior maintainably.
+- Enforce durable transitions at their authoritative write boundary, including concurrent callers. Route atomicity and compatibility to [API and data guidance](api-data-and-distributed.md), and async ownership and cleanup to [reliability guidance](reliability-and-performance.md).
+- Exercise the triggering event order and assert observable states, allowed actions, and side effects. Include valid recovery alongside rejected transitions. Use the existing regression and boundary-testing guidance for the relevant test layers.

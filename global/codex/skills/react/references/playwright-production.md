@@ -1,6 +1,6 @@
 # Playwright End-to-End Tests
 
-Read when a React project uses Playwright for browser-level user flows. Keep browser E2E coverage limited to contracts that need a real browser and deployed application wiring.
+Read when using Playwright for browser-level user flows. Keep browser E2E coverage limited to contracts that need a real browser and deployed application wiring.
 
 - Give each test independent browser state and controlled test data. Reuse an authenticated `storageState` only when tests do not mutate shared server-side account state; otherwise isolate accounts or data by worker/test. Treat saved browser state as a credential: store it outside source control, expire it, and use a least-privileged test account.
 - Use the configured `webServer` and `baseURL` for a local/test instance when applicable. In CI, avoid silently reusing an unrelated server; make readiness and startup failures visible. Tests should not depend on live third-party pages or uncontrolled production data.
@@ -21,6 +21,14 @@ Read when a React project uses Playwright for browser-level user flows. Keep bro
 - [Playwright trace configuration](https://playwright.dev/docs/api/class-testoptions#test-options-trace)
 
 Follow the [shared testing guidance](../../engineering-guidance/references/correctness-and-testing.md) for test-level selection, independent expected results, failure-detection controls, durable outcomes, and honest execution evidence.
+
+## Browser runtime diagnostics
+
+For in-depth browser checks, inspect uncaught page exceptions, console errors,
+and relevant request failures or unexpected HTTP error responses even when the
+visible workflow passes. Check them against the scenario's expected failures and
+use a trace or sanitized evidence to identify the affected operation. Report
+unexpected findings with reproduction steps.
 
 ## UI/UX change workflow
 

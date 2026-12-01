@@ -42,6 +42,36 @@ notice treatment and independent control or panel surfaces.
 - Keep persistent context compact: show the current object or system, its relevant status, and the action needed to orient the user. Put detailed profile, version, or update metadata in a suitable overview or detail area rather than repeating it in the persistent header.
 - Choose widths for the content. Keep dense lists and detail forms readable instead of stretching them across an unnecessarily wide workspace. At narrow widths, let related regions stack and keep navigation and actions reachable.
 
+## Repeatable UI review
+
+- Start from the rendered app. Name the task, what already works, and the
+  specific reading or interaction friction before simplifying. Reuse proven
+  hierarchy, spacing, navigation, and accessible primitives. Remove repeated
+  headings, deep card nesting, and visual framing when alignment, text roles,
+  and dividers already express the structure.
+- Bring related context into the working view when it saves a trip. Show only
+  what helps the current decision and provide a direct route to the full record.
+  Verify that context follows the selected record and revision. Keep details,
+  previews, and navigation independently controllable where users need them
+  together. Preserve focus return, permissions, and unsaved-change safeguards.
+- Use the same review criteria across peer views. Compare matching task, data,
+  role, state, and viewport in Playwright. Count clicks or view switches for the
+  task when claiming less friction. Save the approved reference with the
+  app-specific acceptance criteria. Test long names, missing values, empty
+  filters, and representative large queues wherever they apply.
+- Follow the product motion contract for timing, easing, and reduced motion.
+  Keep keyboard focus and ready tab content immediate, and apply size changes
+  directly when opening and closing work panes. Exercise rapid reversals,
+  anchored popups, and reduced-motion changes without reload. Capture matched
+  browser performance traces for reproducible stutter, delayed updates,
+  repeated frame work, or a performance fix. Check long tasks, layout, paint,
+  and frame gaps before changing motion properties or adding `will-change`.
+- Keep the installed UI library when its primitives meet the observed need.
+  Document gaps with browser evidence and weigh accessibility, maintenance,
+  and bundle cost before adding a dependency. Turn recurring findings into
+  narrowly scoped checks with an observable pass condition. Keep product
+  values, copy, and approved design examples in the app record.
+
 ## Desktop browser QA
 
 - Use existing Playwright checks and fixtures for affected routes, roles, and

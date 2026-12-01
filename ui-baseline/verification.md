@@ -1,3 +1,40 @@
+# ATO reference patterns — 1.16.0
+
+## Local guidance validation — 2026-11-20
+
+ATO is the reference for object-first workspace headers and flat detail sections,
+separate access and workflow labels, and recovery beside the affected content.
+Threat Hunting retains investigation, timeline and evidence-inspector layouts.
+Incident Response retains case queues, case detail and its case-scoped assistant.
+
+The local change sets use ATO `647ce6e`, Threat Hunting `3a0fa12` and Incident
+Response `c78b3b1`. The canonical wording incorporates the newer Threat Hunting
+main reference at `e5c8f13`. The app copies of the standard and vocabulary match.
+The six stylesheets and associated contracts carry the version marker. CSS
+declarations, component implementations and app behavior were outside this
+change.
+
+- Each repository's local suite UI and terminology checks passed. A disposable
+  snapshot of Threat Hunting at `e5c8f13` also passed both checks with the
+  guidance applied and its candidate package pins preserved.
+- The combined peer checks encounter existing app-specific differences in the
+  Threat Hunting component overrides and Incident Response dependency pins.
+  Shared documents, vocabulary and all six CSS copies were checked directly.
+- Chromium at 1440 × 1000 opened both HTML companion copies and the three
+  generated templates. Checks covered the version marker, first-Tab skip link,
+  Enter bypass to main, the shared pattern text, guidance-link targets and
+  page errors.
+- The archived generator lacks its asset inputs. The existing companion layout
+  was retained and its embedded Markdown, CSS version marker and revision label
+  were refreshed. Its three derived templates were regenerated with the bundle
+  tool.
+
+This is a local guidance update. The desktop application comparison used
+synthetic data and informed the examples. A fresh ATO conformance evaluation,
+live identity and production rollout are separate from this guidance validation.
+
+---
+
 # Flat workspace surfaces — 1.15.0
 
 ## Published sources and fresh release gate — 2026-10-25

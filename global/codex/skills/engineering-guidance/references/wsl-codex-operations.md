@@ -23,20 +23,30 @@ The local copy and app release copy are readable without GitHub sign-in.
 Honor the authorized installation scope because the workstation can share the
 same physical baseline between Windows and WSL.
 
+## Dependency and runtime upgrades
+
+- When upgrading a library, package, or runtime, review the official release notes or upstream changes from the current version through the target version. In the handoff, tell the user which changes the project could benefit from using and why. Distinguish benefits the upgrade provides automatically from changes that need adoption, and say when no project-relevant adoption opportunities were found.
+
 ## Codex model and subagent routing
 
-- Use the user- or session-selected primary model and reasoning level. When no preference is set and model controls allow, prefer `gpt-6.1-sol` with `high` reasoning or `gpt-6-astra` with `high` reasoning. The primary may complete work directly, especially when the task is short or its steps depend on each other.
-- Delegate concrete, independent, bounded work when parallelism, separate context, or independent review is likely to improve speed or quality. Prefer `gpt-6-luna` with `xhigh` reasoning for delegated execution when available and suitable, unless the user, session, or agent configuration selects otherwise. Coordinate shared-file edits, keep assignments bounded, and do not recursively delegate from an assigned subagent.
-- After two distinct, evidence-based approaches fail, or the same blocker repeats, escalate to a capable available model or replacement worker. Include the objective, file ownership, current state, attempted approaches and errors, and useful next steps in the handoff.
+- Use the user- or session-selected primary model and reasoning level. When no preference is set and model controls allow, use `gpt-6.2-sol` with `high` reasoning. The orchestrator can complete short or sequential tasks directly. For delegated work, it sets scope, reconciles findings, and runs final verification.
+- Delegate concrete, independent work when parallelism, separate context, or independent review is likely to improve speed or quality. Use `gpt-6.2-sol` with `high` reasoning for implementation, debugging, and review. Coordinate shared-file edits, keep assignments bounded, and do not recursively delegate from an assigned subagent.
+- Use the `narrow` role or select `gpt-6-luna` with `high` reasoning for bounded tasks with clear acceptance checks, including scans, inventories, and mechanical edits. Request `xhigh` explicitly for a bounded task that needs to trace several interacting paths.
+- Use the `escalation` role or select `gpt-6.2-astra` with `high` reasoning for difficult cross-system issues, after two distinct, evidence-based approaches fail, or when the same blocker repeats. Include the objective, file ownership, current state, attempted approaches and errors, and useful next steps in the handoff.
 - Respect the configured runtime and report model, reasoning, or subagent availability mismatches rather than silently changing the requested setup.
 
 ## AI COE checkout and cache hygiene
 
 - Keep one checkout per product under ~/ai-coe-projects. Use worktrees only while a branch is active, then remove them.
-- Put throwaway test/qualification output in a cache or tmp dir that you delete after the run, not next to the repo forever.
 - Do not add a second clone under `C:\Users\Daniel.Reyna\ai-coe-projects` or `/mnt/c/Users/Daniel.Reyna/ai-coe-projects`.
 - When a worktree's branch is no longer active, remove it only after the post-merge worktree cleanup checks pass.
-- Keep reusable developer environments used for local testing before GPU-host work, including the on-prem CUDA/PyTorch `.venv`.
+
+### Development run cleanup
+
+- Give each build, test, or qualification run its own scratch directory and resource names. Put setup and teardown in the existing runner. Register cleanup as resources are created and run it on success and failure, with cancellation cleanup where the runner supports it.
+- Before handing off a completed run or merged feature, execute teardown and remove its disposable reports, screenshots, traces, logs, test databases, containers, volumes, VM disks, and incomplete downloads. Include run-owned Python environments, frontend dependencies and build outputs, browser downloads, and caches that can be recreated with a pinned project command. Delete source archives only after verifying their contents against Git. Retain active environments, shared resources, required evidence, and unique release artifacts.
+- Use Git and pinned setup for local recovery. Create or retain ad hoc local rollback snapshots only when explicitly requested or required by documented rollout or data-protection guidance. Protect live data, credentials, Terraform state, lockfiles, and Codex recovery snapshots. Follow the existing tool-cache and worktree procedures for shared resources.
+- Verify that the run's cleanup targets are gone. Retry safe cleanup failures and report what remains and why. Record measured space reclaimed and report Linux free space separately from C: free space.
 
 ## Waiting for long-running commands
 

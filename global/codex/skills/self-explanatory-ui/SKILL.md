@@ -1,6 +1,6 @@
 ---
 name: self-explanatory-ui
-description: Write and review interface wording so first-time users understand the current view and its actions without knowing internal product terminology.
+description: Write and review clear interface wording and verify user-facing error feedback in the browser.
 ---
 
 # Self-explanatory UI
@@ -37,6 +37,28 @@ it for the first time.
 Inspect the rendered view and relevant states when available. Check
 whether users can tell what they are seeing, who produced it, what
 they should do, and what happens next. Report any inspection limits.
+
+## Error feedback verification
+
+For affected failure paths, use Playwright to exercise the failure and its
+recovery through the UI. Use the product's expected behavior for each state.
+Pair the failure with a valid path and record the trigger, rendered message,
+location, and clearing event. Cover relevant validation, permission, and
+service errors.
+
+- **Appearance.** Verify the message appears at the intended event, such as
+  a validation trigger or a failed response. A pending or successful action
+  must show its appropriate state without premature error feedback.
+- **Content.** Match the message to the actual failure and affected action.
+  Use plain language and tell the user what they can do next when there is a
+  next action. Keep internal diagnostics out of user-facing text.
+- **Placement.** Verify the message is visible where the user is working.
+  Associate field errors with their fields, put action errors in the relevant
+  form, panel, or dialog, and use page-level feedback for page-wide failures.
+  Verify the expected accessible association or announcement in the browser.
+- **Clearing.** Verify the error remains while applicable and clears on the
+  intended correction, successful retry, dismissal, or context change. Ensure
+  other active errors remain and a late response cannot restore a stale error.
 
 ## Shared UI change completion
 
