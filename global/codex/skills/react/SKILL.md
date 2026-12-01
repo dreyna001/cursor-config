@@ -28,6 +28,7 @@ Follow these rules:
 
 ## Component styling and visual systems
 
+* For suite UI alignment, apply **Typography, badges and compact controls** in the permanent UI baseline. Compare computed text roles across read, edit and loading states. Keep the shared Badge primitive for status and revision labels. Fit search and filters by reflowing the toolbar and preserve focus and selection as its results scroll.
 * Inspect the selected visual authority and current component behavior before styling. During maintenance, follow the existing design. During an authorized redesign, let the selected reference own colors, spacing, typography, layout and interaction states; remove conflicting legacy visual rules instead of layering them back in.
 * Reuse accessible component behavior and the existing styling toolchain where they fit. Tokens and primitive skins may change for a redesign; a component library is not a requirement to preserve its default look. Map reference values into a coherent source of truth and avoid duplicate competing skins.
 * Verify default, hover, focus, active/selected, text-selection, disabled, loading, success and error states against the chosen design. Inspect computed styles and CSS import order, not only screenshots at rest. Preserve readable contrast, visible focus and responsive behavior.

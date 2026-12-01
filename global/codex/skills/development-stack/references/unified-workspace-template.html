@@ -866,6 +866,34 @@ and a long selection in any adjacent inspector. Verify that interactive controls
 have accessible names and state feedback. Record roles, routes, states, and
 workflow-specific differences using the interaction and workflow checks below.
 
+### Typography, badges and compact controls
+
+- **Keep text roles stable across states.** Use the shared font, size, weight
+  and semantic color tokens for the same text role in read, edit and loading
+  views. For example, use the 16px/600 subsection role for decision headings
+  and 12px/500 for compact read-only metadata labels. An editable field label
+  follows the form-label role. Verify computed styles when switching states.
+  Preserve the space used by persistent labels and actions during loading.
+- **Use the shared status and revision badge.** Its compact role uses 12px/500
+  text, 8px horizontal padding and a 24px minimum height at the standard scale.
+  Allow long labels to wrap and the badge to grow. Keep status text and semantic
+  color legible on hover and focus. Navigation counters, action buttons and
+  documented native or domain-specific exceptions keep their own component roles.
+- **Make toolbars compact through layout.** Put related search, filters and
+  counts on one row when they fit. Wrap or stack related groups as the pane
+  narrows, keeping the visual order and keyboard order aligned. For a long
+  queue with its own results scroll area, keep filters above the scrolling
+  rows and the selected row reachable. When using scroll fades, show them
+  only where more results exist and keep focus and the last row visible.
+- **Keep headings readable on their own.** Attach optional help to a specific
+  metric, source or control when it explains something the visible text leaves
+  open. Keep essential instructions visible and headings free of repeated help.
+- **Verify short desktop windows.** Check primary-action visibility, content
+  overflow and reachable controls in loading and ready states. Reflow or reduce
+  decorative spacing before making text smaller. The ATO sign-in page is an
+  example of height-aware layout; reuse the principle within the authorized
+  scope and preserve each app's sign-in behavior.
+
 ## Workspace section surfaces
 
 Use the page canvas as the default background for sections inside a workspace.

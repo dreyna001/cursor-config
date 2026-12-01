@@ -31,6 +31,8 @@ it for the first time.
 - Improve existing headings, labels, buttons, and sentences first.
   Remove repetition. Do not compensate for unclear wording by adding
   hints, tooltips, banners, or onboarding text.
+- Keep clear headings free of hover hints that repeat their meaning. Place
+  optional help beside the specific metric, source, or control it explains.
 - Keep necessary domain terms and precise warnings. Simplification
   must preserve meaning, permissions, and review requirements.
 

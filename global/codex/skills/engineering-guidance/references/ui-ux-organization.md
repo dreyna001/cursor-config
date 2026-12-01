@@ -84,6 +84,11 @@ notice treatment and independent control or panel surfaces.
   labels, names and emails, missing avatars and null fields where the product
   supports them. Use representative large lists or queues, such as 1,000+ rows
   where realistic, and verify the applicable scrolling, filtering or paging flow.
+- For suite text, badge or toolbar alignment, verify the applicable checks in
+  **Typography, badges and compact controls**. Compare computed text roles
+  through read/edit/loading transitions. Check long badge labels, toolbar
+  wrapping and keyboard order, and the primary action in a short desktop
+  window before and after loading.
 - Exercise relevant delayed responses, mid-action failures, repeated submits,
   and retries. Verify accessible pending feedback for user-visible waits, stable
   control placement during loading, preserved input, and the expected number of

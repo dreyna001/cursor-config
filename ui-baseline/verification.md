@@ -1,5 +1,16 @@
 # ATO reference patterns — 1.16.0
 
+## Guidance amendment, 2026-12-01
+
+The three app guides and offline companion document ATO's typography across
+states, shared badge sizing, compact toolbars, contextual help and short
+desktop windows. The app copies match byte for byte. This amendment changes
+guidance only. All three source UI, component and terminology checks passed.
+Chromium measured the existing shared badge in a fixture using each of the
+six frontends' stylesheets and opened the updated offline and skill
+companions. This test covers the primitive and guidance, with no claim about
+toolbar or typography conformance on individual production screens.
+
 ## Incident Response publication, 2026-12-01
 
 Incident Response remote main includes `ef7c1856`. The suite standard, vocabulary

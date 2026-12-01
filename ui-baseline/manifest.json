@@ -11,9 +11,9 @@
       "path": "references/ai-enabled-threathunting/docs/suite-ui-standard.md",
       "repository": "ai-enabled-threathunting",
       "source_path": "docs/suite-ui-standard.md",
-      "source_sha256": "a46878f53b86930f920149053b3b7f95ae244e9f57ccedf6ba41d760430539eb",
-      "local_sha256": "a46878f53b86930f920149053b3b7f95ae244e9f57ccedf6ba41d760430539eb",
-      "source_base_commit": "3a0fa12223433ff23cd5268e2af0ec4700b459ad",
+      "source_sha256": "e13307a5e49ba478c44daa4ef53f5aa9cb1133cee50a566c77de0bf04bfce866",
+      "local_sha256": "e13307a5e49ba478c44daa4ef53f5aa9cb1133cee50a566c77de0bf04bfce866",
+      "source_base_commit": "667458b267119a0653dfb4c83e8b1ab849345794",
       "source_state": "working tree"
     },
     {
@@ -74,16 +74,16 @@
       "repository": "ai-enabled-threathunting",
       "source_path": "design-previews/20261018/unified/visual-reference.html",
       "source_sha256": "8dfd9c10a614a22fa9b0a9fb32829efc5d8cccc1f73088c6efe5ae25a5f5e325",
-      "local_sha256": "b4d706b961a48de96c18b1ab855ba96569f03e1d2c42225758985c69365d9b9d",
+      "local_sha256": "833c407c9ace82431caadc660a3be696f9a76ae0a1764a89663d396fdbc1a64c",
       "note": "Archived companion refreshed with the 1.16.0 guidance and stylesheet version. Source checksum refers to the original archived companion."
     },
     {
       "path": "references/ai-enabled-ato/docs/suite-ui-standard.md",
       "repository": "ai-enabled-ato",
       "source_path": "docs/suite-ui-standard.md",
-      "source_sha256": "a46878f53b86930f920149053b3b7f95ae244e9f57ccedf6ba41d760430539eb",
-      "local_sha256": "a46878f53b86930f920149053b3b7f95ae244e9f57ccedf6ba41d760430539eb",
-      "source_base_commit": "647ce6e8898778e1b774ee9edf03951d00d09cb7",
+      "source_sha256": "e13307a5e49ba478c44daa4ef53f5aa9cb1133cee50a566c77de0bf04bfce866",
+      "local_sha256": "e13307a5e49ba478c44daa4ef53f5aa9cb1133cee50a566c77de0bf04bfce866",
+      "source_base_commit": "6dfa0bc418e25f80649c5d853a8e5fa88e171a4e",
       "source_state": "working tree"
     },
     {
@@ -111,10 +111,10 @@
       "path": "references/llm_notable_analysis/docs/suite-ui-standard.md",
       "repository": "llm_notable_analysis",
       "source_path": "docs/suite-ui-standard.md",
-      "source_sha256": "a46878f53b86930f920149053b3b7f95ae244e9f57ccedf6ba41d760430539eb",
-      "local_sha256": "a46878f53b86930f920149053b3b7f95ae244e9f57ccedf6ba41d760430539eb",
-      "source_base_commit": "ef7c18569b67a5a96be574f0ff4c5052c3e47bbe",
-      "source_state": "committed"
+      "source_sha256": "e13307a5e49ba478c44daa4ef53f5aa9cb1133cee50a566c77de0bf04bfce866",
+      "local_sha256": "e13307a5e49ba478c44daa4ef53f5aa9cb1133cee50a566c77de0bf04bfce866",
+      "source_base_commit": "c78b3b104321a4ea3f489f9dff9cb4bcdcb501d3",
+      "source_state": "working tree"
     },
     {
       "path": "references/llm_notable_analysis/docs/suite-terminology-audit.md",
@@ -134,17 +134,17 @@
     },
     {
       "path": "README.md",
-      "local_sha256": "fad01bd48083713fee3d330cff2630672dfe6e5bfd04bbeb305e8c209003c61e",
+      "local_sha256": "ee2cea7e12de9fc213b9f25e14307793d2deea8fd5dc179c73a1c2d03e92b411",
       "note": "Local navigation edition or verification record; does not replace published source."
     },
     {
       "path": "visual-reference.html",
-      "local_sha256": "e9b25018d87c6495c01e91c9e680fb45b2d34f68a65d62b51e8b68902bc8a702",
+      "local_sha256": "98c52c11ff23c86c0d7d7847ef2b770d74e2db1be3241dab1a5391e737334d66",
       "note": "Local navigation edition or verification record; does not replace published source."
     },
     {
       "path": "verification.md",
-      "local_sha256": "5af0e8a4cef3ec5dc85708c3f916816fd3309e19f0ce5416913c54ccc1a85d55",
+      "local_sha256": "af60d43f075484e7080b747b0dc6a555f076b53d0243e5a871fef1f70ba5e6ef",
       "note": "Local navigation edition or verification record; does not replace published source."
     },
     {
