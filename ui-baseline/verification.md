@@ -1,3 +1,59 @@
+## Icon roles and selection visibility — 2026-12-05
+
+Guidance v1.16.1 is published in Threat Hunt `6d89d86` (included in `832b13b`),
+ATO `a704d07` and Incident Response `0559f2d2`. App standard/history files and
+current shared CSS copies match; archived retired IR snapshots remain in the
+reference bundle. Per-file manifest provenance advances only where the published
+Git contents match the recorded source hash; historical adapted companions keep
+their source attribution.
+
+Threat Hunt inherits control text for disclosure/query icons, uses the muted role
+for connection providers, and uses the shared primary variant for selected weekday
+buttons. Desktop Chromium, Firefox and WebKit pass the affected connection,
+retained-query and schedule cases (9). Chromium also checks the real local routes,
+computed normal/hover colors, white primary actions and amber required context;
+all eight saved schedules and the session are preserved. Approval/context API
+fixtures are synthetic; no new live hunt was dispatched for this change.
+
+Final Threat Hunt qualification includes 460 frontend unit tests, 404 backend
+regressions, the production build and six desktop browser cases covering cadence
+and offset-free UTC timestamps in America/New_York. Root-font enlargement is
+reported separately from native browser zoom. App UI/terminology gates, bundle
+hash/link checks, generated-template checks and installed parity pass. IR's
+previously recorded dependency/path drift remains outside this guidance release.
+The two refreshed static companions were rendered in desktop Chromium. No mobile
+checks or screen-reader speech certification are claimed.
+
+## Editorial consolidation — 2026-12-04
+
+Authorized scope: remove repeated explanations while preserving numeric roles,
+exceptions, permissions/workflow guards and verification requirements. Shared
+runtime CSS, component/foundation implementations and dependency pins are unchanged.
+The three app standard/history files match byte for byte. The local reading edition
+now derives its normative text from the canonical standard, with local links.
+Active standard: 8,709 to 8,391 words; local reading edition: 9,811 to 8,525 words.
+Historical notes and prior qualification exclusions moved to `suite-ui-history.md`.
+The six current bundled/distributed HTML companions/templates embed the same text.
+
+Threat Hunt base `ee6c46cd2890ec72193d837d0bde1492e0e98242`, plus existing working
+changes. Production frontend build and all six Scheduled Hunts desktop Chromium
+workflow tests pass. Live local Chromium at 1440×900 confirms the approval guidance
+sentence is absent, the named approval dialog/Confirm/Cancel and focus restoration
+work, and all eight schedules and the signed-in session survive the frontend-only
+rollout. No unexpected page exceptions. No approval was submitted during the live
+check. Local serving image: `threat-hunting:scheduled-copy-cleanup-ee6c46c-20261204`.
+Backend/worker scheduler implementation and settings are unchanged.
+
+Threat Hunt and ATO source UI gates and terminology check pass. The unchanged
+baseline installer tests pass (7). Bundle hash/link validation passes. Full app-root
+six-frontend comparison is unavailable: the current Incident Response checkout lacks
+three legacy frontend directories, and its existing on-prem package pins disagree
+with its own stack contract (`@tailwindcss/vite` 4.3.5 versus 4.3.3). These failures
+were reproduced before the editorial changes. The three present runtime CSS copies
+match the existing shared hash `039f0d147ed4`; no suite runtime qualification or
+production rollout is claimed. Candidate hashes, prior documents, browser logs,
+screenshots and live results are in this chat's `ui-baseline-cleanup` artifact folder.
+
 # ATO reference patterns — 1.16.0
 
 ## Guidance amendment, 2026-12-01

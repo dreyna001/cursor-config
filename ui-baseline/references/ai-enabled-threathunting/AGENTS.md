@@ -5,12 +5,22 @@
 Use the installed `agentic-security-workflows` skill at
 `${HOME}/.agents/skills/agentic-security-workflows/SKILL.md` and its
 `references/threat-hunting.md` for agentic capability, evidence, approval and
-analyst-workflow changes. The October 19 source review in
-[docs/agentic-workflow-review.json](docs/agentic-workflow-review.json) is a
-historical snapshot of proposed work, not the current development queue. Use
-[docs/remaining-work.md](docs/remaining-work.md) for current status. Neither
-document changes the active engine, execution scope, limits or approval
-requirements.
+analyst-workflow changes. Use the [project README](README.md#current-status) for current status and the
+[operator runbook](docs/operator-runbook.md) for operational gates. Documentation
+does not change the active engine, execution scope, limits or approval requirements.
+
+## Retrieval stack
+
+The selected retrieval stack is SQLAlchemy with `pgvector-python` (the `pgvector`
+package), psycopg, and PostgreSQL's `vector` extension. Use native vector columns
+and database-side similarity search for the dense lane. Follow the installed
+`development-stack` skill and its `references/data-and-retrieval.md` guidance.
+The migration from JSON vectors and Python dense scoring is tracked in
+[the backlog](docs/backlog.md#saved-hunt-retrieval).
+Preserve the existing BM25 lane, equal-weight RRF, evidence provenance,
+owner/hunt/revision filters, and saved-index recovery behavior during migration.
+Current runtime behavior and deployment steps remain documented in the
+[operator runbook](docs/operator-runbook.md#saved-evidence-hybrid-search-prototype).
 
 ## Codex model and subagent routing
 
@@ -18,14 +28,11 @@ Follow the user/session-selected model and reasoning settings and the central Co
 
 ## Project context and conditional learning
 
-- Use the existing global contextual-learning workflow with the compact
-  [project context](docs/project-context.md). This reference is a starting point;
-  verify relevant source, environment, versions and exclusions before applying a
-  lesson, and explain why it applies. Skip or narrow a mismatch while preserving
-  this project's safeguards.
-- Keep project commands and exceptions here; retain conditional reusable
-  principles through the global workflow's existing saving and review boundaries.
-  This integration grants no application, service, deployment or access authority.
+Use the global contextual-learning workflow only when relevant, checking current
+source, environment, versions and exclusions before applying a lesson. Current
+operational instructions belong in [the runbook](docs/operator-runbook.md);
+current implementation status belongs in [the README](README.md#current-status).
+This grants no application, deployment, access or external-action authority.
 
 ## Threat-hunt reporting
 
@@ -45,21 +52,31 @@ Follow the user/session-selected model and reasoning settings and the central Co
 - Test this application at desktop viewport sizes only. Do not run mobile viewport checks, device emulation, mobile screenshot capture, or mobile-specific development unless the user explicitly requests it.
 - Keep browser regression tests and ad hoc verification desktop-only. Preserve historical mobile artifacts as evidence; do not rerun them.
 
+## Optional hover hints
+
+Default optional hover and keyboard-focus hints to off. Use the backend's
+[`hover_hints_enabled` deployment setting](docs/deployment.md#workspace-hover-hints).
+Keep accessible labels, keyboard navigation, explicit Help and information
+controls, and actionable popouts available in both states. Verify both states
+in desktop Playwright when changing a hint.
+
 ## Suite terminology
 
 Before changing user-facing wording, follow the shared
 [Suite Vocabulary and Object Model](docs/suite-vocabulary-and-object-model.md).
+For UI copy, start with **Suite terminology for UI copy** in the installed shared
+UI baseline; if unavailable, use the repository guide above.
 Use the agreed workspace and assistant names, preserve domain distinctions and
 existing API/storage contracts, and run `python3 scripts/check_suite_terminology.py`
 after UI copy changes. Shared definitions must retain the same version and content
 in all three repositories; record local exceptions in
-[the terminology audit](docs/suite-terminology-audit.md).
+[the documentation index](docs/README.md).
 
 ## Shared workspace UI
 
 Read [the authoritative Suite Workspace UI Standard](docs/suite-ui-standard.md)
 before UI work. It defines precedence, adaptation, shared appearance and
-verification; the HTML companion is illustrative, not an independent authority.
+verification; the shared stylesheet and actual application provide the maintained visual implementation.
 Keep released copies and shared `suite-workspace.css` identical across the suite.
 Run `python3 scripts/check_suite_ui.py` and relevant rendered/workflow checks.
 Preserve each app's layouts, accessible primitives, features, intended behavior,

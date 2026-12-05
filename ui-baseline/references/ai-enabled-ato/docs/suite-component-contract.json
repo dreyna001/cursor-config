@@ -1,5 +1,5 @@
 {
-  "version": "1.16.0",
+  "version": "1.16.1",
   "canonicalRepository": "ai-enabled-threathunting",
   "canonicalFrontend": "frontend",
   "scope": "Shared primitives and their default visual/interaction contract. Product routes, auth, requests, drafts, domain layouts and specialized native controls retain app behavior.",
