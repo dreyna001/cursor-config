@@ -26,6 +26,8 @@ same physical baseline between Windows and WSL.
 ## Dependency and runtime upgrades
 
 - When upgrading a library, package, or runtime, review the official release notes or upstream changes from the current version through the target version. In the handoff, tell the user which changes the project could benefit from using and why. Distinguish benefits the upgrade provides automatically from changes that need adoption, and say when no project-relevant adoption opportunities were found.
+- Upgrade to the latest stable release and keep one resolved version of each dependency across a project or shared suite, unless a project pin or documented compatibility contract requires otherwise. When an upstream package forces an older nested copy, keep the second version and record the reason. Check the lockfile for remaining duplicates after the upgrade.
+- When moving a container image to a new runtime base, check the tools the base bundles against the project's declared ranges. For example, a Node image can bundle an npm major older than the `engines` range. Install the declared version explicitly in that case. Recheck exact OS package pins, because distributions remove superseded revisions. Rebuild the image as part of verification.
 
 ## Codex model and subagent routing
 
