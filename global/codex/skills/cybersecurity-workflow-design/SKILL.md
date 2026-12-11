@@ -1,6 +1,6 @@
 ---
 name: cybersecurity-workflow-design
-description: "Design multi-step cybersecurity LLM workflows, including orchestration, validation, adapters, and approval gates."
+description: "Design multi-step cybersecurity LLM workflows, including orchestration, validation, adapters, and approval gates. Use for triage, hunting, detection, vulnerability, threat-intel, or ATO automation that spans multiple LLM or tool steps."
 ---
 # Cybersecurity Workflow Design
 

@@ -1,6 +1,6 @@
 ---
 name: incremental-implementation
-description: "Implement non-trivial changes in small, verified increments while minimizing scope, complexity, and unnecessary architectural change."
+description: "Implement non-trivial changes in small, verified increments while minimizing scope, complexity, and unnecessary architectural change. Use for multi-file or multi-step changes that should land and be verified in stages."
 ---
 # Incremental Implementation
 

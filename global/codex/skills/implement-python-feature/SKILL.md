@@ -1,6 +1,6 @@
 ---
 name: implement-python-feature
-description: "Implement Python 3.12 features or runtime contract changes with minimal production-ready diffs."
+description: "Implement Python 3.12 features or runtime contract changes with minimal production-ready diffs. Use when adding or changing Python behavior, CLI or API contracts, or runtime configuration."
 ---
 # Implement Python Feature
 

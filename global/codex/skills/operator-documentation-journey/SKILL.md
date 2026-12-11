@@ -1,6 +1,6 @@
 ---
 name: operator-documentation-journey
-description: "Create or review operator and deployment documentation organized as a clear README-first journey."
+description: "Create or review operator and deployment documentation organized as a clear README-first journey. Use when writing or restructuring install, deployment, or operations docs, runbooks, or docs indexes."
 ---
 # Operator Documentation Journey
 

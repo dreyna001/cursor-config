@@ -1,6 +1,6 @@
 ---
 name: source-driven-development
-description: "Implement version-sensitive integrations using the project’s installed packages, authoritative sources, and established patterns."
+description: "Implement version-sensitive integrations using the project’s installed packages, authoritative sources, and established patterns. Use when code depends on an external library, SDK, API, framework, or CLI whose behavior may differ by version."
 ---
 # Source-Driven Development
 

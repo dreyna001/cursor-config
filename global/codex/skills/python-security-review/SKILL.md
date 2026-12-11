@@ -1,6 +1,6 @@
 ---
 name: python-security-review
-description: "Review Python changes for security risks around input, subprocesses, secrets, auth, file I/O, APIs, and deployment."
+description: "Review Python changes for security risks around input, subprocesses, secrets, auth, file I/O, APIs, and deployment. Use for Python-only diffs; use review-security for mixed-language, infrastructure, dependency, or LLM-boundary reviews."
 ---
 # Python Security Review
 

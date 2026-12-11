@@ -1,14 +1,12 @@
 ---
 name: development-stack
-description: "Choose or review application, data, LLM, frontend, deployment, and infrastructure technologies while preserving established project choices."
+description: "Choose or review application, data, LLM, frontend, deployment, and infrastructure technologies while preserving established project choices. Use when picking or reviewing a language, framework, data store, LLM platform, frontend, or IaC tool."
 ---
 # Development Stack
 
 For UI/UX work, start at the permanent local baseline:
 `$HOME/.agents/ui-baseline/README.md` (Windows:
-`%USERPROFILE%\.agents\ui-baseline\README.md`). On the current workstation,
-open [Windows](C:/Users/Daniel.Reyna/.agents/ui-baseline/README.md) or
-`$HOME/.agents/ui-baseline/README.md` (WSL).
+`%USERPROFILE%\.agents\ui-baseline\README.md`).
 If absent, install the versioned `ui-baseline/` bundle from `cursor-config`;
 the app's `docs/suite-ui-standard.md` release copy is the fallback. No GitHub
 sign-in is required to read the installed reference. This is the single entry

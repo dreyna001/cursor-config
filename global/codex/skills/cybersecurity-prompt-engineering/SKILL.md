@@ -1,6 +1,6 @@
 ---
 name: cybersecurity-prompt-engineering
-description: "Design cybersecurity LLM call contracts, including prompts, output schemas, RAG context, and repair prompts."
+description: "Design cybersecurity LLM call contracts, including prompts, output schemas, RAG context, and repair prompts. Use when writing or changing a single cybersecurity LLM call; use cybersecurity-workflow-design for multi-step flows."
 ---
 # Cybersecurity Prompt Engineering
 

@@ -1,6 +1,6 @@
 ---
 name: review-api-data-distributed
-description: "Review APIs, schemas, storage, queues, retries, replay behavior, and distributed data risks."
+description: "Review APIs, schemas, storage, queues, retries, replay behavior, and distributed data risks. Use when reviewing changes to endpoints, schemas, storage, queues, consumers, or retry and replay paths."
 ---
 # Review API, Data, And Distributed Systems
 

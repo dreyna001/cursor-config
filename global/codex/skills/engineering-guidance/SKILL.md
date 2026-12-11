@@ -66,8 +66,8 @@ For documentation work, read [documentation layout and bootstrap](references/doc
 ## Scope boundaries
 
 - For LangGraph workflow engineering, use the separate `$langgraph-engineering` skill as the primary workflow guide; read this collection only for an additional, directly relevant standard.
-- The original `subagent-delegation.mdc` rule is intentionally superseded: Codex model and delegation routing follows the [WSL operating guidance](references/wsl-codex-operations.md#codex-model-and-subagent-routing).
-- Do not use Cursor-only actions or assume Cursor tools are available in Codex.
+- The original `subagent-delegation.mdc` rule is intentionally superseded. Codex follows the [WSL model and subagent routing](references/wsl-codex-operations.md#codex-model-and-subagent-routing); Claude Code follows the model, effort and delegation rules in its global instructions.
+- Do not use Cursor-only actions or assume Cursor tools are available in Codex or Claude Code.
 
 ## Shared frontend and report contracts
 

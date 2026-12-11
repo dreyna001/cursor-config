@@ -1,6 +1,6 @@
 ---
 name: ml-imbalance
-description: "Handle class imbalance with correct training boundaries, class weights, thresholds, PR tradeoffs, and resampling."
+description: "Handle class imbalance with correct training boundaries, class weights, thresholds, PR tradeoffs, and resampling. Use when one class is rare enough to distort accuracy, thresholds, or training."
 ---
 # Skill: ML Imbalance
 

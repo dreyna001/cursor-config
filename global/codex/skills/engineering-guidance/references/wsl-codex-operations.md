@@ -20,8 +20,7 @@ Use the app's release copy if the permanent WSL baseline is unavailable. For
 installation or repair of the permanent copy, follow the versioned
 [UI baseline and its Keeping one baseline procedure](../../../../../ui-baseline/README.md#keeping-one-baseline).
 The local copy and app release copy are readable without GitHub sign-in.
-Honor the authorized installation scope because the workstation can share the
-same physical baseline between Windows and WSL.
+Honor the authorized installation scope.
 
 ## Dependency and runtime upgrades
 

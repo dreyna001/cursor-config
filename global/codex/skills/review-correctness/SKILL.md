@@ -1,6 +1,6 @@
 ---
 name: review-correctness
-description: "Review logic, state, boundaries, replay behavior, validation paths, and correctness test gaps."
+description: "Review logic, state, boundaries, replay behavior, validation paths, and correctness test gaps. Use when reviewing any code change for bugs."
 ---
 # Review Correctness
 

@@ -1,6 +1,6 @@
 ---
 name: ml-interpretability
-description: "Explain traditional ML behavior with coefficients, feature importance, partial dependence, and approved tools."
+description: "Explain traditional ML behavior with coefficients, feature importance, partial dependence, and approved tools. Use when someone needs to know why a traditional ML model predicts what it does."
 ---
 # Skill: ML Interpretability
 

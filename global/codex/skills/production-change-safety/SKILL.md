@@ -1,6 +1,6 @@
 ---
 name: production-change-safety
-description: Run in-depth regression and live operational testing. Apply risk-based compatibility, recovery, and rollout checks to delivered products across on-premises, cloud, SaaS, and hybrid deployments.
+description: Run in-depth regression and live operational testing. Apply risk-based compatibility, recovery, and rollout checks to delivered products across on-premises, cloud, SaaS, and hybrid deployments. Use when a change can affect a delivered customer product, or when asked for thorough or in-depth testing.
 ---
 
 # Production change safety

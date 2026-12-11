@@ -1,6 +1,6 @@
 ---
 name: ml-monitoring-and-drift
-description: "Monitor traditional ML production quality, data drift, prediction drift, label lag, and retraining signals."
+description: "Monitor traditional ML production quality, data drift, prediction drift, label lag, and retraining signals. Use when a traditional ML model is deployed or being prepared for production monitoring."
 ---
 # Skill: ML Monitoring And Drift
 

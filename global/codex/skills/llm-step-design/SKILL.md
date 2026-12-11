@@ -1,6 +1,6 @@
 ---
 name: llm-step-design
-description: "Design one bounded LLM step with clear responsibilities, guardrails, and validation."
+description: "Design one bounded LLM step with clear responsibilities, guardrails, and validation. Use when adding or changing a single prompt-and-parse step inside an application."
 ---
 # LLM Step Design
 

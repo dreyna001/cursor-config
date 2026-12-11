@@ -1,6 +1,6 @@
 ---
 name: review-security
-description: "Review security-sensitive code for risks in input, secrets, auth, APIs, dependencies, infra, deployment, and LLM boundaries."
+description: "Review security-sensitive code for risks in input, secrets, auth, APIs, dependencies, infra, deployment, and LLM boundaries. Use for any security-sensitive review; for Python-only diffs, python-security-review covers Python-specific risks in more depth."
 ---
 # Review Security
 

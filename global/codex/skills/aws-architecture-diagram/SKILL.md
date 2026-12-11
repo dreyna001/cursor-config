@@ -171,7 +171,7 @@ Each diagram gets a **descriptive filename** in kebab-case, placed in the user-r
 2. Derive the filename from the user's prompt (see File Naming above)
 3. **Always create new files** unless the user explicitly asks to update an existing diagram
 4. Save the diagram to `<selected-directory>/<descriptive-name>.drawio`
-5. Validate the XML manually using available parsing tools and the checks above. The previous Cursor plugin's automatic hook and scripts are not part of this Codex skill.
+5. Validate the XML manually using available parsing tools and the checks above. This skill has no automatic validation hook or scripts, so run these checks yourself.
 6. If validation fails, fix the errors and validate again.
 7. If the user requested an export format (png, svg, pdf):
    a. Check if draw.io desktop CLI is available

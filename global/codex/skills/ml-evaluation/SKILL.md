@@ -1,6 +1,6 @@
 ---
 name: ml-evaluation
-description: "Evaluate traditional ML with business metrics, thresholds, calibration, and cohort breakdowns."
+description: "Evaluate traditional ML with business metrics, thresholds, calibration, and cohort breakdowns. Use when choosing metrics or thresholds, or comparing traditional ML models for a decision."
 ---
 # Skill: ML Evaluation
 
