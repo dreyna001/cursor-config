@@ -1,6 +1,6 @@
 ---
 name: react
-description: "Create or review React interfaces, components, hooks, and explicit UI states. Diagnose React Doctor findings and unnecessary effects."
+description: "Create or review React interfaces, components, hooks, and explicit UI states. Diagnose React Doctor findings and unnecessary effects. Use for any .tsx or .jsx change or React frontend review."
 ---
 # React Skill
 

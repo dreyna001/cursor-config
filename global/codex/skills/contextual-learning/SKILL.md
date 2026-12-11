@@ -1,6 +1,6 @@
 ---
 name: contextual-learning
-description: Recover from meaningful failures, failed approaches, or user corrections and retain verified lessons with explicit applicability conditions across projects.
+description: Recover from meaningful failures, failed approaches, or user corrections and retain verified lessons with explicit applicability conditions across projects. Use after a failed attempt, a disproven approach, or a user correction, and when deciding whether a past lesson applies.
 ---
 
 Linux/WSL only. Do not activate or invoke this skill on native Windows or macOS.

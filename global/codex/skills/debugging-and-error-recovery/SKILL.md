@@ -1,6 +1,6 @@
 ---
 name: debugging-and-error-recovery
-description: "Diagnose failures systematically, fix the underlying cause with the smallest correct change, and prove the original failure is resolved."
+description: "Diagnose failures systematically, fix the underlying cause with the smallest correct change, and prove the original failure is resolved. Use when a test, build, command, or runtime behavior fails or regresses and the cause is not yet known."
 ---
 # Debugging and Error Recovery
 

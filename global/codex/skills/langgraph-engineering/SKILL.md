@@ -1,6 +1,6 @@
 ---
 name: langgraph-engineering
-description: "Design, implement, migrate, or review LangGraph applications with durable state, model/tool boundaries, and recovery."
+description: "Design, implement, migrate, or review LangGraph applications with durable state, model/tool boundaries, and recovery. Use whenever code imports LangGraph or the task designs graph state, checkpoints, or interrupts."
 ---
 
 # LangGraph Engineering

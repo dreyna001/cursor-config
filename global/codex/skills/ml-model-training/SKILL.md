@@ -1,6 +1,6 @@
 ---
 name: ml-model-training
-description: "Train traditional ML models with Polars-first prep, proper evaluation, and saved classification or regression artifacts."
+description: "Train traditional ML models with Polars-first prep, proper evaluation, and saved classification or regression artifacts. Use when building or retraining a classification or regression model on tabular data."
 ---
 # Skill: ML Model Training
 

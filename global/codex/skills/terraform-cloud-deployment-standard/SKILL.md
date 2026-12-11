@@ -1,6 +1,6 @@
 ---
 name: terraform-cloud-deployment-standard
-description: "Design or review customer cloud infrastructure in Terraform, including secure defaults, repeatable operations, and verification."
+description: "Design or review customer cloud infrastructure in Terraform, including secure defaults, repeatable operations, and verification. Use when a change adds or modifies AWS, Azure, GCP, government-cloud, or hybrid infrastructure."
 ---
 # Terraform Cloud Deployment Standard
 

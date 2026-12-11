@@ -1,6 +1,6 @@
 ---
 name: ml-problem-framing
-description: "Frame traditional ML tasks by defining target, prediction unit, constraints, and success metrics."
+description: "Frame traditional ML tasks by defining target, prediction unit, constraints, and success metrics. Use before data work or modeling starts on a new traditional ML task."
 ---
 # Skill: ML Problem Framing
 

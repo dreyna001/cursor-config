@@ -1,6 +1,6 @@
 ---
 name: review-maintainability-architecture
-description: "Review maintainability, architecture boundaries, stale code, observability, config hygiene, and docs gaps."
+description: "Review maintainability, architecture boundaries, stale code, observability, config hygiene, and docs gaps. Use when reviewing the structure, module boundaries, logging, configuration, or documentation of a change."
 ---
 # Review Maintainability And Architecture
 

@@ -1,6 +1,6 @@
 ---
 name: ml-hyperparameter-tuning
-description: "Tune traditional ML models with bounded search spaces, correct CV boundaries, and baseline-aware selection."
+description: "Tune traditional ML models with bounded search spaces, correct CV boundaries, and baseline-aware selection. Use when tuning a traditional ML model after a baseline exists."
 ---
 # Skill: ML Hyperparameter Tuning
 

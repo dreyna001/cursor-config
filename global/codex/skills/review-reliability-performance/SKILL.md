@@ -1,6 +1,6 @@
 ---
 name: review-reliability-performance
-description: "Review resilience, failure handling, efficiency, scaling, retries, integrations, and hot paths."
+description: "Review resilience, failure handling, efficiency, scaling, retries, integrations, and hot paths. Use when reviewing timeouts, retries, error handling, external calls, concurrency, or performance-sensitive code."
 ---
 # Review Reliability And Performance
 

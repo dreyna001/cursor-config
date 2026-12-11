@@ -1,6 +1,6 @@
 ---
 name: ml-baselines
-description: "Establish dummy, linear, and lightweight tree baselines before complex traditional ML models."
+description: "Establish dummy, linear, and lightweight tree baselines before complex traditional ML models. Use at the start of any traditional ML modeling task, before tuning or complex models."
 ---
 # Skill: ML Baselines
 

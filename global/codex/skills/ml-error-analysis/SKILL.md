@@ -1,6 +1,6 @@
 ---
 name: ml-error-analysis
-description: "Diagnose traditional ML mistakes with false-positive, false-negative, cohort, label, and feature analysis."
+description: "Diagnose traditional ML mistakes with false-positive, false-negative, cohort, label, and feature analysis. Use after evaluating a model, when deciding why it misses and what to fix next."
 ---
 # Skill: ML Error Analysis
 
