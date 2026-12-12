@@ -38,7 +38,7 @@ describe("suite request and validation boundaries", () => {
       await expect(readJson(new Response(body), () => null, options)).rejects.toMatchObject({ status: 502, kind: "invalid_response" });
   });
   it("preserves schema transforms/defaults and returns keyed validation issues", () => {
-    const schema = z.object({ title: z.string().trim().min(1, "Required"), count: z.number().default(1) });
+    const schema = z.object({ title: z.string().check(z.trim(), z.minLength(1, "Required")), count: z._default(z.number(), 1) });
     expect(parseWithSchema(schema, { title: "  Title " })).toEqual({ title: "Title", count: 1 });
     expect(parseWithSchema(schema, { title: 4 })).toBeNull();
     expect(validateFields(schema, { title: " " })).toMatchObject({ success: false, errors: { title: "Required" } });

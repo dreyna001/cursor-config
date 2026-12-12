@@ -31,4 +31,14 @@ test('popup and tabs retain keyboard behavior',async({page})=>{
 test('constrained desktop dialog and enlarged content stay reachable',async({page})=>{
  await page.setViewportSize({width:640,height:480});await page.evaluate(()=>document.documentElement.style.fontSize='32px');await page.getByRole('button',{name:'Open confirmation'}).click();const d=page.getByRole('alertdialog');await expect(d).toBeVisible();const box=await d.boundingBox();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(640);expect(box!.y+box!.height).toBeLessThanOrEqual(480);for(const b of await d.getByRole('button').all()){await b.scrollIntoViewIfNeeded();await expect(b).toBeInViewport();}await page.keyboard.press('Escape');
 });
+test('search dialog keeps its top edge while results grow and fills the viewport',async({page})=>{
+ for(const [width,height] of [[1440,900],[1920,1080],[1280,720]]){await page.setViewportSize({width,height});await page.getByRole('button',{name:'Open search'}).click();
+  const d=page.getByRole('dialog',{name:'Search example'});await expect(d).toBeVisible();const before=(await d.boundingBox())!;
+  expect(before.width).toBe(680);expect(Math.round(before.y)).toBe(Math.round(Math.max(16,height*.08)));
+  await d.getByRole('textbox',{name:'Search example items'}).fill('a');const results=d.getByRole('list',{name:'Search results'});await expect(results.getByRole('listitem')).toHaveCount(80);
+  const after=(await d.boundingBox())!,list=(await results.boundingBox())!;expect(after.y).toBe(before.y);
+  expect(after.y+after.height).toBeLessThanOrEqual(height-16+1);expect(list.height).toBeGreaterThan(height-before.y-16-13*16);
+  expect(await results.evaluate(el=>el.scrollHeight>el.clientHeight&&getComputedStyle(el).overflowY==='auto')).toBe(true);
+  await page.keyboard.press('Escape');await expect(d).toHaveCount(0);await expect(page.getByRole('button',{name:'Open search'})).toBeFocused();}
+});
 test('reduced motion retains controls and removes transitions',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await expect(page.getByTestId('primary')).toHaveCSS('transition-duration','0s');});

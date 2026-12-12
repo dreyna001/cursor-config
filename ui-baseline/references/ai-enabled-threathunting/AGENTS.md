@@ -82,6 +82,12 @@ Run `python3 scripts/check_suite_ui.py` and relevant rendered/workflow checks.
 Preserve each app's layouts, accessible primitives, features, intended behavior,
 draft/review guards and print/export contracts. Document necessary exceptions.
 
+Use one vertical inset between the workspace tab strip and the first heading or
+control. Let the shared tab panel supply that gap. Do not stack extra top margin,
+padding, or an empty spacer inside the panel. Match adjacent tabs and preserve
+heading sizes, focus outlines, and zoom reflow. Check the tab-to-content gap in
+desktop Playwright when changing a panel's spacing.
+
 For shared UI work, complete the central baseline's **Interaction and accessibility**
 checks and its role/state coverage record. Exercise keyboard focus and bypass,
 modal/popup semantics, disabled/readonly/validation, loading/error announcements,

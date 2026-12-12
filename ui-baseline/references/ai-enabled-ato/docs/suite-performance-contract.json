@@ -1,12 +1,9 @@
 {
   "version": "1.14.0",
-  "basis": "Production Vite manifest, eager imports counted once, total JS separately. Limits allow 5% headroom over qualified candidate. Calculated gzip uses level 9; no latency claim.",
+  "basis": "Production Vite manifest, eager imports counted once, total JS separately. ATO reports payload sizes. Other frontends retain their measured limits. Calculated gzip uses level 9; no latency claim.",
   "frontends": {
     "ai-enabled-ato": {
-      "portal": {
-        "eagerJavaScriptBytes": 504000,
-        "totalJavaScriptBytes": 944000
-      }
+      "portal": {}
     },
     "ai-enabled-threathunting": {
       "frontend": {

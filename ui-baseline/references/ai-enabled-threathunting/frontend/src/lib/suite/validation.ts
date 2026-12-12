@@ -6,13 +6,18 @@ export function parseWithSchema<T>(schema: { safeParse: (value: unknown) => { su
   return result.success ? result.data ?? null : null;
 }
 export type FieldErrors = Record<string, string>;
-export function validateFields<T>(schema: z.ZodType<T, z.ZodTypeDef, unknown>, value: unknown):
+type FieldSchema<T> = {
+  safeParse: (value: unknown) =>
+    { success: true; data: T } |
+    { success: false; error: { issues: ReadonlyArray<{ path: ReadonlyArray<PropertyKey>; message: string }> } };
+};
+export function validateFields<T>(schema: FieldSchema<T>, value: unknown):
   { success: true; data: T; errors: FieldErrors } | { success: false; errors: FieldErrors } {
   const result = schema.safeParse(value);
   if (result.success) return { success: true, data: result.data, errors: {} };
   const errors: FieldErrors = {};
   for (const issue of result.error.issues) {
-    const key = issue.path.join(".") || "_form";
+    const key = issue.path.map(String).join(".") || "_form";
     errors[key] ??= issue.message;
   }
   return { success: false, errors };

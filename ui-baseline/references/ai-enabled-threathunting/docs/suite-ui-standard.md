@@ -1,6 +1,6 @@
 # Suite Workspace UI Standard
 
-Version: **1.16.1** (2026-12-05). Guidance update. Shared by ATO Workspace, Threat Hunt Workspace,
+Version: **1.17.0** (2026-12-11). Shared search dialog size. Shared by ATO Workspace, Threat Hunt Workspace,
 and Incident Response Workspace, including its four deployment variants.
 Editorial consolidation: **2026-12-04**; icon and selection-state guidance: **2026-12-05**.
 
@@ -14,6 +14,7 @@ source of shared rules.
 - [Authority and scope](#authority-and-scope): precedence and preservation of
   each app's intended behavior, layouts, features and newer approved work.
 - [Shared components and drift prevention](#shared-components-and-drift-prevention): canonical source, approved variants and automated parity gates.
+- [Button hierarchy](#button-hierarchy): primary, secondary and destructive action roles.
 - [Shared frontend foundations](#shared-frontend-foundations-and-independent-deployment): routing, transport, state, forms, validation and standalone builds.
 - [Frontend stack and Python compatibility](#frontend-stack-and-python-compatibility): current pins, toolchain alignment and documented holds.
 - [Visual adaptation](#visual-adaptation): how to use the common design language
@@ -257,6 +258,12 @@ hashes. These files are one suite release, not six independently evolving forks.
   focus containment/restoration, accessible title/description, Cancel-first focus,
   busy dismissal/duplicate-submit protection and inline actionable failures.
   Existing larger inspectors keep their documented wide layout and callbacks.
+- **Dialog sizes:** `default` (520px) for confirmations; `wide` (680px) for forms
+  and inspectors; `search` for search-and-pick popouts such as Go to. `search`
+  uses ATO's Search workspace width (680px), sits `max(16px, 8dvh)` from the top so
+  the search field stays put while results change, and gives the results list
+  (`suite-dialog-results`) the remaining viewport height with its own scrolling.
+  Use `search` for new pickers instead of sizing a dialog in app CSS.
 - These dimensions describe the default at a 16px root. Text and primary field/
   button heights scale with enlarged text. Explicit compact/icon/composer and
   wrapping layouts use the same shared implementation; they are not permission
@@ -300,6 +307,28 @@ Record actual browser, role, route and state results with the applicable release
 acceptance, including whether the evidence is synthetic or live.
 
 Shared component source parity does **not** prove every product screen looks or behaves identically. The shared foundation contract below now owns routing, transport, state, form and validation parity, with domain-specific adapters preserving each product's semantics.
+
+### Button hierarchy
+
+Use **one obvious blue primary action per decision**. A form, dialog, or
+related group of actions should have at most one filled primary button, for
+the next action that advances that task. Change the primary as the workflow
+changes, and leave it out when there is no primary next step.
+
+- **Blue** (`default`) advances the current decision, such as Save, Approve or
+  Run. Keep alternative actions in the same decision secondary.
+- **Grey** (`outline` or `secondary`) supports the primary, opens options,
+  navigates, or dismisses without loss. A control that only opens a destructive
+  confirmation may be grey, as in ATO access rows. Its committing action is red.
+- **Red** (`destructive`) commits destructive actions such as deleting saved
+  work, discarding unsaved edits, revoking access or stopping an in-flight run.
+  Use it for the explicit destructive action in a confirmation, with a grey
+  safe exit. Keep existing confirmation and permission requirements.
+
+Blue text links, focus indicators, and selected states are not primary buttons.
+Use selection styling and accessible state for toggles and choices. Disabled
+buttons retain their semantic variant. Verify the hierarchy in the browser as
+the decision changes, including edit, review, error and confirmation states.
 
 ## Shared frontend foundations and independent deployment
 

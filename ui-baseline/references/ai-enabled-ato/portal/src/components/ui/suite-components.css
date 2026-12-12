@@ -69,6 +69,12 @@
   width:calc(100vw - 32px); max-width:520px; max-height:calc(100dvh - 32px); overflow:auto; margin:0; padding:0;
   border:1px solid #30363d; border-radius:8px; background:#161b22; color:#bbc6d3; font-family:var(--workspace-font-ui); }
 .suite-dialog--wide { max-width:680px; }
+/* Search-and-pick popouts (Go to and similar pickers): ATO Search workspace sizing. The dialog stays
+   anchored near the top so the search field does not move while results change; put .suite-dialog-results
+   on the results list so it fills the remaining viewport height and scrolls. */
+.suite-dialog--search { --suite-dialog-search-top:max(16px, 8dvh); max-width:680px; top:var(--suite-dialog-search-top); transform:translate(-50%,0);
+  max-height:calc(100dvh - var(--suite-dialog-search-top) - 16px); }
+.suite-dialog--search .suite-dialog-results { max-height:max(7rem, calc(100dvh - var(--suite-dialog-search-top) - 13rem + 16px)); overflow-y:auto; overscroll-behavior:contain; }
 .suite-dialog { display:block !important; min-height:0 !important; padding:0 !important; border-radius:8px !important; background:#161b22 !important; }
 .suite-dialog-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:20px 20px 12px; }
 .suite-dialog-title { border-color:#30363d; margin:0; padding:0; font-size:1.125rem; font-weight:600; line-height:1.4; color:#e6edf3; }

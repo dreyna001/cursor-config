@@ -14,7 +14,8 @@ export type DialogProps = {
   onClose: () => void;
   busy?: boolean;
   role?: "dialog" | "alertdialog";
-  size?: "default" | "wide";
+  /** default: confirmations (520px). wide: forms and inspectors (680px). search: search-and-pick popouts such as Go to (680px, anchored near the top, results fill the viewport). */
+  size?: "default" | "wide" | "search";
   showClose?: boolean;
   dismissOnOutside?: boolean;
   initialFocusRef?: React.RefObject<HTMLButtonElement | null>;
@@ -33,7 +34,7 @@ export function Dialog({ open, title, description, children, actions, onClose, b
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="suite-dialog-overlay workspace-motion-overlay" onClick={() => { if (dismissOnOutside && !busy) onClose(); }} />
       <DialogPrimitive.Content ref={content} role={role} aria-modal="true" {...(!description ? { "aria-describedby": undefined } : {})}
-        className={cn("suite-dialog workspace-typography workspace-popup-viewport", size === "wide" && "suite-dialog--wide", className)}
+        className={cn("suite-dialog workspace-typography workspace-popup-viewport", size === "wide" && "suite-dialog--wide", size === "search" && "suite-dialog--search", className)}
         data-suite-component="dialog" data-size={size} aria-busy={busy || undefined}
         onOpenAutoFocus={event => {
           opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;

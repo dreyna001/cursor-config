@@ -10,7 +10,7 @@ import { Input } from "../../src/components/ui/input";
 import { Button } from "../../src/components/ui/button";
 import "./suite-components-context.css";
 const scope = createStateScope(() => 0);
-const titleSchema = z.object({ title: z.string().trim().min(2, "Enter at least two characters.") });
+const titleSchema = z.object({ title: z.string().check(z.trim(), z.minLength(2, "Enter at least two characters.")) });
 
 function SnapshotWriter() {
   const queue = scope.useSnapshot()!;

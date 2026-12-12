@@ -3,11 +3,25 @@
   "policy": "Reviewed existing specialized controls only. New generic actions/fields must use shared primitives. Inventory changes require review, reason and browser evidence; never silently rebaseline.",
   "nativeControls": [
     {
+      "path": "frontend/src/components/ui/ato-search-field.tsx",
+      "tag": "button",
+      "sha256": "3043d394d4587210a6b16e6a026f874e68249e04877c5b1eda7c67485b79e22d",
+      "count": 1,
+      "reason": "ATO's reviewed 30 px clear control inside the 36 px search field, scoped to Go to. Browser coverage: frontend/e2e/hunts-reference.spec.ts."
+    },
+    {
       "path": "frontend/src/EvidenceInspector.tsx",
       "tag": "button",
-      "sha256": "4f9d59ad1bb06d5473b203bd5dcfc6ecce103e6d296d966332b14b194e2295b1",
+      "sha256": "4e8d06d9a44e944e3409ea3173c847898af1aabe3b2789de9277fea78160699a",
       "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/EvidenceInspector.tsx",
+      "tag": "button",
+      "sha256": "5e9c35cfc5570c0f97ff33e5617241479535fbdba378221c3700d54ec2987e43",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
     },
     {
       "path": "frontend/src/EvidenceInspector.tsx",
@@ -19,9 +33,9 @@
     {
       "path": "frontend/src/EvidenceInspector.tsx",
       "tag": "button",
-      "sha256": "aa5107a0fb367344acad2c772a8ac2bc3f5596b47e9398e5c894adc70cbf0613",
+      "sha256": "5e586c83d303634a057e8267bf103f381ca7dfccc4295143e87efc7f03c115db",
       "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "reason": "Reviewed Source values evidence-workspace navigation tab, matching the existing native Records, Event timeline, Relationships and Searches tabs with transparent underline styling. Preserves switchWorkspace source-inventory open/close callbacks and saved report revision URL identity. Desktop Chromium, Firefox and WebKit coverage: frontend/e2e/source-inventory.spec.ts opens the exact saved report revision, checks selected/hover tab styling and exports its inventory identity."
     },
     {
       "path": "frontend/src/EvidenceInspector.tsx",
@@ -40,58 +54,51 @@
     {
       "path": "frontend/src/FindingsDesk.tsx",
       "tag": "button",
-      "sha256": "e2d77c4b44a296281f8e79d7321d0ccc283f29367ca8a5c7733f651d28eaad5f",
+      "sha256": "8dc768bb394a3c085a2afe9efced617fabd657fc0f9f0f81edc892e78cf5c4ef",
       "count": 1,
       "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
     },
     {
       "path": "frontend/src/FindingsDesk.tsx",
       "tag": "button",
-      "sha256": "e966c3f1d615dd49d1001b9942f47cafa514fd9620e995c56eb1ce99494a7e95",
+      "sha256": "8e9d1a03928055c2935073fd270b01c2c4ba013fdda61c3cef25dfa67ba52456",
       "count": 2,
       "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
     },
     {
       "path": "frontend/src/FindingsDesk.tsx",
       "tag": "button",
-      "sha256": "ffc16a5bee4034617b8756e8334bbd2d1b28d35993ae8b3188b0e64f025d112b",
+      "sha256": "befee0aef7cdacb9c1020a0baef7b1747081e948a53f5518e7052154766f79a5",
       "count": 1,
       "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+    },
+    {
+      "path": "frontend/src/GuidedWorkspace.tsx",
+      "tag": "button",
+      "sha256": "cf4144f1b323b331f871703e69a596695f632955317657cda76c56b65b0809b9",
+      "count": 1,
+      "reason": "Preserves the shared navigation row sizing and the guarded return to Hunts from each workspace section."
+    },
+    {
+      "path": "frontend/src/GuidedWorkspace.tsx",
+      "tag": "button",
+      "sha256": "7823c7dd34c30c6ac28988870f7ef311dd257a5088d6036ba2472654e4a0d785",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
     },
     {
       "path": "frontend/src/GuidedWorkspace.tsx",
       "tag": "button",
       "sha256": "47e48f979a36eb076403927ace68931a995e9f6c8b228909af342888ddc1cdbc",
       "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
-    {
-      "path": "frontend/src/GuidedWorkspace.tsx",
-      "tag": "button",
-      "sha256": "8f7210e252dd031d029abf21efc2096c4846461447ee0d6f34bcbf2409ffda0e",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
-    {
-      "path": "frontend/src/GuidedWorkspace.tsx",
-      "tag": "button",
-      "sha256": "bd25165a52c54934d49f8ae355f8a496060b05265c537501d9623dc7a8b03c99",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
     },
     {
       "path": "frontend/src/GuidedWorkspace.tsx",
       "tag": "button",
       "sha256": "fc914a70015a5a905649c40e725f3d986831d020c72986942ad7b8a3acc8241a",
       "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
-    {
-      "path": "frontend/src/HuntPlanReview.tsx",
-      "tag": "button",
-      "sha256": "64745456c118e00a0ffc30db01616c6f1567363f83281c8a10966e6386761f4e",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
     },
     {
       "path": "frontend/src/HuntPlanReview.tsx",
@@ -105,28 +112,21 @@
       "tag": "textarea",
       "sha256": "0d1617b237706c6fea59a44b6b1f533a44126ed722b0355643d2eb2364830004",
       "count": 1,
-      "reason": "Monospaced source/JSON editor; preserve authored content and editor geometry."
+      "reason": "Monospaced source/JSON editor; preserve authored content and editor geometry. Advanced tools adds no-wrap, size and located-validation descriptions."
     },
     {
       "path": "frontend/src/HuntProgramPanel.tsx",
       "tag": "input",
-      "sha256": "d73f5a9030fc55a259abc573a95244196c182d2ca42adb45944820f7ba7004b5",
+      "sha256": "097508e97d5f7b1690f2fa2dab73d056b947e7d9c4150857df959b17c7b00af0",
       "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
+      "reason": "Existing schedule approval checkbox, same label and native interaction. Its checked value now binds to the schedule version and template hash so a changed version clears the analyst confirmation before expected-version approval."
     },
     {
       "path": "frontend/src/NewHuntForm.tsx",
       "tag": "input",
-      "sha256": "f5b8b27c5f90667b07f5c93649de518f3d91b85458ccab48eabdd48566758aed",
+      "sha256": "3f19c1e336129020a69ca6ba249e13d61ad6acf284903d4e9c60ec4acd248446",
       "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
-    },
-    {
-      "path": "frontend/src/ReportOverview.tsx",
-      "tag": "button",
-      "sha256": "c5a078cd0e799561bb49841a00b5dfb210b85676f146d7ce7984344cf08907a7",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "reason": "Reviewed native file picker reused by composer Attach text and supporting-context import; extension, size, append/replace/cancel and stale-read guards remain. Browser evidence: new-hunt-conversation-implementation-20261031.md."
     },
     {
       "path": "frontend/src/SearchActivity.tsx",
@@ -138,9 +138,9 @@
     {
       "path": "frontend/src/ThreatHuntApp.tsx",
       "tag": "button",
-      "sha256": "0088d5190989a9b960659772e55cae8c87163932a2caf4102a0b00cbc6bd5dc5",
+      "sha256": "6a5d7c667ec4fad3e4647492f78caccc9b114c3b81dff82c1172f6786208548a",
       "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
     },
     {
       "path": "frontend/src/ThreatHuntApp.tsx",
@@ -152,16 +152,151 @@
     {
       "path": "frontend/src/ThreatHuntApp.tsx",
       "tag": "textarea",
-      "sha256": "4bb5dd08622cd7be5646bc182dfc236fee3d3bb47e4e25316a3931dfea6fdc0e",
+      "sha256": "e58248710582bbaa3de6b7822751fd7bef7a9b85dcf5d5c6e7bb44a45d765a5e",
       "count": 1,
       "reason": "Monospaced source/JSON editor; preserve authored content and editor geometry."
     },
     {
       "path": "frontend/src/ThreatHuntApp.tsx",
       "tag": "textarea",
-      "sha256": "90182398ccbc945bb5712819e5f443df65cfbcb6b30af42ae7a6e36d63ebde2a",
+      "sha256": "610033ea43709b0eff2f78667b0f410fa940b927741305411af12fb5901a337f",
       "count": 1,
-      "reason": "Monospaced source/JSON editor; preserve authored content and editor geometry."
+      "reason": "Existing monospaced canonical plan JSON editor; preserve content, callbacks and geometry. Rename its input ID and associated label to avoid collision with the new Advanced section anchor."
+    },
+    {
+      "path": "frontend/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "0b2426ad3aa3483eb29b9dca8249174a63c0290a127c97ba124f74249f1658dc",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "1911c126952c76b5e5ce7d79159937884255ae2ee8df2f4da1329b3a12e34b8e",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "247fea69e239f6813884bf71c925a27190e5b581382d8dcc2ffca8523d886719",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "37ac1939685538cb82987d351783e2703a9488043f5352eaedfac53d7235ceff",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "a98b1c5122f04778048a0c8ead55fe1f05dfb8f160788930e9ee4c846a29f03b",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "c70af4ae64233c196a6ff0cfb013114bf5c6da8f063766321eccbeea31a373d7",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/date-input.tsx",
+      "tag": "dialog-surface",
+      "sha256": "c92af1cd3a02d0b12b2ebc4a1712dd11830c30fc5b63e8e18f77604b32944b76",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/file-upload-button.tsx",
+      "tag": "input",
+      "sha256": "bc6e0460b9b6c7d0c19d684ca25c4fff8760c1a8b2b6f08d5fa8354aaec51053",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/workspace-fields.tsx",
+      "tag": "button",
+      "sha256": "51608770eab373ccbfa642b3463ffac3618fff8f44c38bbfc0845e65a8f1085e",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/workspace-fields.tsx",
+      "tag": "button",
+      "sha256": "5f8e5b5cb5c4aeb6573cf07b1f62c25881d346a4b68db88548a7313022595f62",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/workspace-fields.tsx",
+      "tag": "button",
+      "sha256": "98140f8c34fdf4081dde39d9a018f57af277779aefdf14108424d61e33b953e2",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    },
+    {
+      "path": "frontend/src/components/ui/workspace-fields.tsx",
+      "tag": "button",
+      "sha256": "ef2c804147e488421ae56ca51044db21005a36814151ad88378c4dcb4b765b02",
+      "count": 1,
+      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+    }
+  ],
+  "approvedRedesigns": [
+    {
+      "path": "frontend/src/hunts-reference.css",
+      "sha256": "c6b8e206d9ab10033cfabe977cde81a1a06408c3fe117793ba9da6462a974cb6",
+      "scope": ".vs-hunts-reference",
+      "review": "docs/enterprise-ui-visual-standard.md",
+      "reason": "Approved Hunts layout with page search, direct Origin and Status filters, and Updated sorting. Verified the four column headers use the same rendered font, size, weight and color in desktop Chromium."
+    },
+    {
+      "path": "frontend/src/workspace-header-tabs.css",
+      "sha256": "3e10c018e0204e82aef95ece79bc7cf41423dbdf951febbf3026714863a89623",
+      "scope": ".vs-header-tabs",
+      "review": "docs/enterprise-ui-visual-standard.md",
+      "reason": "The user selected ATO Controls header styling for equivalent Hunts filters and hunt workspace links. Shared primitives retain their keyboard, focus and navigation behavior."
+    },
+    {
+      "path": "frontend/src/new-hunt-conversation.css",
+      "scope": ".vs-intake-reference",
+      "sha256": "bd96302f441ef62c49a0611745bb1bffda9e01e7900de4b4c748091ebf2d74b8",
+      "review": "docs/enterprise-ui-visual-standard.md",
+      "reason": "User-approved conversation-first manual and scheduled intake: content-sized reply bubbles, persistent growing composer, compact Context and Search window dialogs. Reuse ATO/IR interaction patterns and shared primitives; preserve source context, drafts, uncertain-request recovery and exact plan/schedule approvals. Desktop rendered review is recorded in design-qa.md."
+    },
+    {
+      "path": "frontend/src/investigation-reference.css",
+      "sha256": "9c1f1150a396563d706e36ca778a6ce784f6c202402d3e285b0349c04c6d3993",
+      "scope": ".vs-investigation-reference",
+      "review": "docs/enterprise-ui-visual-standard.md",
+      "reason": "ATO-aligned Investigation uses the hunt identity and saved scope, separates coverage caveats from budgets, and highlights the cited record in the dock. Preserve the conversation, approval and source bindings."
+    },
+    {
+      "path": "frontend/src/report-reference.css",
+      "sha256": "b5e9da26402f42a3058b79309eb242c994c497b2d12ac72beac86f9830fe9de6",
+      "scope": ".vs-report-reference",
+      "review": "docs/enterprise-ui-visual-standard.md",
+      "reason": "User approved Report reference with continuous assessment/answers and reserved source pane; retain shared controls, all saved content/citations, editing and PDF lifecycle."
+    },
+    {
+      "path": "frontend/src/evidence-reference.css",
+      "sha256": "97a99cf64761eedad0d3a5a546004330486803426c74d34f5e2ce27db0325009",
+      "scope": ".vs-evidence-reference",
+      "review": "docs/enterprise-ui-visual-standard.md",
+      "reason": "User approved full-width flat Evidence selection rows: titles use the available row width, Record N joins the retained time/source/type metadata, selected rows use the local ATO tint and 2px inset line, and keyboard focus stays inside the scroll clip. Keep the saved-record count beside the filters, saved facts, identifiers, provenance, selection callbacks and bounded read/export behavior. Desktop Chromium, Firefox and WebKit evidence is recorded in the existing visual review."
+    },
+    {
+      "path": "frontend/src/configuration-reference.css",
+      "sha256": "b69cd92d9d0794455c41ed13a6412661c0a9c90773c1247a34a4fc66a58f12ba",
+      "scope": ".vs-configuration-reference",
+      "review": "docs/enterprise-ui-visual-standard.md",
+      "reason": "Approved Connections service table and Settings layout, including aligned default and deployment maximum columns for new plans. Verified the independent details disclosures in desktop Chromium with sample data. Status polling, diagnostic redaction and Settings access controls use the existing application logic."
     }
   ]
 }

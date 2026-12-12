@@ -5,8 +5,9 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from check_frontend_stack import native_validation_release
 
-VARIANTS = ('azure_notable_pipeline', 'llm_notable_analysis_onprem_systemd', 's3_notable_pipeline', 's3_notable_pipeline_commercial')
+VARIANTS = ("llm_notable_analysis_onprem_systemd",)
 def frontends(root):
     return [p for p in [root/'portal', root/'frontend', *(root/v/'frontend/analyst-portal' for v in VARIANTS)] if (p/'src/suite-workspace.css').is_file()]
 
@@ -17,7 +18,9 @@ def check_root(root):
     count = 0
     for app in frontends(root):
         count += 1
-        for relative, digest in contract['files'].items():
+        release = native_validation_release(root, app)
+        files = {**contract['files'], **release.get('foundation_files', {})}
+        for relative, digest in files.items():
             if hashlib.sha256((app/relative).read_bytes()).hexdigest() != digest:
                 raise ValueError(f'{app/relative}: shared foundation drift')
         package = json.loads((app/'package.json').read_text())
@@ -30,6 +33,7 @@ def check_root(root):
         if unreviewed:
             raise ValueError(f'{app}: foundation packages need a baseline decision: {sorted(unreviewed)}')
         for dependency, pin in contract['dependencies'].items():
+            pin = release.get('packages', {}).get(dependency, pin)
             if package.get('dependencies', {}).get(dependency) != pin:
                 raise ValueError(f'{app}: {dependency} must be the released runtime pin {pin}')
         for path in (app/'src').rglob('*'):

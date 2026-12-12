@@ -1,3 +1,58 @@
+## Search dialog size — 2026-12-11
+
+v1.17.0 adds the shared `search` dialog size (ATO Search workspace sizing:
+680px wide, anchored `max(16px, 8dvh)` from the top, `suite-dialog-results`
+filling the remaining viewport). Shared dialog source, CSS, component fixture and
+contract hashes match byte for byte in Threat Hunt, ATO and the active Incident
+Response frontend (`check_suite_components.py` with both peers passed).
+
+- Component fixture (`npm run test:components`): 18/18 in Chromium, Firefox and
+  WebKit in each of the three frontends, including the new search-dialog test
+  (680px width, fixed top edge while results grow, scrolling results at
+  1280×720, 1440×900 and 1920×1080, Escape restores focus).
+- Threat Hunt Go to: build passed; `hunts-reference`, `record-list-layout` and
+  `desktop-accessibility` 26/26 under xvfb.
+- ATO Search workspace: typecheck and build passed; `go-to-search`,
+  `workspace-ux-polish`, `filename-cap`, `scroll-list-fade` 32/33. The failing
+  organization-defaults fade test also fails on the unchanged base revision.
+- Incident Response: typecheck passed; it has no search dialog to adopt.
+- Known gaps: Threat Hunt's `check_suite_ui.py --peer` reports Incident Response's
+  documented `zod/mini` validation module as foundation drift (unchanged for four
+  weeks), and the offline app comparison still expects three retired IR
+  frontend paths. Synthetic fixtures only; no deployment.
+
+## Button hierarchy — 2026-12-07
+
+Local guidance v1.16.2 defines action roles. The three app standards, histories,
+shared component manifests, and active CSS copies match byte for byte. Shared
+component hashes and CSS declarations are unchanged. The retired IR snapshots
+retain their provenance. Independent Threat Hunt and ATO source checks pass.
+Cross-repo stack/foundation pins already differ, and the offline app-comparison
+helper still expects three retired IR frontend paths. No peers were deployed.
+
+Threat Hunt verification used the `38e3196` working tree and the local
+`threat-hunting:button-hierarchy-38e3196` image
+(`sha256:11caac8844f211cc5d50a3ae0b9a612e2d37914ba759fa1871e18caa88291b5d`).
+The production build, 460 unit tests, terminology check and focused desktop
+Playwright checks passed. Chromium, Firefox and WebKit checked schedule create,
+edit, approval, access and restore, report editing, plan editing, evidence
+display, investigation resume, action history, old recurring controls and
+hunt-load recovery. The focused detection-draft hierarchy passed in all three.
+Two native Chromium desktop zoom cases covered the schedule workspace and the
+detection-draft confirmation.
+The broader detection-draft handoff passed in Chromium and WebKit. Firefox's
+existing custom selector for the detection builder does not expose values for
+field options defined without an explicit value, so that full Firefox journey
+was not qualified. API responses in the Playwright fixture suite are synthetic.
+
+A separate 1440×900 Chromium check signed into the live local demo before and
+after the update. The same schedule editor showed eight primary-styled controls
+before and one after. Weekday selection stayed visible and accessible. The grey
+edit action and red revoke/confirmation rendered. Escape canceled the prompt,
+all eight schedules remained, and no app API mutations or JavaScript errors
+occurred after sign-in. Worker and database images were unchanged. No live
+hunts were run.
+
 ## Icon roles and selection visibility — 2026-12-05
 
 Guidance v1.16.1 is published in Threat Hunt `6d89d86` (included in `832b13b`),

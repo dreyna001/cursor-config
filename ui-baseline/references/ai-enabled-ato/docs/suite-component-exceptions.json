@@ -1,21 +1,7 @@
 {
-  "version": "1.12.0",
+  "version": "1.13.0",
   "policy": "Reviewed existing specialized controls only. New generic actions/fields must use shared primitives. Inventory changes require review, reason and browser evidence; never silently rebaseline.",
   "nativeControls": [
-    {
-      "path": "portal/src/components/ssp-workspace/AgencyTemplatePanel.tsx",
-      "tag": "input",
-      "sha256": "82621715caca7c57fc81d9b7f66638c2f92f17801306fb15c154c4887265a70b",
-      "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
-    },
-    {
-      "path": "portal/src/components/ssp-workspace/CommonProvidersEditor.tsx",
-      "tag": "button",
-      "sha256": "111c0b412792db78dc4b5168626e426122b5edec31083f90a5e57c21b4379a7f",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
     {
       "path": "portal/src/components/ssp-workspace/CommonProvidersEditor.tsx",
       "tag": "input",
@@ -33,37 +19,23 @@
     {
       "path": "portal/src/components/ssp-workspace/ControlWorkbench.tsx",
       "tag": "button",
-      "sha256": "0289ad363ddd23cdb99a0b6920ca5f78d1c55fc01ea98f441e441cbb77fc75ba",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
-    {
-      "path": "portal/src/components/ssp-workspace/ControlWorkbench.tsx",
-      "tag": "button",
       "sha256": "296bdd390eb58ede765c4ae3086b431a0116d0dd3e8856d3ab29338ff9450fc8",
       "count": 1,
       "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
     },
     {
       "path": "portal/src/components/ssp-workspace/ControlWorkbench.tsx",
-      "tag": "button",
-      "sha256": "8b7a73c09a0ff4ad535dac1ef4eea79da694c8030458975fb1ddda72d1a922e0",
+      "tag": "input",
+      "sha256": "e69f4f1cacf858152e96a5c11145df33b5e99ff7d3d2440491c92733e2ed2a10",
       "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "reason": "Existing bulk-review checkbox retains its control-draft and pending-action guards. Provider management now lives in System Setup; provider picker changes remain control drafts. Covered by controls-layout.spec.ts bulk selection and guarded provider-move journeys."
     },
     {
       "path": "portal/src/components/ssp-workspace/ControlWorkbench.tsx",
       "tag": "input",
-      "sha256": "07dd46fd4d6144fb63ed4c2c46c92a593fb3a7b563e0dec0bcae71af04a3e844",
+      "sha256": "77d9d1a08a306aa701a42079c43188c5ec8ffd8343d8fccdc719994c3b6ef0a7",
       "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
-    },
-    {
-      "path": "portal/src/components/ssp-workspace/ControlWorkbench.tsx",
-      "tag": "input",
-      "sha256": "90b97cdc81516fb8a1796fe5a2993c4c74115e2e5b738613f0ba4f30be2bd4cc",
-      "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
+      "reason": "Native per-document source-link checkbox with a filename-specific accessible name. Browser checkbox state mirrors the saved-source draft; saving or re-analysis remains guarded by the control workflow. Interaction is covered by portal/e2e/security/control-source-reanalysis.spec.ts."
     },
     {
       "path": "portal/src/components/ssp-workspace/ControlWorkbench.tsx",
@@ -73,60 +45,18 @@
       "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
     },
     {
-      "path": "portal/src/components/ssp-workspace/EvidencePanel.tsx",
-      "tag": "input",
-      "sha256": "7ccd067691ed80a99fe5e41a60e2b1cec487caf9a60e25350f5d65385eff25d2",
-      "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
-    },
-    {
-      "path": "portal/src/components/ssp-workspace/EvidencePanel.tsx",
-      "tag": "input",
-      "sha256": "e6162ff92e2ee5b8372b0cfa00b1362af347afe639db4132b0b5f39558cc8e08",
-      "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
-    },
-    {
-      "path": "portal/src/components/ssp-workspace/EvidenceUpdateWorkflow.tsx",
-      "tag": "button",
-      "sha256": "073958ae921d66f23da6e156dfa1dca93e97e7bafed7c884ca4cb7d9a20f8c80",
-      "count": 1,
-      "reason": "Existing fact-list record selector; selection now clears the review-next notice and focuses the chosen fact. Layout and native selection semantics are preserved. Chromium, Firefox and WebKit workflow evidence: docs/ui-workflow-shortcuts-verification-20261024.md."
-    },
-    {
-      "path": "portal/src/components/ssp-workspace/EvidenceUpdateWorkflow.tsx",
-      "tag": "input",
-      "sha256": "08bc981779e1939a3868e084dc04ca759b991ec9c5f44973dc9e117f17ad5825",
-      "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
-    },
-    {
-      "path": "portal/src/components/ssp-workspace/EvidenceUpdateWorkflow.tsx",
-      "tag": "input",
-      "sha256": "79faa74166baeabfe369fe2b8158f0357ddc3c90b2487309e26ff1ffd4b5485e",
-      "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
-    },
-    {
-      "path": "portal/src/components/ssp-workspace/EvidenceUpdateWorkflow.tsx",
-      "tag": "input",
-      "sha256": "dcdcfe2a48a39d067e3f113583d8e45944491c167ad656cfedfa0b9423415944",
-      "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
-    },
-    {
       "path": "portal/src/components/ssp-workspace/OrganizationDefinedParametersEditor.tsx",
       "tag": "input",
-      "sha256": "daeaa385e1d31c75fe9e6105139331288b72f7ce4a6998fec4aa6c04b37b2a0c",
+      "sha256": "c44f59cb8d1d0e0986e7f0cc85f826d686772e7e80efc2a0a75885c4886ea802",
       "count": 1,
-      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
+      "reason": "Native profile-choice checkbox preserves catalog choices and disabled fieldset behavior; aria-describedby links the existing checkbox to its field explanation and entry hint. No appearance or selection semantics change. Workflow regression: portal/e2e/security/control-review-clarity.spec.ts."
     },
     {
       "path": "portal/src/components/ssp-workspace/SourceContextInspector.tsx",
-      "tag": "button",
-      "sha256": "0d96573f8d967fb79d6d5da19148d413d628cf5321146e7f2553abb1547a5f9f",
+      "tag": "dialog",
+      "sha256": "8864bcc21d1e09de345c30398dc8f7557da618cd0b2045e9294202b4c00b8c60",
       "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "reason": "Narrow workspaces move the mounted reader to the native modal top layer to retain PDF page and scale and make the background inert. The briefing comparison uses the same native modal with a wider layout. The Controls and SSP assistant Playwright specs cover placement and focus restoration."
     },
     {
       "path": "portal/src/components/ssp-workspace/SspAssistantEditFlow.tsx",
@@ -136,67 +66,130 @@
       "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
     },
     {
-      "path": "portal/src/components/ssp-workspace/SspDocumentPanel.tsx",
-      "tag": "button",
-      "sha256": "2b0e8114966d63b09e78b2012198aa045729322f3ff7f75ff665d7efba31600d",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
-    {
-      "path": "portal/src/components/ssp-workspace/WorkspacePresentation.tsx",
-      "tag": "button",
-      "sha256": "f8e573945f4ae6516c2b5d5401871196b2ffdd6bf62826f4038f9d22edc1a6c5",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
-    {
-      "path": "portal/src/pages/AgencyDocumentSettingsPage.tsx",
-      "tag": "button",
-      "sha256": "9b8cdbe8d06f6769cfd59fd6b8f876825f8c72fa849a30f98ca4a3881be4ff1d",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
-    {
-      "path": "portal/src/pages/AgencyDocumentSettingsPage.tsx",
-      "tag": "button",
-      "sha256": "bc30102584c995b3ad5b8e9baf8497e322d2c287d298bc2756824f583348b7b9",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
-    {
-      "path": "portal/src/pages/AgencyDocumentSettingsPage.tsx",
+      "path": "portal/src/components/ui/file-upload-button.tsx",
       "tag": "input",
-      "sha256": "b2d455f62753ca6ebbbab0de461822488a6d070050eb964250cf9f4905138e19",
+      "sha256": "bc6e0460b9b6c7d0c19d684ca25c4fff8760c1a8b2b6f08d5fa8354aaec51053",
+      "count": 1,
+      "reason": "Shared ATO upload action uses the native file chooser for evidence, agency templates, and writing examples. The input stays hidden behind the suite button and preserves accepted formats, multiple selection, and disabled guards. Browser coverage exercises the chooser in evidence-dialog-layout.spec.ts, agency-template-settings.spec.ts, and conversational-writing-style.spec.ts."
+    },
+    {
+      "path": "portal/src/components/ui/search-field.tsx",
+      "tag": "button",
+      "sha256": "3043d394d4587210a6b16e6a026f874e68249e04877c5b1eda7c67485b79e22d",
+      "count": 1,
+      "reason": "Compact clear action inside the search field. The 30 px control fits within the 36 px input and restores typing focus on activation. Browser coverage: portal/e2e/field-interactions.spec.ts."
+    },
+    {
+      "path": "portal/src/pages/SspWorkspacePage.tsx",
+      "tag": "button",
+      "sha256": "eae920088a04480039e57a1afdc74c865ca2daab28265a6912d8864f04e6878e",
+      "count": 1,
+      "reason": "Workspace navigation renders in the shell or standalone editor. Preserve the established geometry and draft-guarded callbacks, and keep the current view selected beside the docked assistant."
+    },
+    {
+      "path": "portal/src/components/ssp-workspace/RiskAssessmentPanel.tsx",
+      "tag": "input",
+      "sha256": "a8a7953f5a1cf8a011c10692001e1defd0e5d3b5176ef652ec79d5e25727609a",
+      "count": 1,
+      "reason": "Native labeled checkboxes select the evidence documents included in a risk-assessment draft; their checked state and 20-file selection limit are essential to multi-select semantics. The flow preserves processed-evidence scope, disabled/loading behavior and evidence provenance and is covered by the managed risk-assessment browser workflow."
+    },
+    {
+      "path": "portal/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "1911c126952c76b5e5ce7d79159937884255ae2ee8df2f4da1329b3a12e34b8e",
+      "count": 1,
+      "reason": "ATO calendar trigger, month navigation, and date grid are specialized native buttons inside a named nonmodal popover. The typed date field retains native validation. See portal/e2e/date-number-controls.spec.ts for dismissal, keyboard focus, and date limits."
+    },
+    {
+      "path": "portal/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "247fea69e239f6813884bf71c925a27190e5b581382d8dcc2ffca8523d886719",
+      "count": 1,
+      "reason": "ATO calendar trigger, month navigation, and date grid are specialized native buttons inside a named nonmodal popover. The typed date field retains native validation. See portal/e2e/date-number-controls.spec.ts for dismissal, keyboard focus, and date limits."
+    },
+    {
+      "path": "portal/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "3135d2e4e4f383e93761117b3bc4d83d7a4342a70318416b0affad47366fe420",
+      "count": 1,
+      "reason": "ATO calendar trigger, month navigation, and date grid are specialized native buttons inside a named nonmodal popover. The typed date field retains native validation. See portal/e2e/date-number-controls.spec.ts for dismissal, keyboard focus, and date limits."
+    },
+    {
+      "path": "portal/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "5d088a2e319e3f3597a9e72e2b235b50243573f447a8fce143c13cff9d019f7b",
+      "count": 1,
+      "reason": "ATO calendar trigger, month navigation, and date grid are specialized native buttons inside a named nonmodal popover. The typed date field retains native validation. See portal/e2e/date-number-controls.spec.ts for dismissal, keyboard focus, and date limits."
+    },
+    {
+      "path": "portal/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "a98b1c5122f04778048a0c8ead55fe1f05dfb8f160788930e9ee4c846a29f03b",
+      "count": 1,
+      "reason": "ATO calendar trigger, month navigation, and date grid are specialized native buttons inside a named nonmodal popover. The typed date field retains native validation. See portal/e2e/date-number-controls.spec.ts for dismissal, keyboard focus, and date limits."
+    },
+    {
+      "path": "portal/src/components/ui/date-input.tsx",
+      "tag": "button",
+      "sha256": "c70af4ae64233c196a6ff0cfb013114bf5c6da8f063766321eccbeea31a373d7",
+      "count": 1,
+      "reason": "ATO calendar trigger, month navigation, and date grid are specialized native buttons inside a named nonmodal popover. The typed date field retains native validation. See portal/e2e/date-number-controls.spec.ts for dismissal, keyboard focus, and date limits."
+    },
+    {
+      "path": "portal/src/components/ui/date-input.tsx",
+      "tag": "dialog-surface",
+      "sha256": "c92af1cd3a02d0b12b2ebc4a1712dd11830c30fc5b63e8e18f77604b32944b76",
+      "count": 1,
+      "reason": "ATO calendar trigger, month navigation, and date grid are specialized native buttons inside a named nonmodal popover. The typed date field retains native validation. See portal/e2e/date-number-controls.spec.ts for dismissal, keyboard focus, and date limits."
+    },
+    {
+      "path": "portal/src/components/ui/number-input.tsx",
+      "tag": "button",
+      "sha256": "0792da5a1f07d77903becd73805a5c0e21a71d3f73096b57bf4c00eef5bf0886",
+      "count": 1,
+      "reason": "ATO increment and decrement buttons are part of the native number field. They retain the native step size and bounds. See portal/e2e/date-number-controls.spec.ts."
+    },
+    {
+      "path": "portal/src/components/ui/number-input.tsx",
+      "tag": "button",
+      "sha256": "7fb558356a521e0da0694379c4dab0533a2b02611c5a2d432c47fdc8fa549909",
+      "count": 1,
+      "reason": "ATO increment and decrement buttons are part of the native number field. They retain the native step size and bounds. See portal/e2e/date-number-controls.spec.ts."
+    },
+    {
+      "path": "portal/src/components/ui/workspace-select.tsx",
+      "tag": "button",
+      "sha256": "8bc889e83d615da69443a117d2130f88ca07503e1d384daa9634605f316c2df9",
+      "count": 1,
+      "reason": "The inert first child of a customizable native select hosts its selected content. It is not a separate action. Its one-line value and the full open option are exercised in portal/e2e/contextual-evidence-upload.spec.ts."
+    },
+    {
+      "path": "portal/src/components/ssp-workspace/DraftingStrip.tsx",
+      "tag": "input",
+      "sha256": "44b316affa0eee80752fd34cf3db52519290ac00e321b03468c9237122048c45",
       "count": 1,
       "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
     },
     {
-      "path": "portal/src/pages/SspWorkspacePage.tsx",
-      "tag": "button",
-      "sha256": "1db280f08a05cc1bdb441689d02a4e3a44b4541ea759f2db8c69c20d129a459f",
-      "count": 2,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "path": "portal/src/components/ssp-workspace/DraftingStrip.tsx",
+      "tag": "input",
+      "sha256": "6953f92487ba2967ede78de7e00136b5c147a7f329d9c0386958d5751aa234fd",
+      "count": 1,
+      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
     },
     {
-      "path": "portal/src/pages/SspWorkspacePage.tsx",
-      "tag": "button",
-      "sha256": "c9e1c1f91791a2d0398e9c879ef64ec07fd06a0d9f269f8daf467bad28e86293",
+      "path": "portal/src/components/ssp-workspace/EvidencePanel.tsx",
+      "tag": "input",
+      "sha256": "91ca46a0302347645b872bf650e5e30f73c7c3508f7d68feb46718723f69751c",
       "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
     },
     {
-      "path": "portal/src/pages/SspWorkspacePage.tsx",
-      "tag": "button",
-      "sha256": "db2a9d27c1a77f18a20a1269c9b44828c3f0acf343b12fcc71a520f951150796",
+      "path": "portal/src/components/ssp-workspace/EvidencePanel.tsx",
+      "tag": "input",
+      "sha256": "be50a2fd3de6e131648691c1a80228c340f308b0b4ad0e671e970461ea89291a",
       "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
-    {
-      "path": "portal/src/pages/SspWorkspacePage.tsx",
-      "tag": "button",
-      "sha256": "e4cc0c0cef05572905cd47ecf3879f31847512949732b75e1c9d4307af298761",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
+      "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
     }
   ]
 }

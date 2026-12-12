@@ -4,11 +4,16 @@
 
 Use the installed `agentic-security-workflows` skill
 with its incident-response reference for case evidence, investigation, Q&A and
-handoff changes. Keep future work and review backlogs local and untracked.
+handoff changes, and the local `notable-incident-workflow` skill for this
+repository's products and contracts. Keep future work and review backlogs local
+and untracked.
 The [case-analysis contract](docs/case-analysis-contract.md) and
 [UI parity contract](docs/incident-response-ui-parity.md) describe current
 behavior across the four native products. Preserve retrieval-bound read-only
-chat, retired automatic-query boundaries and action gates. Documentation and
+chat, retired automatic-query boundaries and action gates. Preserve the
+on-prem-only presentation pilot and its exact reviewed source/hash exceptions;
+it does not authorize cloud rollout, and never import a sibling checkout at
+build or runtime to manufacture parity. Documentation and
 local verification do not authorize response execution or deployment.
 
 ## Cloud infrastructure policy
@@ -24,7 +29,7 @@ existing deployed resources without an explicitly scoped migration.
 ## Generalizable analysis fixes
 
 Analysis, grounding, prompt, skill and reasoning fixes must address a reusable
-principle or contract across scenarios and all four products. Treat a failing case
+principle or contract across scenarios and the retained deployment paths. Treat a failing case
 as evidence of a broader failure class, not as a reason to add a special exception
 for its hostname, indicator, filename, wording or fixture ID.
 
@@ -78,26 +83,16 @@ Run `python3 scripts/check_suite_ui.py` and relevant rendered/workflow checks.
 Preserve each app's layouts, accessible primitives, features, intended behavior,
 draft/review guards and print/export contracts. Document necessary exceptions.
 
-For shared UI work, complete the central baseline's **Interaction and accessibility**
-checks and its role/state coverage record. Exercise keyboard focus and bypass,
-modal/popup semantics, disabled/readonly/validation, loading/error announcements,
-loading-to-content consistency, field-boundary contrast, and scrolling/enlarged
-content in the affected apps. Preserve app-specific guards and layouts. Record
-actual browser/route/state evidence and any unverified areas; source parity alone
-is not interaction or accessibility sign-off.
-
-For desktop zoom and assistant-feedback work, follow the central baseline's
-**Desktop zoom and conversational feedback** section. Verify actual browser zoom
-separately from root-font resizing, preserve the requested desktop/mobile scope,
-and test waiting/error/completion announcements, required states and guarded flows.
-Distinguish accessibility-tree evidence from actual screen-reader speech; record
-excluded apps and unavailable checks rather than claiming whole-suite coverage.
-
-For every UI/UX change, use Playwright to verify the affected surface and follow the central baseline's **Workflow and popup regression coverage**.
-Verify every dialog's accessible name, all constrained desktop confirmation actions,
-popup viewport fit, and relevant delayed/failed-request, retry, duplicate-submit and
-unsaved-navigation paths. Preserve each app's guards and desktop/mobile scope;
-record actual browser/role/state evidence and synthetic-versus-live test boundaries.
+For shared UI work, complete the central baseline's
+**Interaction and accessibility** checks and its role/state coverage record in
+the affected apps.
+For desktop zoom and assistant-feedback work, follow the baseline's **Desktop
+zoom and conversational feedback** section. For every UI/UX change, verify the
+affected surface in Playwright per the baseline's **Workflow and popup
+regression coverage**. Preserve app-specific guards, layouts and the requested
+desktop/mobile scope. Record actual browser/role/state evidence,
+synthetic-versus-live boundaries and unverified areas; source parity alone is
+not interaction or accessibility sign-off.
 
 For shared frontend architecture changes, follow the baseline's **Shared frontend
 foundations and independent deployment** and **Foundation decision review**.

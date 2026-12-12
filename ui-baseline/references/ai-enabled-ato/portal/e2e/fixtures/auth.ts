@@ -8,10 +8,12 @@ export async function loginViaDevOidc(
   await setSspFixtureIdentity(page.request, identity);
   await page.context().clearCookies();
   await page.goto("/login");
-  await expect(page.getByText("ATO Workspace", { exact: true }).first()).toBeVisible();
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await page.waitForURL(/\/ssp(?:\?|$)/, { timeout: 30_000 });
-  await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
+  const landing = identity === "viewer" ? "/access-required" : "/ssp";
+  await page.waitForURL((url) => url.pathname === landing, { timeout: 30_000 });
+  if (identity !== "viewer") {
+    await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
+  }
   await expect(page.getByRole("button", { name: /^Account:/ })).toBeVisible();
 }
 

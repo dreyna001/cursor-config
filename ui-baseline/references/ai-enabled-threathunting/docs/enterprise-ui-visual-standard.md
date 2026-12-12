@@ -61,6 +61,24 @@ Browser impact: older custom badge typography/insets now use the shared componen
 PDF impact: unchanged; the PDF renderer does not consume browser badge CSS, and saved
 report text and finalization guards retain their existing print contract.
 
+## Conversation-first intake review — 2026-12-07
+
+The user selected the scheduled-chat PNG and requested adaptation of ATO and
+Incident Response assistant patterns. The local `.vs-intake-reference` redesign
+covers manual and scheduled intake, including its portalled Context and Search
+window dialogs. It preserves the suite shell, Public Sans text roles, shared
+accessible controls and Lucide icons. ATO supplies the persistent composer,
+reader-position preservation and New reply pattern; Incident Response supplies
+the compact toolbar and growing text input. Each app remains independently built.
+
+The review and matched source/rendered comparisons are in
+[design QA](../design-qa.md). Keep UTC author/timestamp metadata, attachments,
+Ctrl/Cmd+Enter, raw supporting context, local draft/import recovery, strict UTC
+validation and nested-calendar focus behavior. Preparing a plan does not approve
+or run a hunt or activate a schedule. Investigation and Report are outside this
+redesign; the shared baseline and component source do not change. The local
+stylesheet digest is refreshed only after scoped source and rendered checks.
+
 ## Current application-specific CSS exceptions
 
 The following approved scopes retain their original CSS hashes in
@@ -71,13 +89,13 @@ require the existing review and browser checks.
 
 | Stylesheet | Scope | Preserved behavior |
 | --- | --- | --- |
-| `frontend/src/hunts-reference.css` | `.vs-hunts-reference` | The Hunts toolbar keeps page search, filters and recovery together. On desktop windows at least 1280 × 720 CSS pixels, the toolbar stays in reach while the queue scrolls. Keep the existing paging and permissions. |
-| `frontend/src/workspace-header-tabs.css` | `.vs-header-tabs` | The ATO Controls header is the reference for Hunts status tabs and hunt workspace links. Preserve keyboard focus, selection, route navigation and existing count meanings. |
+| `frontend/src/hunts-reference.css` | `.vs-hunts-reference` | The Hunts list uses page search, clickable Origin and Status filters and Updated sorting. All four column headers share the data text role. The search toolbar stays available while scrolling at desktop sizes of at least 1280 × 720 CSS pixels. |
+| `frontend/src/workspace-header-tabs.css` | `.vs-header-tabs` | The ATO Controls header is the reference for hunt workspace links. Preserve keyboard focus, selection and route navigation. |
 | `frontend/src/new-hunt-conversation.css` | `.vs-intake-reference` | User approved conversation-first New hunt reference for scoped implementation; reuse existing shared accessible controls with selected skin while preserving features, rawcontext, draft recovery and exactapproval workflow. |
 | `frontend/src/investigation-reference.css` | `.vs-investigation-reference` | User-requested ATO-inspired investigation typography, compact headers and flat evidence panel; native route only. Preserve shared primitives, all content, source links, approvals and workflows. Preserve the existing conversation-first behavior. |
 | `frontend/src/report-reference.css` | `.vs-report-reference` | User approved Report reference with continuous assessment/answers and reserved source pane; retain shared controls, all saved content/citations, editing and PDF lifecycle. |
 | `frontend/src/evidence-reference.css` | `.vs-evidence-reference` | User approved scoped Evidence reference implementation; retain shared controls, saved records, complete source/query details, provenance and bounded read/export behavior. |
-| `frontend/src/configuration-reference.css` | `.vs-configuration-reference` | User approved Connections and Settings references for staged implementation; scope the reference presentation to configuration screens while preserving current status checks, sanitized diagnostics, recorded hunt settings, administrator gates, limits, and recovery paths. |
+| `frontend/src/configuration-reference.css` | `.vs-configuration-reference` | Connections uses one row per service with separate reachability and model-call status. Each Details control expands sanitized diagnostics and UTC timestamps beneath its row. Settings shows the selected hunt’s recorded model on Model. Limits shows new-plan defaults, deployment maximums and enforcement status. Retention shows the deployment’s cleanup eligibility periods for finished and abandoned hunts, measured from the last update. Administrator edit controls and recovery paths use the existing settings workflow. |
 
 #### Evidence selection-row review — 2026-12-04
 

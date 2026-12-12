@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "baselineVersion": "1.16.1",
-  "verifiedOn": "2026-10-24",
-  "node": "24.22.1",
-  "packageManager": "npm@11.19.1",
+  "baselineVersion": "1.17.0",
+  "verifiedOn": "2026-12-10",
+  "node": "26.14.0",
+  "packageManager": "npm@12.2.3",
   "engines": {
-    "node": "^24.22.1",
-    "npm": ">=11.19.1 <12"
+    "node": "^26.14.0",
+    "npm": ">=12.2.3 <13"
   },
   "requiredPackages": [
     "react",
@@ -24,60 +24,52 @@
     "@types/node"
   ],
   "packages": {
-    "@azure/msal-browser": "5.26.0",
-    "@playwright/test": "1.64.1",
-    "@radix-ui/react-dialog": "1.3.1",
-    "@radix-ui/react-scroll-area": "1.4.0",
-    "@radix-ui/react-select": "2.4.1",
-    "@radix-ui/react-separator": "1.2.0",
-    "@radix-ui/react-slot": "1.5.0",
-    "@radix-ui/react-tabs": "1.2.1",
-    "@tailwindcss/vite": "4.3.3",
-    "@testing-library/dom": "10.4.1",
-    "@testing-library/jest-dom": "7.0.1",
+    "@azure/msal-browser": "5.31.1",
+    "@playwright/test": "1.66.0",
+    "@radix-ui/react-dialog": "1.3.4",
+    "@radix-ui/react-scroll-area": "1.4.3",
+    "@radix-ui/react-select": "2.4.4",
+    "@radix-ui/react-separator": "1.2.3",
+    "@radix-ui/react-slot": "1.5.3",
+    "@radix-ui/react-tabs": "1.2.4",
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
-    "@types/node": "24.19.2",
-    "@types/react": "19.3.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.1.2",
+    "@vitejs/plugin-react": "6.3.1",
     "@zodios/core": "10.9.6",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
-    "jsdom": "30.1.3",
-    "lucide-react": "1.61.0",
+    "jsdom": "31.0.1",
+    "lucide-react": "1.89.0",
     "openapi-zod-client": "1.18.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",
-    "react-router": "8.5.0",
+    "react-router": "8.5.3",
     "rehype-sanitize": "6.0.0",
     "remark-gfm": "4.0.1",
-    "tailwind-merge": "3.7.0",
-    "tailwindcss": "4.3.3",
+    "tailwind-merge": "3.7.3",
+    "tailwindcss": "4.3.5",
     "tw-animate-css": "1.4.0",
     "typescript": "7.0.2",
-    "vite": "8.3.5",
-    "vitest": "5.0.5",
-    "zod": "3.25.76"
+    "vite": "8.4.2",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
   },
   "backendPython": {
     "target": "3.14",
     "frontendCoupled": false,
     "policy": "Do not hold browser/Node packages for Python 3.12 without a demonstrated toolchain or API integration incompatibility. Revalidate documented holds during each app Python 3.14 migration."
   },
-  "holds": [
-    {
-      "package": "zod",
-      "version": "3.25.76",
-      "latestStable": "4.6.7",
-      "reason": "@zodios/core 10.9.6 requires zod ^3.x; generated OpenAPI clients use that contract.",
-      "pythonDependent": false,
-      "exitCondition": "Upgrade or replace the generated client chain with demonstrated Zod 4 compatibility and passing schema/API/browser regressions."
-    }
-  ],
+  "holds": [],
   "implementationNotes": {
     "hunt": "React Router matching preserves the guarded History API adapter. Prefix Tailwind utilities and omit Preflight to preserve approved CSS.",
-    "optionalPackages": "Do not install unused integrations. Any package present from this map must match its exact pin."
+    "optionalPackages": "Do not install unused integrations. Any package present from this map must match its exact pin.",
+    "generatedClientTooling": "openapi-zod-client 1.18.3 (latest) still depends on zod ^3 and @zodios/core ^10 internally. It runs only at build time in ATO and stays nested under that tool; application code and generated schemas use the pinned zod. Remove this note when a generator release supports Zod 4."
   },
   "sources": {
     "react": "https://registry.npmjs.org/react/latest",

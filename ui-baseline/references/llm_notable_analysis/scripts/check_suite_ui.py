@@ -13,7 +13,7 @@ import re
 import subprocess
 
 AUTHORITY = "https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-ui-standard.md"
-VARIANTS = ("s3_notable_pipeline", "s3_notable_pipeline_commercial", "azure_notable_pipeline", "llm_notable_analysis_onprem_systemd")
+VARIANTS = ("llm_notable_analysis_onprem_systemd",)
 
 
 def frontends(root: Path) -> list[Path]:

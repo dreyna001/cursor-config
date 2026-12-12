@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 export { z };
 /** Preserve schema output/defaults/transforms; never coerce a failed boundary into a success. */
 export function parseWithSchema<T>(schema: { safeParse: (value: unknown) => { success: boolean; data?: T } }, value: unknown): T | null {
@@ -6,7 +6,7 @@ export function parseWithSchema<T>(schema: { safeParse: (value: unknown) => { su
   return result.success ? result.data ?? null : null;
 }
 export type FieldErrors = Record<string, string>;
-export function validateFields<T>(schema: z.ZodType<T, z.ZodTypeDef, unknown>, value: unknown):
+export function validateFields<T>(schema: z.ZodMiniType<T>, value: unknown):
   { success: true; data: T; errors: FieldErrors } | { success: false; errors: FieldErrors } {
   const result = schema.safeParse(value);
   if (result.success) return { success: true, data: result.data, errors: {} };

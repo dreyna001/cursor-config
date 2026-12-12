@@ -22,3 +22,7 @@ frontend/playwright.foundation.config.ts text eol=lf
 frontend/src/lib/suite/query.ts text eol=lf
 frontend/src/lib/suite/hardening.test.ts text eol=lf
 frontend/src/lib/suite/deferred-boundary.tsx text eol=lf
+
+# Preserve generated PDF bytes, including required cross-reference spacing.
+docs/verification-assets/pdf-report-parity-20261026/**/*.pdf binary
+docs/verification-assets/pdf-navigation-20261026/**/*.pdf binary

@@ -57,7 +57,7 @@ def read_release(root: Path) -> tuple[str, str, str]:
         raise ValueError(f"{root}: AGENTS.md does not route to the central baseline")
     if "Interaction and accessibility" not in instructions:
         raise ValueError(f"{root}: AGENTS.md does not require the interaction coverage checks")
-    for relative in ("design-previews/20261018/unified/visual-reference.html", "docs/mockups/ssp-ui-explorations/10-unified-workspace-reference.html"):
+    for relative in ("docs/mockups/ssp-ui-explorations/10-unified-workspace-reference.html",):
         path = root / relative
         if not path.exists():
             continue

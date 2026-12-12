@@ -17,6 +17,55 @@ def frontends(root: Path) -> list[Path]:
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def selector_list(selector: str) -> list[str]:
+    """Split selector groups without treating :is(...) or attribute commas as groups."""
+    items, start, depth, quote, escaped = [], 0, 0, None, False
+    for index, char in enumerate(selector):
+        if escaped:
+            escaped = False
+        elif char == '\\':
+            escaped = True
+        elif quote:
+            if char == quote:
+                quote = None
+        elif char in ('"', "'"):
+            quote = char
+        elif char in '([':
+            depth += 1
+        elif char in ')]':
+            depth -= 1
+        elif char == ',' and depth == 0:
+            items.append(selector[start:index])
+            start = index + 1
+    items.append(selector[start:])
+    return items
+
+def reviewed_redesign(css: Path, root: Path, entries: list[dict]) -> bool:
+    """Allow only an explicitly reviewed, hash-bound and fully scoped redesign.
+
+    The shared baseline remains the default. A user-selected redesign may replace
+    its skin locally without changing shared primitive behavior or other apps.
+    """
+    matches = [entry for entry in entries if entry['path'] == str(css.relative_to(root))]
+    if not matches:
+        return False
+    if len(matches) != 1:
+        raise ValueError(f'{css}: duplicate redesign exception')
+    entry = matches[0]
+    scope = entry['scope']
+    if not re.fullmatch(r'\.[a-z][a-z0-9-]+', scope) or not entry.get('reason') or not (root / entry['review']).is_file():
+        raise ValueError(f'{css}: redesign needs a class scope, reason and review record')
+    if digest(css) != entry['sha256']:
+        raise ValueError(f'{css}: reviewed redesign changed; review its scope and rendered behavior again')
+    source = re.sub(r'/\*.*?\*/', '', css.read_text(), flags=re.S)
+    for match in re.finditer(r'([^{}]+)\{', source):
+        selector = match[1].strip()
+        if re.match(r'@media(?=[\s(])', selector):
+            continue
+        if any(not re.match(re.escape(scope) + r'(?=[\s.#:\[])', item.strip()) for item in selector_list(selector)):
+            raise ValueError(f'{css}: redesign selector escapes its reviewed scope: {selector}')
+    return True
+
 def native_controls(source: str):
     """Read JSX opening tags while respecting nested expressions and quoted > signs."""
     for match in re.finditer(r'<(button|input|textarea|select|dialog|div|section|aside)\b',source):
@@ -52,6 +101,11 @@ def inventory(root: Path):
 
 def check_root(root: Path) -> None:
     contract=json.loads((root/'docs/suite-component-contract.json').read_text())
+    exceptions=json.loads((root/'docs/suite-component-exceptions.json').read_text())
+    redesigns=exceptions.get('approvedRedesigns', [])
+    for entry in redesigns:
+        if not (root / entry['path']).is_file():
+            raise ValueError(f'{root}: stale redesign exception: {entry["path"]}')
     doc=(root/'docs/suite-ui-standard.md').read_text()
     if f'Version: **{contract["version"]}**' not in doc:raise ValueError(f'{root}: component/baseline versions disagree')
     for app in frontends(root):
@@ -60,9 +114,9 @@ def check_root(root: Path) -> None:
         for css in (app/'src').rglob('*.css'):
             if css.name=='suite-components.css':continue
             if re.search(r'\.suite-(button|input|textarea|native-select|badge|dialog)\b|--suite-(control|field|dialog)-',css.read_text()):
-                raise ValueError(f'{css}: app-local override of a shared component; use approved variants/layout props')
+                if not reviewed_redesign(css, root, redesigns):
+                    raise ValueError(f'{css}: app-local override of a shared component; use approved variants/layout props')
     actual=Counter((p,t,h) for p,t,h,_ in inventory(root))
-    exceptions=json.loads((root/'docs/suite-component-exceptions.json').read_text())
     approved=Counter({(r['path'],r['tag'],r['sha256']):r['count'] for r in exceptions['nativeControls']})
     if actual!=approved:
         new=list((actual-approved).elements());stale=list((approved-actual).elements())

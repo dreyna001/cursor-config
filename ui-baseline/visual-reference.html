@@ -195,7 +195,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 .deployment-settings>section:last-of-type{margin-bottom:0}.deployment-technical{border-top:0}
 .icon svg{display:block;width:100%;height:100%}.scope-data dt{color:#748ba8}.scope-data dd{margin:0}.topbar .btn .icon{color:#8cbcff}
-/* Suite Workspace UI v1.16.1. Keep this file identical across suite frontends.
+/* Suite Workspace UI v1.17.0. Keep this file identical across suite frontends.
    Role mappings and permitted exceptions: docs/suite-ui-standard.md. */
 
 
@@ -627,6 +627,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   width:calc(100vw - 32px); max-width:520px; max-height:calc(100dvh - 32px); overflow:auto; margin:0; padding:0;
   border:1px solid #30363d; border-radius:8px; background:#161b22; color:#bbc6d3; font-family:var(--workspace-font-ui); }
 .suite-dialog--wide { max-width:680px; }
+/* Search-and-pick popouts (Go to and similar pickers): ATO Search workspace sizing. The dialog stays
+   anchored near the top so the search field does not move while results change; put .suite-dialog-results
+   on the results list so it fills the remaining viewport height and scrolls. */
+.suite-dialog--search { --suite-dialog-search-top:max(16px, 8dvh); max-width:680px; top:var(--suite-dialog-search-top); transform:translate(-50%,0);
+  max-height:calc(100dvh - var(--suite-dialog-search-top) - 16px); }
+.suite-dialog--search .suite-dialog-results { max-height:max(7rem, calc(100dvh - var(--suite-dialog-search-top) - 13rem + 16px)); overflow-y:auto; overscroll-behavior:contain; }
 .suite-dialog { display:block !important; min-height:0 !important; padding:0 !important; border-radius:8px !important; background:#161b22 !important; }
 .suite-dialog-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:20px 20px 12px; }
 .suite-dialog-title { border-color:#30363d; margin:0; padding:0; font-size:1.125rem; font-weight:600; line-height:1.4; color:#e6edf3; }
@@ -700,10 +706,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .vr-main .vr-eyebrow-sample{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
 @media print{.vr-sidebar,.vr-main .vr-action-row,.vr-topbar{display:none}.shell{display:block}.vr-main{padding:20px;max-width:none}.vr-swatch,.vr-sample{break-inside:avoid}.vr-main{color:#222}.vr-main h1,.vr-main h2,.vr-main h3,.vr-main p,.vr-main td{color:#222}.vr-main pre{max-height:none}}
 
-.shell{grid-template-columns:var(--workspace-sidebar-width) minmax(0,1fr)}.vr-sidebar{padding-block:0}.vr-sidebar .sidebar-bottom{padding-block:16px}</style><meta name="suite-ui-baseline" content="1.16.1" data-authority="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-ui-standard.md" /></head><body class="workspace-typography"><a class="skip" href="#main-content">Skip to reference</a><aside aria-label="Design authority" style="margin-inline-start:var(--workspace-sidebar-width);padding:16px 24px;border-bottom:1px solid currentColor"><strong>Suite guidance 1.16.1.</strong> The visual examples retain the existing suite theme. Use ATO as the reference for shared workspace patterns. For an authorized redesign, the user-selected reference owns its visual scope; existing themes and this historical companion must not override it. Preserve behavior, accessibility and workflow guards. <a href="README.md#design-authority-and-redesign-scope">Read the current guidance</a> or the <a href="README.md#ato-reference-patterns">ATO reference patterns</a>.</aside>
+.shell{grid-template-columns:var(--workspace-sidebar-width) minmax(0,1fr)}.vr-sidebar{padding-block:0}.vr-sidebar .sidebar-bottom{padding-block:16px}</style><meta name="suite-ui-baseline" content="1.17.0" data-authority="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-ui-standard.md" /></head><body class="workspace-typography"><a class="skip" href="#main-content">Skip to reference</a><aside aria-label="Design authority" style="margin-inline-start:var(--workspace-sidebar-width);padding:16px 24px;border-bottom:1px solid currentColor"><strong>Suite guidance 1.17.0.</strong> The visual examples retain the existing suite theme. Use ATO as the reference for shared workspace patterns. For an authorized redesign, the user-selected reference owns its visual scope; existing themes and this historical companion must not override it. Preserve behavior, accessibility and workflow guards. <a href="README.md#design-authority-and-redesign-scope">Read the current guidance</a> or the <a href="README.md#ato-reference-patterns">ATO reference patterns</a>.</aside>
 <div class="shell"><aside class="sidebar vr-sidebar workspace-sidebar"><a class="brand workspace-brand" href="#overview"><span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg></span>Visual kit</a><nav aria-label="Reference sections"><a class="workspace-nav-item nav-item" href="#overview">Overview</a><a class="workspace-nav-item nav-item" href="#ato-workspace">ATO Workspace</a><a class="workspace-nav-item nav-item" href="#stack">Libraries and assets</a><a class="workspace-nav-item nav-item" href="#palette">Colors</a><a class="workspace-nav-item nav-item" href="#surfaces">Section surfaces</a><a class="workspace-nav-item nav-item" href="#geometry">Typography and spacing</a><a class="workspace-nav-item nav-item" href="#components">Components</a><a class="workspace-nav-item nav-item" href="#behavior">UX rules</a><a class="workspace-nav-item nav-item" href="#handoff">Copy and export</a></nav><div class="sidebar-bottom"><span class="vr-meta">Source: approved HTML mockup<br>18 October 2026 · desktop</span></div></aside>
 <main class="app-main"><header class="topbar vr-topbar"><span class="breadcrumb">HTML mockup / Visual reference</span><span class="prototype-badge">Self-contained · no external runtime</span></header><div class="content vr-main" id="main-content" tabindex="-1">
-<section id="overview"><div class="page-head"><div><div class="eyebrow">Reusable visual template</div><h1>HTML mockup design system</h1></div></div><p class="vr-intro">Generated visual companion to <a href="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-ui-standard.md">Suite UI Standard 1.16.1</a>. Read the <a href="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/enterprise-ui-visual-standard.md">adaptation guide</a> for how to apply it. The versioned standard owns the rules; newer approved app behavior and layouts are preserved. Embedded examples and historical CSS are illustrative; the current shared screen contract is applied last.</p><div class="vr-action-row"><button class="btn primary" data-copy="theme"><span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg></span>Copy complete CSS</button><button class="btn" data-download="theme"><span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg></span>Download CSS</button><button class="btn" data-copy="brief">Copy agent brief</button></div><p class="vr-meta">Export includes the complete screen and print rules plus embedded Public Sans font faces. Reference-document layout styles are kept separate.</p><p class="vr-meta">Preferred source inspector: <strong>B</strong> (compact fields and Open source). Origin: threat-hunting unified mockup, with ATO comparisons. Adapt the visual language to each application’s required functionality.</p></section>
+<section id="overview"><div class="page-head"><div><div class="eyebrow">Reusable visual template</div><h1>HTML mockup design system</h1></div></div><p class="vr-intro">Generated visual companion to <a href="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-ui-standard.md">Suite UI Standard 1.17.0</a>. Read the <a href="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/enterprise-ui-visual-standard.md">adaptation guide</a> for how to apply it. The versioned standard owns the rules; newer approved app behavior and layouts are preserved. Embedded examples and historical CSS are illustrative; the current shared screen contract is applied last.</p><div class="vr-action-row"><button class="btn primary" data-copy="theme"><span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg></span>Copy complete CSS</button><button class="btn" data-download="theme"><span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg></span>Download CSS</button><button class="btn" data-copy="brief">Copy agent brief</button></div><p class="vr-meta">Export includes the complete screen and print rules plus embedded Public Sans font faces. Reference-document layout styles are kept separate.</p><p class="vr-meta">Preferred source inspector: <strong>B</strong> (compact fields and Open source). Origin: threat-hunting unified mockup, with ATO comparisons. Adapt the visual language to each application’s required functionality.</p></section>
 <section id="ato-workspace"><div class="vr-section-head"><h2>ATO Workspace reference</h2><p>Use ATO’s Controls and SSP views as the visual reference for equivalent workspace surfaces. Try the independent sidebar and Control list arrows, then compare the compact filters and inline assistant badges below.</p></div><iframe title="Interactive ATO Workspace patterns" src="ato-workspace-example.html" loading="lazy" style="display:block;width:100%;height:34rem;border:1px solid var(--line);border-radius:6px"></iframe><p class="vr-meta"><a href="ato-workspace-example.html">Open the ATO patterns in a separate tab</a>. The interactive example uses local sample data.</p></section>
 <section id="stack"><div class="vr-section-head"><h2>01 · Libraries and assets</h2><p>This is the HTML mockup’s actual visual stack. Reproduce these choices; this guide does not select a replacement application stack.</p></div><div class="table-wrap"><table class="table vr-library-table"><thead><tr><th>Layer</th><th>Exact reference choice</th><th>Porting rule</th></tr></thead><tbody>
 <tr><td>Layout and styling</td><td>Plain HTML + custom CSS Grid/Flexbox, CSS variables and media queries.</td><td>Load font faces → base styles.css → palette.css → final overrides, in that order.</td></tr>
@@ -723,7 +729,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <details class="simple-details"><summary>Component classes and purpose <span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></summary><div class="table-wrap"><table class="table"><thead><tr><th>Component</th><th>Classes</th><th>Behavior to retain</th></tr></thead><tbody><tr><td>Shell</td><td><code>.shell · .sidebar · .app-main · .topbar · .content</code></td><td>One global rail, compact identity/header and one primary content region.</td></tr><tr><td>Navigation</td><td><code>.nav-item · .tabbar · .active</code></td><td>Selected destination uses a blue-tinted fill or underline plus aria-current.</td></tr><tr><td>Actions</td><td><code>.btn · .primary · .ghost · .danger · .icon-only</code></td><td>One prominent decision; quieter contextual actions. Label icon-only controls.</td></tr><tr><td>Inputs</td><td><code>.form-field · .form-label · .input · .form-error</code></td><td>Visible labels, contained errors, explicit saved/unsaved state.</td></tr><tr><td>Tables</td><td><code>.table-wrap · .table · .title · .subtitle</code></td><td>Compact rows and thin separators; contain wide-column scrolling.</td></tr><tr><td>Status</td><td><code>.status · .green · .amber · .red · .blue</code></td><td>A short plain-language state. Color never carries meaning alone.</td></tr><tr><td>Disclosure</td><td><code>.simple-details + native details/summary</code></td><td>Chevron, readable summary, full content preserved; collapse technical detail initially.</td></tr><tr><td>Dialog / drawer</td><td><code>dialog · .drawer · .dialog-head · .dialog-body · .dialog-foot</code></td><td>Native showModal()/close(), named dialog, Escape and focus return.</td></tr><tr><td>Saved records</td><td><code>.record-viewport · .saved-event · .record-detail · .saved-results-table</code></td><td>Bounded results, inline expansion, sticky columns/header where defined; full original values accessible.</td></tr><tr><td>References</td><td><code>.ref · .references · .raw-box · .record-fields</code></td><td>Small citation buttons open exact retained detail, not a vague navigation jump.</td></tr><tr><td>Workspace sections</td><td><code>.workspace-flat-section · .workspace-flat-notice · transparent tabs</code></td><td>Use the page canvas for ordinary nested sections; retain semantic notice color and existing control/panel surfaces.</td></tr><tr><td>Reports</td><td><code>.report-layout · .report-section · .report-question-table · .paper</code></td><td>Dark browser reading; full static light print content. Full saved answers remain accessible.</td></tr></tbody></table></div></details><div class="vr-sample"><h3>Shared account presentation</h3><p class="hint">Static example only; the app supplies the real identity and sign-out behavior.</p><div class="workspace-account"><div class="workspace-account-trigger" role="img" aria-label="Sample account: Alex Morgan"><span class="workspace-account-avatar" aria-hidden="true">AM</span><span class="workspace-account-label"><span class="workspace-account-name">Alex Morgan</span><span class="workspace-account-caption">Account</span></span><span class="workspace-account-chevron" aria-hidden="true">⌃</span></div></div></div></section>
 <section id="behavior"><div class="vr-section-head"><h2>06 · UX rules to carry over</h2><p>Reuse the organization and interaction principles; adapt the workflow to the new product.</p></div><p><strong>Strong visual preference, applied with judgment.</strong> Keep specialized document viewers, editors, comparisons, pickers, bulk actions and upload workflows when the application needs them. B does not prohibit an embedded document view where simultaneous review is necessary.</p><details class="simple-details"><summary>Authoritative baseline · embedded release copy <span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></summary><pre class="vr-brief"># Suite Workspace UI Standard
 
-Version: **1.16.1** (2026-12-05). Guidance update. Shared by ATO Workspace, Threat Hunt Workspace,
+Version: **1.17.0** (2026-12-11). Shared search dialog size. Shared by ATO Workspace, Threat Hunt Workspace,
 and Incident Response Workspace, including its four deployment variants.
 Editorial consolidation: **2026-12-04**; icon and selection-state guidance: **2026-12-05**.
 
@@ -735,8 +741,9 @@ The linked supporting material keeps its narrower purpose; it is not a second
 source of shared rules.
 
 - [Authority and scope](#authority-and-scope): precedence and preservation of
-  each app&#x27;s intended behavior, layouts, features and newer approved work.
+  each app's intended behavior, layouts, features and newer approved work.
 - [Shared components and drift prevention](#shared-components-and-drift-prevention): canonical source, approved variants and automated parity gates.
+- [Button hierarchy](#button-hierarchy): primary, secondary and destructive action roles.
 - [Shared frontend foundations](#shared-frontend-foundations-and-independent-deployment): routing, transport, state, forms, validation and standalone builds.
 - [Frontend stack and Python compatibility](#frontend-stack-and-python-compatibility): current pins, toolchain alignment and documented holds.
 - [Visual adaptation](#visual-adaptation): how to use the common design language
@@ -773,14 +780,14 @@ source of shared rules.
 ## Skill and rule routing
 
 React, Development Stack, Self-explanatory UI, Engineering Guidance/Codex Rules,
-Investigation Desk UI and each app&#x27;s `AGENTS.md` route here first. Their narrower
+Investigation Desk UI and each app's `AGENTS.md` route here first. Their narrower
 implementation/testing guidance remains applicable; it does not define a parallel
 palette, typography scale or sidebar. The Enterprise Workspace adaptation guide
 is a compatibility pointer here.
 
-Installed skills live at `$HOME/.agents/skills/&lt;skill-name&gt;/SKILL.md` (Windows:
+Installed skills live at `$HOME/.agents/skills/&lt;skill-name>/SKILL.md` (Windows:
 `%USERPROFILE%/.agents/skills/`); global entrypoints are `$CODEX_HOME/AGENTS.md`
-and Cursor&#x27;s `react` / `ui-ux-organization` rules. Read the destination app&#x27;s
+and Cursor's `react` / `ui-ux-organization` rules. Read the destination app's
 instructions for scope. This baseline grants no security, workflow, storage or
 deployment authority.
 
@@ -788,13 +795,13 @@ deployment authority.
 
 This is the **single authoritative UI/UX baseline**. Its canonical source is
 [this file in Threat Hunt](https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-ui-standard.md);
-ATO and Incident Response carry identical release mirrors. Use the app&#x27;s
+ATO and Incident Response carry identical release mirrors. Use the app's
 checked-out release, not a mixture of branches or template versions.
 
 Order of precedence:
 
 1. Explicit user/customer requirements, including a selected redesign reference,
-   and the destination&#x27;s intended behavior, permissions, accessibility and domain meaning.
+   and the destination's intended behavior, permissions, accessibility and domain meaning.
 2. This baseline for equivalent shared UI roles.
 3. The generated HTML companion as illustration, then app theme notes and general
    skills as supporting guidance. Samples and prototype interactions are not features.
@@ -826,7 +833,7 @@ layout, palette, component skin or historical template.
 
 - **Maintenance:** preserve the current approved appearance and use the released
   baseline as the default when no redesign is requested.
-- **Authorized redesign:** the user&#x27;s selected reference owns typography, colors,
+- **Authorized redesign:** the user's selected reference owns typography, colors,
   spacing, density, borders, geometry, layout and interaction states within scope.
   Its age or origin does not disqualify it when the user explicitly selects it.
   Existing theme rules, component defaults and older guidance must not override it.
@@ -856,7 +863,7 @@ an Open source action. It is one reusable pattern, not a mandatory page layout.
 Retain document/PDF/image viewers, long editors, comparison desks, structured
 pickers, bulk actions and upload progress wherever the app needs them.
 
-Use the shared suite React/Radix component source and the destination&#x27;s established
+Use the shared suite React/Radix component source and the destination's established
 Tailwind and icon integration.
 Translate semantic roles between existing application components deliberately. Scope screen CSS; do not
 paste prototype print rules over application exports. Keep genuine loading/error states. The [suite vocabulary](suite-vocabulary-and-object-model.md) owns
@@ -865,23 +872,23 @@ terminology and domain distinctions; wording skills support that contract.
 ## Suite terminology for UI copy
 
 Before editing UI copy in Threat Hunting, ATO, or Incident Response, read the
-repository&#x27;s copy of the [Suite Vocabulary and Object Model](suite-vocabulary-and-object-model.md).
+repository's copy of the [Suite Vocabulary and Object Model](suite-vocabulary-and-object-model.md).
 Use the agreed workspace and assistant names, preserve domain distinctions and
 existing API and storage contracts, and run
 `python3 scripts/check_suite_terminology.py` from the affected repository.
 Keep shared definitions at the same version and content across all three
 repositories. Record product-specific terminology and exceptions in the
-affected repository&#x27;s terminology audit or documentation index.
+affected repository's terminology audit or documentation index.
 
 ## ATO reference patterns
 
-Use ATO&#x27;s SSP workspace as the design reference when comparing equivalent
+Use ATO's SSP workspace as the design reference when comparing equivalent
 workspace behaviors across the suite. Apply these defaults to new work and scoped
-alignment reviews. Keep Threat Hunting&#x27;s investigation views, timeline and source
-inspector, and Incident Response&#x27;s case queue, case detail and case-scoped
+alignment reviews. Keep Threat Hunting's investigation views, timeline and source
+inspector, and Incident Response's case queue, case detail and case-scoped
 assistant where those layouts support their workflows.
 
-- **Lead with the object.** Use the current object&#x27;s name as the page title when
+- **Lead with the object.** Use the current object's name as the page title when
   a view is scoped to one system, hunt, report or case. Put identifiers, type and
   secondary metadata in supporting text when they help identify the object.
   Use spacing, aligned headings and dividers to organize ordinary detail
@@ -934,7 +941,7 @@ workflow-specific differences using the interaction and workflow checks below.
   overflow and reachable controls in loading and ready states. Reflow or reduce
   decorative spacing before making text smaller. The ATO sign-in page is an
   example of height-aware layout; reuse the principle within the authorized
-  scope and preserve each app&#x27;s sign-in behavior.
+  scope and preserve each app's sign-in behavior.
 
 ## Workspace section surfaces
 
@@ -943,7 +950,7 @@ Build hierarchy with spacing, alignment, headings and dividers before adding a
 surface fill or outline. Do not put an ordinary section inside a second filled
 card when its parent already establishes the workspace context. In ATO, opt into
 this treatment with `.workspace-flat-section`; keep its content, padding, grid,
-section spacing and existing dividers intact while removing only the section&#x27;s
+section spacing and existing dividers intact while removing only the section's
 raised fill, enclosing border and rounded card outline.
 
 Keep notices on the same canvas unless their meaning calls for a semantic
@@ -964,22 +971,28 @@ let a section or tab fill stop partway across its container.
 ## Shared components and drift prevention
 
 The approved component contract applies across **all six frontends**.
-The canonical source is Hunt&#x27;s `frontend/src/components/ui/`; the same files and
+The canonical source is Hunt's `frontend/src/components/ui/`; the same files and
 `src/lib/utils.ts` are mirrored byte-for-byte into ATO and all four IR builds.
 The checked [component contract](suite-component-contract.json) records the file
 hashes. These files are one suite release, not six independently evolving forks.
 
-- **Buttons:** IR&#x27;s 37px default height and 6px radius, ATO&#x27;s blue-tinted secondary
+- **Buttons:** IR's 37px default height and 6px radius, ATO's blue-tinted secondary
   hover, soft red destructive treatment, consistent visible keyboard focus.
-- **Fields:** ATO&#x27;s 36px default height, 6px radius, opaque page background and
+- **Fields:** ATO's 36px default height, 6px radius, opaque page background and
   common high-contrast border; ordinary values are 14px. Native-select and popup
   select triggers use the same field geometry. Keep native input semantics.
-- **Badges:** ATO&#x27;s 12px tinted/bordered family with semantic status variants.
-  Hunt&#x27;s optional status dot carries the same meaning; never rely on color alone.
-- **Confirmation dialogs:** IR&#x27;s 520px maximum width and 8px radius, shared Radix
+- **Badges:** ATO's 12px tinted/bordered family with semantic status variants.
+  Hunt's optional status dot carries the same meaning; never rely on color alone.
+- **Confirmation dialogs:** IR's 520px maximum width and 8px radius, shared Radix
   focus containment/restoration, accessible title/description, Cancel-first focus,
   busy dismissal/duplicate-submit protection and inline actionable failures.
   Existing larger inspectors keep their documented wide layout and callbacks.
+- **Dialog sizes:** `default` (520px) for confirmations; `wide` (680px) for forms
+  and inspectors; `search` for search-and-pick popouts such as Go to. `search`
+  uses ATO's Search workspace width (680px), sits `max(16px, 8dvh)` from the top so
+  the search field stays put while results change, and gives the results list
+  (`suite-dialog-results`) the remaining viewport height with its own scrolling.
+  Use `search` for new pickers instead of sizing a dialog in app CSS.
 - These dimensions describe the default at a 16px root. Text and primary field/
   button heights scale with enlarged text. Explicit compact/icon/composer and
   wrapping layouts use the same shared implementation; they are not permission
@@ -989,10 +1002,10 @@ The shared source set also includes the existing card, label, separator,
 skeleton, tabs, select and account primitives. Product layouts may supply width,
 placement and wrapping. Normal component appearance belongs to the shared CSS.
 `suite-components.css` makes equivalent controls render consistently under the
-ordinary Tailwind setup and Hunt&#x27;s prefixed Tailwind/legacy CSS context.
+ordinary Tailwind setup and Hunt's prefixed Tailwind/legacy CSS context.
 
 Use the shared primitives for new ordinary controls. The reviewed native-control
-inventory in each app&#x27;s `suite-component-exceptions.json` preserves specialized
+inventory in each app's `suite-component-exceptions.json` preserves specialized
 navigation/record selectors, anchored non-modal context popups, native file and
 checkbox inputs, code editors, single-border assistant composers and app-specific login presentation. These are
 explicit scope exceptions, not six alternative implementations of generic fields.
@@ -1010,7 +1023,7 @@ Run `npm run test:components` in each frontend. The identical
 tests are explicitly enabled by this configuration and stay skipped in ordinary
 product journeys, whose server may serve only compiled assets. Compare
 the computed-style attachments within each browser engine across all six builds.
-The approved per-engine computed styles are also checked inside every frontend&#x27;s
+The approved per-engine computed styles are also checked inside every frontend's
 component test, so an app-local generic CSS rule cannot quietly change a control
 while its shared source still matches. Update these expectations only after an
 approved visual change is verified across the suite.
@@ -1022,11 +1035,33 @@ Fixtures are test assets, not product routes or a production component explorer.
 Record actual browser, role, route and state results with the applicable release
 acceptance, including whether the evidence is synthetic or live.
 
-Shared component source parity does **not** prove every product screen looks or behaves identically. The shared foundation contract below now owns routing, transport, state, form and validation parity, with domain-specific adapters preserving each product&#x27;s semantics.
+Shared component source parity does **not** prove every product screen looks or behaves identically. The shared foundation contract below now owns routing, transport, state, form and validation parity, with domain-specific adapters preserving each product's semantics.
+
+### Button hierarchy
+
+Use **one obvious blue primary action per decision**. A form, dialog, or
+related group of actions should have at most one filled primary button, for
+the next action that advances that task. Change the primary as the workflow
+changes, and leave it out when there is no primary next step.
+
+- **Blue** (`default`) advances the current decision, such as Save, Approve or
+  Run. Keep alternative actions in the same decision secondary.
+- **Grey** (`outline` or `secondary`) supports the primary, opens options,
+  navigates, or dismisses without loss. A control that only opens a destructive
+  confirmation may be grey, as in ATO access rows. Its committing action is red.
+- **Red** (`destructive`) commits destructive actions such as deleting saved
+  work, discarding unsaved edits, revoking access or stopping an in-flight run.
+  Use it for the explicit destructive action in a confirmation, with a grey
+  safe exit. Keep existing confirmation and permission requirements.
+
+Blue text links, focus indicators, and selected states are not primary buttons.
+Use selection styling and accessible state for toggles and choices. Disabled
+buttons retain their semantic variant. Verify the hierarchy in the browser as
+the decision changes, including edit, review, error and confirmation states.
 
 ## Shared frontend foundations and independent deployment
 
-Routing, HTTP transport, state conventions, forms and validation share one contract across all six frontends. The canonical source is Hunt&#x27;s
+Routing, HTTP transport, state conventions, forms and validation share one contract across all six frontends. The canonical source is Hunt's
 `frontend/src/lib/suite/`; each other frontend contains the **same source bytes**
 inside its own repository. The [foundation contract](suite-foundation-contract.json)
 records their hashes and the shared verification assets.
@@ -1040,9 +1075,9 @@ optional inputs to development-time drift checks, never application dependencies
 - **Routing:** React Router at the [contract pin](suite-frontend-stack.json) through the shared `routing.tsx` entrypoint and
   BrowserRouter in all six apps. Route tables, allowlists, authentication redirects,
   draft/review permission decisions and recovery destinations remain app-owned.
-  Hunt&#x27;s event-driven navigation adapter now feeds this same browser engine and
+  Hunt's event-driven navigation adapter now feeds this same browser engine and
   preserves citation history state. Its pre-router Back/Forward guard restores
-  rejected history before a dirty editor can unmount. ATO&#x27;s earlier capture guard
+  rejected history before a dirty editor can unmount. ATO's earlier capture guard
   and save/continue logic remain intact. Back, Forward, deep links and rejected
   navigation require real-browser tests; matching route source alone is inadequate.
 - **HTTP:** native Fetch through shared `fetchResponse`, `requestScope`, `ApiError`
@@ -1068,7 +1103,7 @@ optional inputs to development-time drift checks, never application dependencies
   its existing request/polling controller; there is no suite-wide persisted server
   cache. No Redux, Zustand, or query-cache package is required. Do not move private
   case data into global storage. Existing authenticated lifetimes, polling,
-  cancellation, stale-response checks and Hunt&#x27;s explicitly scoped tab drafts stay
+  cancellation, stale-response checks and Hunt's explicitly scoped tab drafts stay
   app-owned. The shared latest-read controller cancels superseded ATO session
   reads and Hunt queue reads; stale responses cannot overwrite newer state.
   IR filter changes reset pagination before requesting data, so an old cursor
@@ -1123,7 +1158,7 @@ smaller assets with lower end-to-end workflow latency.
 ### Production bundle budgets
 
 Run `npm run build` then `npm run check:performance` in each frontend. The local
-checker reads Vite&#x27;s production manifest, counts each eager JavaScript asset once
+checker reads Vite's production manifest, counts each eager JavaScript asset once
 (including preloaded dependencies), excludes truly dynamic imports from that
 eager count, and separately bounds total JavaScript across all routes. Limits in
 `suite-performance-contract.json` use the measured 1.14 candidate with explicit
@@ -1152,7 +1187,7 @@ Record the requirement, concrete failure or cost, considered alternatives,
 security/workflow constraints, migration cost, measured evidence and reversal
 condition. Name evidence that is missing. Prefer a narrow experiment when the
 choice depends on performance or operator behavior. Do not assume the newest
-package, smallest dependency count, most popular library, or one app&#x27;s existing
+package, smallest dependency count, most popular library, or one app's existing
 implementation is inherently better.
 
 For these frontends, use the following questions:
@@ -1218,9 +1253,9 @@ A real coupling can exist in API/schema generation, Python browser-test bindings
 offline installers, build scripts, native wheels, or hosting packages. Record the
 exact package, affected app/variant, tested version, concrete failing boundary,
 temporary pin, and removal condition. If a Python upgrade resolves that boundary,
-make the frontend recheck a named acceptance item of that app&#x27;s Python migration.
+make the frontend recheck a named acceptance item of that app's Python migration.
 Recheck required SDKs, schema/client generation, browser tests and packaged static
-assets when either runtime changes. Use the target runtime&#x27;s actual dependency
+assets when either runtime changes. Use the target runtime's actual dependency
 declarations and qualification evidence rather than inferring status from a label.
 
 ### Current compatibility hold
@@ -1278,7 +1313,7 @@ Publisher references: [Node releases](https://nodejs.org/en/about/previous-relea
 ## Sidebar navigation states
 
 - Mark primary navigation rows with `workspace-nav-item` and let the existing
-  router set `aria-current=&quot;page&quot;` on the selected destination. Do not infer the
+  router set `aria-current="page"` on the selected destination. Do not infer the
   current item from its label, DOM position or a separate visual-only flag.
 - Selected row: **#1B304B** fill, **#C2D5EF** text and icons, **4px** corners,
   weight **500**, and a transparent border. Do not add a bright border, stripe,
@@ -1306,7 +1341,7 @@ order; the installed monospace face may differ by OS.
 At a 16px root, use the matching `--workspace-font-size-*` rem token for the
 **11, 12, 13, 14, 16, 18, 20, 24, 28px** scale. Field, label and action aliases
 are listed below. Avoid one-off sizes, fractional approximations and shrinking
-text to fit. Weights/line heights shown as “inherited” retain the shared role&#x27;s
+text to fit. Weights/line heights shown as “inherited” retain the shared role's
 existing value; this table does not introduce a new override.
 
 | Role | Size / weight | Line height | Token, class or exception |
@@ -1353,9 +1388,9 @@ for stylesheet/font ownership. The baseline bundle is documentation, not a runti
   Explicit content/identifier monospace roles remain app-owned.
 - Checkboxes, radios, range/color/file pickers and hidden controls retain their
   native geometry. Code/identifier editors marked `.vs-code`, `.font-mono` or
-  `data-workspace-text-role=&quot;code&quot;` keep their explicit code typography. Metadata
-  labels may use `data-workspace-text-role=&quot;metadata&quot;` when that is their real role.
-  A label acting as an upload/action control uses `data-workspace-text-role=&quot;action&quot;`
+  `data-workspace-text-role="code"` keep their explicit code typography. Metadata
+  labels may use `data-workspace-text-role="metadata"` when that is their real role.
+  A label acting as an upload/action control uses `data-workspace-text-role="action"`
   and retains its action styling. Do not use either marker to bypass ordinary
   field-label parity. Helper descriptions remain muted and semantic status text
   retains its meaning; they are different roles, not alternate field-label styles.
@@ -1420,7 +1455,7 @@ motion parity. This section closes that gap without changing layouts or workflow
 - Loading spinners use **1s linear**; skeleton/loading pulses use **2s** with
   **cubic-bezier(0.4, 0, 0.6, 1)**. Use the shared spinner/pulse tokens and roles;
   do not add loading animations or loading delays to otherwise static controls.
-- IR&#x27;s existing typing dots retain their distinct **1.2s ease-in-out** cycle and
+- IR's existing typing dots retain their distinct **1.2s ease-in-out** cycle and
   **120ms** stagger through `--workspace-motion-typing-duration`. This is a
   documented feedback role, not a different speed for the same ordinary control.
 - With `prefers-reduced-motion: reduce`, disable CSS animations, transitions and
@@ -1470,7 +1505,7 @@ Use existing fixtures/browser caches; unit, type and build checks supplement bro
   so busy suppression cannot swallow it. Announce actionable errors without
   forcing focus unless the flow needs it. Preserve retries, timers, data and
   existing request guards; do not announce every token or polling refresh.
-- **Loading-to-content consistency:** skeletons must use the current loaded view&#x27;s
+- **Loading-to-content consistency:** skeletons must use the current loaded view's
   column order and exact labels for equivalent meanings. Preserve geometry and
   status meaning; avoid exposing placeholder rows as real data to assistive tech.
 - **Disabled, readonly and validation:** use accurate native/ARIA state, keep
@@ -1485,7 +1520,7 @@ Use existing fixtures/browser caches; unit, type and build checks supplement bro
   boundary identifies the control. Keep decorative dividers at #30363D. Preserve
   semantic invalid/warning states, which require their own contrast check, and
   disabled component dimming. Native controls keep their geometry. Forced-color
-  modes use system colors rather than suppressing the user&#x27;s contrast settings.
+  modes use system colors rather than suppressing the user's contrast settings.
 - **Page-state headings:** a standalone loading/error/empty screen must retain
   its correct page hierarchy. Error/empty titles use the existing 28px page-title
   role, including semantic h2 via `workspace-page-title`; card/dialog titles stay
@@ -1525,7 +1560,7 @@ Popup-specific additions:
   action, including three-action unsaved-draft footers. All focused actions and
   ordinary popup text must fit horizontally. Allow the action row to wrap only
   within the existing fine-pointer desktop reflow scope; never shrink its text.
-- Constrain an affected popup&#x27;s width and horizontal position to the viewport
+- Constrain an affected popup's width and horizontal position to the viewport
   while preserving its anchor, vertical placement, scrolling, open/close handlers,
   focus policy and ordinary desktop appearance. Respect the existing desktop-only
   reflow media query; this does not authorize mobile layout work.
@@ -1537,9 +1572,9 @@ Popup-specific additions:
 - Keep test locators aligned with the current user-facing wording. Fix stale
   selectors in the test; never revert approved UI copy to make a test pass.
 
-Regression entrypoints: ATO and each IR frontend&#x27;s
+Regression entrypoints: ATO and each IR frontend's
 `e2e/desktop-accessibility.spec.ts` cover the affected three-action dialog or
-capacity popup at native Chromium zoom. IR&#x27;s `ContextUsageIndicator.test.tsx`
+capacity popup at native Chromium zoom. IR's `ContextUsageIndicator.test.tsx`
 checks its accessible name, and `e2e/queue-evidence-recovery.spec.ts` uses current
 evidence wording. Recheck native Firefox/WebKit zoom and the affected interactions
 when those engines are available; do not substitute root-font resizing.
@@ -1551,7 +1586,7 @@ Apply the [core verification checklist](#interaction-and-accessibility) and
 and assistant-feedback checks. Preserve request timing and cancellation behavior.
 
 - Test **actual full-page browser zoom at 100%, 200% and 400%**, starting from
-  desktop windows of 1280, 1440 and 1920px. Verify the browser&#x27;s zoom factor and
+  desktop windows of 1280, 1440 and 1920px. Verify the browser's zoom factor and
   layout viewport, keep the root font unchanged, and identify the tested engine.
   Pinch magnification, device scale emulation and changing the root font are not
   substitutes. A 320 CSS-pixel layout reached by zooming a desktop window is a
@@ -1581,7 +1616,7 @@ and assistant-feedback checks. Preserve request timing and cancellation behavior
   or speech capture honestly. No GitHub Actions or additional runtime dependency
   is required by this validation contract.
 
-Run each in-scope frontend&#x27;s `e2e/desktop-accessibility.spec.ts` in its existing
+Run each in-scope frontend's `e2e/desktop-accessibility.spec.ts` in its existing
 Playwright harness using Chromium and a headed desktop session (`xvfb-run` is
 suitable for Linux). Reuse the installed browser; `SUITE_UI_CHROMIUM_EXECUTABLE_PATH`
 can select an existing compatible binary. The harness creates only an isolated,
@@ -1615,9 +1650,9 @@ rendered checks and synchronization; do not maintain parallel requirements here.
   disclosure controls keep their own meaning and sizing.
 - Navigation rows use a 40px minimum height, 8px vertical / 12px horizontal
   padding, a 10px icon gap, 20px line height and 4px spacing in plain row stacks.
-  These dimensions scale with the user&#x27;s root text size; rows may grow for labels.
+  These dimensions scale with the user's root text size; rows may grow for labels.
 - Brand slots use an 80px height and 8px internal horizontal inset within the
-  existing 16px sidebar gutter. Preserve each logo&#x27;s artwork and intrinsic size.
+  existing 16px sidebar gutter. Preserve each logo's artwork and intrinsic size.
   Footers use a divider and 16px vertical padding around existing app content.
 - Keep the account control reachable when navigation overflows. Hunt navigation
   scrolls separately from its account footer. Incident Response retains separate
@@ -1626,7 +1661,7 @@ rendered checks and synchronization; do not maintain parallel requirements here.
 - Account panels share Enter/Space opening, Escape dismissal with trigger focus,
   outside dismissal, and Tab/Shift+Tab continuation from the trigger in document
   order. Show the supplied secondary identifier consistently without changing
-  its source or the app&#x27;s authentication and sign-out behavior.
+  its source or the app's authentication and sign-out behavior.
 - Intentional routing exceptions: Hunt keeps callback-based navigation buttons
   and its existing draft guards. ATO workflow-view buttons retain revision/draft
   guards. Incident Response and ATO route links retain normal browser link
@@ -1663,10 +1698,10 @@ An approved shared UI change is incomplete until these are synchronized:
    hashes and the alignment/validation record. Keep skills and rules pointing here;
    do not create a competing numeric specification in a skill or template.
 4. Validate the bundle and all three app releases with
-   `python3 scripts/sync_ui_baseline.py check --app-root &lt;hunt&gt; --app-root &lt;ato&gt;
-   --app-root &lt;incident&gt; --ref origin/main` from `cursor-config`. Fetch the intended
+   `python3 scripts/sync_ui_baseline.py check --app-root &lt;hunt> --app-root &lt;ato>
+   --app-root &lt;incident> --ref origin/main` from `cursor-config`. Fetch the intended
    approved refs first; use the working-tree default before a release is merged.
-   Run each app&#x27;s existing source consistency checks and the rendered/workflow
+   Run each app's existing source consistency checks and the rendered/workflow
    checks required by the changed UI behavior. Record results and any deliberate
    app-specific exception; fixture tests do not prove live identity deployment.
 5. Run `python3 scripts/sync_ui_baseline.py install` to refresh the permanent
@@ -1687,7 +1722,7 @@ Editorial consolidation does not change runtime/component/foundation versions.
 Keep app builds independent; theme notes and skills link here rather than repeat
 numeric specifications.
 
-Run `python3 scripts/check_suite_ui.py --peer &lt;ato&gt; --peer &lt;incident&gt;` in Hunt
+Run `python3 scripts/check_suite_ui.py --peer &lt;ato> --peer &lt;incident>` in Hunt
 (and the existing local gates in each peer). It includes stack, component and
 foundation checks. Use `--peer` on their individual scripts for focused parity
 checks. Run component/foundation fixtures where those sources change, production

@@ -4,6 +4,33 @@ Historical context and qualification boundaries, separated from the active
 [Suite Workspace UI Standard](README.md). These records do not change
 current requirements or establish current runtime coverage.
 
+## Search dialog size — v1.17.0 — 2026-12-11
+
+Adds a shared `search` dialog size for Go to and similar search-and-pick popouts,
+based on ATO's Search workspace: 680px wide, anchored near the top, with a
+`suite-dialog-results` list that fills the remaining viewport height. Threat Hunt
+and ATO Go to adopt it, replacing app-local result heights. Existing `default` and
+`wide` dialogs are unchanged.
+
+## Node 26 LTS frontend stack — 2026-12-08
+
+Moves Threat Hunt, ATO and Incident Response frontends and images to Node
+26.14.0 and npm 12.2.3 with latest stable exact pins, including React 19.3.1,
+React Router 8.5.3 and Zod 4.6.7. Each dependency resolves to one version
+where upstream allows; remaining two-version cases are transitive (tslib,
+lru-cache, dom-accessibility-api, @types/unist) or ATO's dev-only generator
+copy of Zod 3. Incident Response keeps its reviewed `zod/mini` validation
+module under the `native_validation_release` overlay because the shared module
+exceeds its eager budget. Shared component source and runtime CSS declarations
+are unchanged; budget gates are not changed.
+
+## Button hierarchy — v1.16.2 — 2026-12-07
+
+Defines one blue primary per decision, grey supporting actions and red
+destructive actions. Threat Hunt adopts the rule through existing variants and
+selection tokens. Shared component source and runtime CSS declarations are
+unchanged.
+
 ## Icon roles and state visibility — v1.16.1 — 2026-12-05
 
 Clarifies inherited icon colors, existing semantic token roles, documented brand
@@ -22,7 +49,7 @@ are unchanged.
 ## Earlier release scope and reference pins
 
 The versions below describe the shared release verified on **2026-10-24**.
-Use the [stack contract](references/ai-enabled-threathunting/docs/suite-frontend-stack.json) and the app's pinned
+Use the [stack contract](suite-frontend-stack.json) and the app's pinned
 manifests for current versions and app-specific upgrade candidates.
 
 - Node.js **24.22.1 LTS**, npm **11.19.1**; Node 26 is Current, not the selected LTS.

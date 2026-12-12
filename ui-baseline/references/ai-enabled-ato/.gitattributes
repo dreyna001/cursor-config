@@ -14,6 +14,9 @@ tests/evals/fixtures/** -text whitespace=-blank-at-eol
 reference/assessment_research/**/*.pdf binary
 tests/evals/fixtures/**/*.pdf binary
 
+# Runtime integrity pins require exact bytes; replay inputs are covered above.
+src/ato_service/ssp_workspace/claim_support_references/*.json -text
+
 # Shared suite component sources must retain byte-identical LF endings.
 portal/src/components/ui/* text eol=lf
 portal/src/lib/utils.ts text eol=lf

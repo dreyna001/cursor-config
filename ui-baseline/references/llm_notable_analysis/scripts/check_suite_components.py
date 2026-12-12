@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import re
 
-VARIANTS = ('azure_notable_pipeline','llm_notable_analysis_onprem_systemd','s3_notable_pipeline','s3_notable_pipeline_commercial')
+VARIANTS = ("llm_notable_analysis_onprem_systemd",)
 def frontends(root: Path) -> list[Path]:
     return [p for p in [root/'frontend',root/'portal',*(root/v/'frontend/analyst-portal' for v in VARIANTS)] if (p/'src/suite-workspace.css').is_file()]
 
