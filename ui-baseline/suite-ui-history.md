@@ -1,8 +1,20 @@
 # Suite UI release history
 
 Historical context and qualification boundaries, separated from the active
-[Suite Workspace UI Standard](README.md). These records do not change
+[Suite Workspace UI Standard](suite-ui-standard.md). These records do not change
 current requirements or establish current runtime coverage.
+
+## Suite check peer reporting — 2026-12-12
+
+Check and documentation change only. The suite check scripts say when no peer
+repository was compared, and `--require-peers` makes such a run fail. The
+foundation check applies Incident Response's reviewed `native_validation_release`
+to the frontend it lists, so the cross-repository run no longer reports its
+recorded `zod/mini` validation module as drift. Incident Response adopts the shared
+frontend stack contract's current Python target wording; its backend Python is
+unchanged because the contract is not frontend-coupled. Runtime styles, shared
+component and foundation sources, and dependency pins are unchanged; the baseline
+version stays 1.17.0.
 
 ## Search dialog size — v1.17.0 — 2026-12-11
 

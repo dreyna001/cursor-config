@@ -993,10 +993,14 @@ Editorial consolidation does not change runtime/component/foundation versions.
 Keep app builds independent; theme notes and skills link here rather than repeat
 numeric specifications.
 
-Run `python3 scripts/check_suite_ui.py --peer <ato> --peer <incident>` in Hunt
-(and the existing local gates in each peer). It includes stack, component and
-foundation checks. Use `--peer` on their individual scripts for focused parity
-checks. Run component/foundation fixtures where those sources change, production
+Run `python3 scripts/check_suite_ui.py --require-peers --peer <ato> --peer <incident>`
+in Hunt (and the existing local gates in each peer). It includes stack, component
+and foundation checks. Without `--peer`, each check covers only its own repository
+and says so; `--require-peers` makes that a failure. Use `--peer` on their
+individual scripts for focused parity checks. The foundation check applies a
+repository's recorded validation release (Incident Response's
+`native_validation_release` in `docs/incident-response-ui-parity.json`) only to the
+frontends that release lists. Run component/foundation fixtures where those sources change, production
 build/budgets where assets change, and the affected app workflows under the core
 verification checklist. Source consistency is not usability sign-off.
 

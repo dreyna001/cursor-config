@@ -40,6 +40,32 @@ def selector_list(selector: str) -> list[str]:
     items.append(selector[start:])
     return items
 
+def sibling_combinator_after_scope(item: str, scope: str) -> str | None:
+    """Return a ``+`` or ``~`` that follows the scope element itself.
+
+    Sibling combinators there select elements beside the scoped root, outside
+    its subtree. After a descendant or child step they stay inside the scope.
+    """
+    index, depth, quote = len(scope), 0, None
+    while index < len(item):
+        char = item[index]
+        if quote:
+            if char == '\\':
+                index += 1
+            elif char == quote:
+                quote = None
+        elif char in ('"', "'"):
+            quote = char
+        elif char in '([':
+            depth += 1
+        elif char in ')]':
+            depth -= 1
+        elif depth == 0 and (char.isspace() or char in '>+~'):
+            break
+        index += 1
+    rest = item[index:].lstrip()
+    return rest[0] if rest[:1] in ('+', '~') else None
+
 def reviewed_redesign(css: Path, root: Path, entries: list[dict]) -> bool:
     """Allow only an explicitly reviewed, hash-bound and fully scoped redesign.
 
@@ -62,7 +88,8 @@ def reviewed_redesign(css: Path, root: Path, entries: list[dict]) -> bool:
         selector = match[1].strip()
         if re.match(r'@media(?=[\s(])', selector):
             continue
-        if any(not re.match(re.escape(scope) + r'(?=[\s.#:\[])', item.strip()) for item in selector_list(selector)):
+        if any(not re.match(re.escape(scope) + r'(?=[\s.#:\[])', item.strip()) or sibling_combinator_after_scope(item.strip(), scope)
+               for item in selector_list(selector)):
             raise ValueError(f'{css}: redesign selector escapes its reviewed scope: {selector}')
     return True
 
@@ -125,11 +152,19 @@ def check_root(root: Path) -> None:
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument('--peer',type=Path,action='append',default=[])
+    parser.add_argument('--require-peers',action='store_true',help='Fail unless at least one --peer checkout is compared')
     args=parser.parse_args();roots=[args.root,*args.peer]
     try:
+        if any(peer.resolve()==args.root.resolve() for peer in args.peer):raise ValueError('--peer must name another repository, not the checked root')
+        if args.require_peers and not args.peer:raise ValueError('--require-peers was set but no --peer repository was given; cross-repository parity was not checked')
         for root in roots:check_root(root)
         if len({(root/'docs/suite-component-contract.json').read_bytes() for root in roots})!=1:raise ValueError('Shared component manifests differ across repositories')
-        print(f'Component source parity passed: {sum(len(frontends(r)) for r in roots)} frontends; native-control exceptions checked. Rendered/workflow validation is separate.')
+        count=sum(len(frontends(r)) for r in roots)
+        if args.peer:
+            print(f'Component source parity passed across {len(roots)} repositories (this checkout and {len(args.peer)} peer(s)): {count} frontends; native-control exceptions checked. Rendered/workflow validation is separate.')
+        else:
+            print(f'Component source checks passed for this repository only: {count} frontends; native-control exceptions checked. '
+                  'No peer repositories were compared, so cross-repository parity was not checked; pass --peer for each peer checkout and --require-peers to fail without them. Rendered/workflow validation is separate.')
         return 0
     except (OSError,ValueError,KeyError) as error:
         print(f'Component check failed: {error}');return 1

@@ -61,9 +61,9 @@
     "zod": "4.6.7"
   },
   "backendPython": {
-    "target": "3.14",
+    "target": "3.15",
     "frontendCoupled": false,
-    "policy": "Do not hold browser/Node packages for Python 3.12 without a demonstrated toolchain or API integration incompatibility. Revalidate documented holds during each app Python 3.14 migration."
+    "policy": "Do not hold browser or Node packages for an older Python runtime without a demonstrated toolchain or API integration incompatibility. Revalidate documented holds when the affected app updates Python."
   },
   "holds": [],
   "implementationNotes": {

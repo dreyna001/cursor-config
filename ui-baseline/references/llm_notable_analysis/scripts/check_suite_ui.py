@@ -91,9 +91,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--peer", type=Path, action="append", default=[], help="Other suite checkout; repeat for both peers")
+    parser.add_argument("--require-peers", action="store_true", help="Fail unless at least one --peer checkout is compared")
     parser.add_argument("--preserve-ref", help="Also require frontend runtime source to match this Git ref except the baseline version marker")
     args = parser.parse_args()
     try:
+        if any(peer.resolve() == args.root.resolve() for peer in args.peer):
+            raise ValueError("--peer must name another repository, not the checked root")
+        if args.require_peers and not args.peer:
+            raise ValueError("--require-peers was set but no --peer repository was given; cross-repository parity was not checked")
         releases = [read_release(root) for root in [args.root, *args.peer]]
         if len({(root / "docs/suite-frontend-stack.json").read_text() for root in [args.root, *args.peer]}) != 1:
             raise ValueError("Suite frontend stack contracts differ across repositories")
@@ -107,7 +112,11 @@ def main() -> int:
             for root in [args.root, *args.peer]:
                 preserve_runtime(root, args.preserve_ref)
         checksum = hashlib.sha256(releases[0][1].encode()).hexdigest()[:12]
-        print(f"Suite UI baseline {releases[0][2]}: source/link/version parity passed ({len(releases)} repos; CSS {checksum}).")
+        if args.peer:
+            print(f"Suite UI baseline {releases[0][2]}: source/link/version parity passed across {len(releases)} repositories (this checkout and {len(args.peer)} peer(s); CSS {checksum}).")
+        else:
+            print(f"Suite UI baseline {releases[0][2]}: local source/link/version checks passed for this repository only (CSS {checksum}). "
+                  "No peer repositories were compared, so cross-repository parity was not checked; pass --peer for each peer checkout and --require-peers to fail without them.")
         if args.preserve_ref:
             print("Frontend runtime preserved: login/account, layout, fonts, colors and behavior sources unchanged except version markers.")
         return 0
