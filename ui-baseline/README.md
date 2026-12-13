@@ -1,6 +1,6 @@
 # Suite Workspace UI Standard
 
-> **Permanent local guidance edition · v1.16.2 · 2026-12-07**
+> **Permanent local guidance edition · v1.18.0 · 2026-12-13**
 >
 > Start here on Windows: `C:\Users\Daniel.Reyna\.agents\ui-baseline\README.md`.
 > WSL opens the same files through `/home/dreyna/.agents/ui-baseline/README.md`.
@@ -17,7 +17,7 @@
 > newer approved release, compare its changes before refreshing this folder; never
 > downgrade newer login, account, sidebar, typography, color, layout or workflow work.
 
-Version: **1.17.0** (2026-12-11). Shared search dialog size. Shared by ATO Workspace, Threat Hunt Workspace,
+Version: **1.18.0** (2026-12-13). Shared assistant thinking indicator. Shared by ATO Workspace, Threat Hunt Workspace,
 and Incident Response Workspace, including its four deployment variants.
 Editorial consolidation: **2026-12-04**; icon and selection-state guidance: **2026-12-05**.
 
@@ -214,10 +214,13 @@ workflow-specific differences using the interaction and workflow checks below.
   views. Use the [typography role table](#typography), including subsection,
   read-only metadata and editable field-label roles. Verify computed styles when switching states.
   Preserve the space used by persistent labels and actions during loading.
-- **Use the shared status and revision badge.** Use the typography table and shared badge geometry below.
-  Allow long labels to wrap and the badge to grow. Keep status text and semantic
-  color legible on hover and focus. Navigation counters, action buttons and
-  documented native or domain-specific exceptions keep their own component roles.
+- **Use the dot style for every status and revision badge.** Render a small
+  semantic-color dot followed by the label in the same semantic color, with no
+  fill, border, padding box or pill shape. Do not use the tinted/bordered pill
+  badge in any app. Use the typography table and dot geometry below. Allow long
+  labels to wrap. Keep status text and semantic color legible on hover and focus.
+  Navigation counters, action buttons and documented native or domain-specific
+  exceptions keep their own component roles.
 - **Make toolbars compact through layout.** Put related search, filters and
   counts on one row when they fit. Wrap or stack related groups as the pane
   narrows, keeping the visual order and keyboard order aligned. For a long
@@ -271,8 +274,9 @@ hashes. These files are one suite release, not six independently evolving forks.
 - **Fields:** ATO's 36px default height, 6px radius, opaque page background and
   common high-contrast border; ordinary values are 14px. Native-select and popup
   select triggers use the same field geometry. Keep native input semantics.
-- **Badges:** ATO's 12px tinted/bordered family with semantic status variants.
-  Hunt's optional status dot carries the same meaning; never rely on color alone.
+- **Badges:** dot style only: a 5px semantic-color dot plus 12px label text in
+  the same semantic color, with no background, border or pill. The tinted/bordered
+  pill family is retired for status and revision badges; never rely on color alone.
 - **Confirmation dialogs:** IR's 520px maximum width and 8px radius, shared Radix
   focus containment/restoration, accessible title/description, Cancel-first focus,
   busy dismissal/duplicate-submit protection and inline actionable failures.
@@ -651,10 +655,12 @@ existing value; this table does not introduce a new override.
 | Account display name; Account label | 13px / 600; 12px / 400 | inherited | Account-control behavior and geometry below |
 | Emphasis / metric / document hierarchy | 20px or 24px / inherited | inherited | Not alternative page/section defaults |
 
-Shared badges use **2px vertical / 8px horizontal padding**, **24px minimum height**,
-**1px border**, **4px radius**, **6px gap** and an optional **5px dot** at the
-standard scale. Let long labels wrap and badges grow; use the shared component
-CSS for scaling and semantic variants. Never rely on color alone.
+Shared badges use the **dot style only**: a **5px round dot** in the semantic
+color, a **6px gap**, then the label at 12px / 500 in the same semantic color.
+No background fill, no border, no padding box and no pill or rounded-rectangle
+container. Do not use the larger tinted/bordered pill badge. Let long labels
+wrap; use the shared component CSS for scaling and semantic variants. The label
+text always states the status, so meaning never relies on color alone.
 
 Equivalent roles retain family, size, weight and semantic color across read,
 edit and loading states. Verify computed styles across transitions and preserve
@@ -745,14 +751,33 @@ motion parity. This section closes that gap without changing layouts or workflow
 - Loading spinners use **1s linear**; skeleton/loading pulses use **2s** with
   **cubic-bezier(0.4, 0, 0.6, 1)**. Use the shared spinner/pulse tokens and roles;
   do not add loading animations or loading delays to otherwise static controls.
-- IR's existing typing dots retain their distinct **1.2s ease-in-out** cycle and
-  **120ms** stagger through `--workspace-motion-typing-duration`. This is a
-  documented feedback role, not a different speed for the same ordinary control.
+- **Assistant thinking indicator.** Every suite assistant uses it while a model
+  answer or drafted edit is pending. Show the assistant's spark icon (lucide
+  `Sparkles`, 16px, link color) breathing on a **2s ease-in-out** cycle (opacity
+  0.45 to 1, scale 0.86 to 1, a 45° turn) beside a muted **Thinking** label with a
+  light shimmer sweep (**1.8s linear**, heading-color highlight). Do not show an
+  elapsed-time counter. After **15s**, change the label once to **Still working**;
+  where the view has a stop control, add one muted line naming it (for example
+  “Stop response cancels the request.”). The shared stylesheet owns the
+  `workspace-thinking`, `workspace-thinking-line`, `workspace-thinking-spark`,
+  `workspace-thinking-text` and `workspace-thinking-note` roles and the
+  `--workspace-motion-thinking-duration`/`--workspace-motion-shimmer-duration`
+  tokens; each app keeps a small local component for the icon, label and timer.
+  Keep the view's existing status text and live announcements beside it. This is a
+  documented feedback role; it does not change request timing, cancellation or
+  announcements. Threat Hunt (New hunt chat and saved-results questions), ATO
+  (workspace assistant and assistant edits) and Incident Response (case assistant)
+  implement it.
+- Do not use typing dots or elapsed-time counters for pending assistant answers.
+  The `--workspace-motion-typing-duration` token and `workspace-motion-typing`
+  role (**1.2s ease-in-out**, **120ms** stagger) remain only for non-assistant
+  feedback that already uses them.
 - With `prefers-reduced-motion: reduce`, disable CSS animations, transitions and
   smooth scrolling across the app, including portals and pseudo-elements. Keep
   loading/status content visible and final disclosure/selection states intact;
-  typing dots become static. Honor preference changes without a reload. Do not
-  change API calls, polling, request cancellation, timers or measurement frames.
+  the thinking indicator and typing dots become static, keeping their text.
+  Honor preference changes without a reload. Do not change API calls, polling,
+  request cancellation, timers or measurement frames.
 - Verify both preference modes in Chromium, Firefox and WebKit. Check actual
   navigation/disclosure roles, keyboard focus, portal scope, loading indicators,
   unchanged geometry, and restoration when the preference changes back. Include
@@ -894,7 +919,7 @@ and assistant-feedback checks. Preserve request timing and cancellation behavior
   filters, required fields, submit actions, assistant composers and modal buttons.
   Preserve modal focus/guard behavior and existing app-specific pane semantics.
 - Apply the core loading/error announcement rules to chat: waiting status stays
-  outside the busy transcript; time counters/typing dots do not announce every tick.
+  outside the busy transcript; the thinking indicator, time counters and typing dots do not announce every tick.
 - After a **newly completed** assistant response, announce **“Assistant response
   ready.”** once without moving focus or reading a long answer automatically.
   Do not announce initial/restored history, pagination, refreshes, failed/cancelled

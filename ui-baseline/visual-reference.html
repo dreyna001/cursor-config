@@ -195,7 +195,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 .deployment-settings>section:last-of-type{margin-bottom:0}.deployment-technical{border-top:0}
 .icon svg{display:block;width:100%;height:100%}.scope-data dt{color:#748ba8}.scope-data dd{margin:0}.topbar .btn .icon{color:#8cbcff}
-/* Suite Workspace UI v1.17.0. Keep this file identical across suite frontends.
+/* Suite Workspace UI v1.18.0. Keep this file identical across suite frontends.
    Role mappings and permitted exceptions: docs/suite-ui-standard.md. */
 
 
@@ -208,6 +208,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   --workspace-motion-spinner-duration: 1s;
   --workspace-motion-pulse-duration: 2s;
   --workspace-motion-typing-duration: 1.2s;
+  --workspace-motion-thinking-duration: 2s;
+  --workspace-motion-shimmer-duration: 1.8s;
   --workspace-color-page: #0d1117;
   --workspace-color-surface: #161b22;
   --workspace-color-text: #bbc6d3;
@@ -474,6 +476,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
     40% { opacity: 1; transform: translateY(-4px); }
   }
+  /* Assistant thinking indicator: the spark breathes and the label shimmers. */
+  .workspace-thinking { display: flex; flex-direction: column; gap: 4px; padding: 4px 0; }
+  .workspace-thinking-line { display: flex; align-items: center; gap: 8px; min-height: 24px; margin: 0; color: var(--workspace-color-muted); font-size: var(--workspace-font-size-13); line-height: 1.4; }
+  .workspace-thinking-line > svg.workspace-thinking-spark { flex: none; inline-size: 16px; block-size: 16px; color: var(--workspace-color-link); animation: workspace-thinking-spark var(--workspace-motion-thinking-duration) ease-in-out infinite; }
+  .workspace-thinking-text {
+    background: linear-gradient(90deg, var(--workspace-color-muted) 0%, var(--workspace-color-muted) 38%, var(--workspace-color-heading) 50%, var(--workspace-color-muted) 62%, var(--workspace-color-muted) 100%);
+    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: workspace-thinking-shimmer var(--workspace-motion-shimmer-duration) linear infinite;
+  }
+  .workspace-thinking-note { margin: 0; color: var(--workspace-color-muted); font-size: var(--workspace-font-size-12); line-height: 1.4; }
+  @keyframes workspace-thinking-spark { 0%, 100% { opacity: 0.45; transform: scale(0.86) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+  @keyframes workspace-thinking-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 }
 
 /* App-wide so portalled menus/dialogs and pseudo-elements honor the same preference. */
@@ -484,6 +498,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     scroll-behavior: auto !important;
   }
   .workspace-motion-typing { opacity: 1; }
+  .workspace-thinking-text { background: none; color: var(--workspace-color-muted); }
 }
 
 /* Essential field boundaries are separate from decorative dividers. */
@@ -706,10 +721,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .vr-main .vr-eyebrow-sample{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
 @media print{.vr-sidebar,.vr-main .vr-action-row,.vr-topbar{display:none}.shell{display:block}.vr-main{padding:20px;max-width:none}.vr-swatch,.vr-sample{break-inside:avoid}.vr-main{color:#222}.vr-main h1,.vr-main h2,.vr-main h3,.vr-main p,.vr-main td{color:#222}.vr-main pre{max-height:none}}
 
-.shell{grid-template-columns:var(--workspace-sidebar-width) minmax(0,1fr)}.vr-sidebar{padding-block:0}.vr-sidebar .sidebar-bottom{padding-block:16px}</style><meta name="suite-ui-baseline" content="1.17.0" data-authority="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-ui-standard.md" /></head><body class="workspace-typography"><a class="skip" href="#main-content">Skip to reference</a><aside aria-label="Design authority" style="margin-inline-start:var(--workspace-sidebar-width);padding:16px 24px;border-bottom:1px solid currentColor"><strong>Suite guidance 1.17.0.</strong> The visual examples retain the existing suite theme. Use ATO as the reference for shared workspace patterns. For an authorized redesign, the user-selected reference owns its visual scope; existing themes and this historical companion must not override it. Preserve behavior, accessibility and workflow guards. <a href="README.md#design-authority-and-redesign-scope">Read the current guidance</a> or the <a href="README.md#ato-reference-patterns">ATO reference patterns</a>.</aside>
+.shell{grid-template-columns:var(--workspace-sidebar-width) minmax(0,1fr)}.vr-sidebar{padding-block:0}.vr-sidebar .sidebar-bottom{padding-block:16px}</style><meta name="suite-ui-baseline" content="1.18.0" data-authority="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-ui-standard.md" /></head><body class="workspace-typography"><a class="skip" href="#main-content">Skip to reference</a><aside aria-label="Design authority" style="margin-inline-start:var(--workspace-sidebar-width);padding:16px 24px;border-bottom:1px solid currentColor"><strong>Suite guidance 1.18.0.</strong> The visual examples retain the existing suite theme. Use ATO as the reference for shared workspace patterns. For an authorized redesign, the user-selected reference owns its visual scope; existing themes and this historical companion must not override it. Preserve behavior, accessibility and workflow guards. <a href="README.md#design-authority-and-redesign-scope">Read the current guidance</a> or the <a href="README.md#ato-reference-patterns">ATO reference patterns</a>.</aside>
 <div class="shell"><aside class="sidebar vr-sidebar workspace-sidebar"><a class="brand workspace-brand" href="#overview"><span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg></span>Visual kit</a><nav aria-label="Reference sections"><a class="workspace-nav-item nav-item" href="#overview">Overview</a><a class="workspace-nav-item nav-item" href="#ato-workspace">ATO Workspace</a><a class="workspace-nav-item nav-item" href="#stack">Libraries and assets</a><a class="workspace-nav-item nav-item" href="#palette">Colors</a><a class="workspace-nav-item nav-item" href="#surfaces">Section surfaces</a><a class="workspace-nav-item nav-item" href="#geometry">Typography and spacing</a><a class="workspace-nav-item nav-item" href="#components">Components</a><a class="workspace-nav-item nav-item" href="#behavior">UX rules</a><a class="workspace-nav-item nav-item" href="#handoff">Copy and export</a></nav><div class="sidebar-bottom"><span class="vr-meta">Source: approved HTML mockup<br>18 October 2026 · desktop</span></div></aside>
 <main class="app-main"><header class="topbar vr-topbar"><span class="breadcrumb">HTML mockup / Visual reference</span><span class="prototype-badge">Self-contained · no external runtime</span></header><div class="content vr-main" id="main-content" tabindex="-1">
-<section id="overview"><div class="page-head"><div><div class="eyebrow">Reusable visual template</div><h1>HTML mockup design system</h1></div></div><p class="vr-intro">Generated visual companion to <a href="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-ui-standard.md">Suite UI Standard 1.17.0</a>. Read the <a href="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/enterprise-ui-visual-standard.md">adaptation guide</a> for how to apply it. The versioned standard owns the rules; newer approved app behavior and layouts are preserved. Embedded examples and historical CSS are illustrative; the current shared screen contract is applied last.</p><div class="vr-action-row"><button class="btn primary" data-copy="theme"><span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg></span>Copy complete CSS</button><button class="btn" data-download="theme"><span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg></span>Download CSS</button><button class="btn" data-copy="brief">Copy agent brief</button></div><p class="vr-meta">Export includes the complete screen and print rules plus embedded Public Sans font faces. Reference-document layout styles are kept separate.</p><p class="vr-meta">Preferred source inspector: <strong>B</strong> (compact fields and Open source). Origin: threat-hunting unified mockup, with ATO comparisons. Adapt the visual language to each application’s required functionality.</p></section>
+<section id="overview"><div class="page-head"><div><div class="eyebrow">Reusable visual template</div><h1>HTML mockup design system</h1></div></div><p class="vr-intro">Generated visual companion to <a href="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/suite-ui-standard.md">Suite UI Standard 1.18.0</a>. Read the <a href="https://github.com/dreyna001/ai-enabled-threathunting/blob/main/docs/enterprise-ui-visual-standard.md">adaptation guide</a> for how to apply it. The versioned standard owns the rules; newer approved app behavior and layouts are preserved. Embedded examples and historical CSS are illustrative; the current shared screen contract is applied last.</p><div class="vr-action-row"><button class="btn primary" data-copy="theme"><span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg></span>Copy complete CSS</button><button class="btn" data-download="theme"><span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg></span>Download CSS</button><button class="btn" data-copy="brief">Copy agent brief</button></div><p class="vr-meta">Export includes the complete screen and print rules plus embedded Public Sans font faces. Reference-document layout styles are kept separate.</p><p class="vr-meta">Preferred source inspector: <strong>B</strong> (compact fields and Open source). Origin: threat-hunting unified mockup, with ATO comparisons. Adapt the visual language to each application’s required functionality.</p></section>
 <section id="ato-workspace"><div class="vr-section-head"><h2>ATO Workspace reference</h2><p>Use ATO’s Controls and SSP views as the visual reference for equivalent workspace surfaces. Try the independent sidebar and Control list arrows, then compare the compact filters and inline assistant badges below.</p></div><iframe title="Interactive ATO Workspace patterns" src="ato-workspace-example.html" loading="lazy" style="display:block;width:100%;height:34rem;border:1px solid var(--line);border-radius:6px"></iframe><p class="vr-meta"><a href="ato-workspace-example.html">Open the ATO patterns in a separate tab</a>. The interactive example uses local sample data.</p></section>
 <section id="stack"><div class="vr-section-head"><h2>01 · Libraries and assets</h2><p>This is the HTML mockup’s actual visual stack. Reproduce these choices; this guide does not select a replacement application stack.</p></div><div class="table-wrap"><table class="table vr-library-table"><thead><tr><th>Layer</th><th>Exact reference choice</th><th>Porting rule</th></tr></thead><tbody>
 <tr><td>Layout and styling</td><td>Plain HTML + custom CSS Grid/Flexbox, CSS variables and media queries.</td><td>Load font faces → base styles.css → palette.css → final overrides, in that order.</td></tr>
@@ -729,7 +744,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <details class="simple-details"><summary>Component classes and purpose <span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></summary><div class="table-wrap"><table class="table"><thead><tr><th>Component</th><th>Classes</th><th>Behavior to retain</th></tr></thead><tbody><tr><td>Shell</td><td><code>.shell · .sidebar · .app-main · .topbar · .content</code></td><td>One global rail, compact identity/header and one primary content region.</td></tr><tr><td>Navigation</td><td><code>.nav-item · .tabbar · .active</code></td><td>Selected destination uses a blue-tinted fill or underline plus aria-current.</td></tr><tr><td>Actions</td><td><code>.btn · .primary · .ghost · .danger · .icon-only</code></td><td>One prominent decision; quieter contextual actions. Label icon-only controls.</td></tr><tr><td>Inputs</td><td><code>.form-field · .form-label · .input · .form-error</code></td><td>Visible labels, contained errors, explicit saved/unsaved state.</td></tr><tr><td>Tables</td><td><code>.table-wrap · .table · .title · .subtitle</code></td><td>Compact rows and thin separators; contain wide-column scrolling.</td></tr><tr><td>Status</td><td><code>.status · .green · .amber · .red · .blue</code></td><td>A short plain-language state. Color never carries meaning alone.</td></tr><tr><td>Disclosure</td><td><code>.simple-details + native details/summary</code></td><td>Chevron, readable summary, full content preserved; collapse technical detail initially.</td></tr><tr><td>Dialog / drawer</td><td><code>dialog · .drawer · .dialog-head · .dialog-body · .dialog-foot</code></td><td>Native showModal()/close(), named dialog, Escape and focus return.</td></tr><tr><td>Saved records</td><td><code>.record-viewport · .saved-event · .record-detail · .saved-results-table</code></td><td>Bounded results, inline expansion, sticky columns/header where defined; full original values accessible.</td></tr><tr><td>References</td><td><code>.ref · .references · .raw-box · .record-fields</code></td><td>Small citation buttons open exact retained detail, not a vague navigation jump.</td></tr><tr><td>Workspace sections</td><td><code>.workspace-flat-section · .workspace-flat-notice · transparent tabs</code></td><td>Use the page canvas for ordinary nested sections; retain semantic notice color and existing control/panel surfaces.</td></tr><tr><td>Reports</td><td><code>.report-layout · .report-section · .report-question-table · .paper</code></td><td>Dark browser reading; full static light print content. Full saved answers remain accessible.</td></tr></tbody></table></div></details><div class="vr-sample"><h3>Shared account presentation</h3><p class="hint">Static example only; the app supplies the real identity and sign-out behavior.</p><div class="workspace-account"><div class="workspace-account-trigger" role="img" aria-label="Sample account: Alex Morgan"><span class="workspace-account-avatar" aria-hidden="true">AM</span><span class="workspace-account-label"><span class="workspace-account-name">Alex Morgan</span><span class="workspace-account-caption">Account</span></span><span class="workspace-account-chevron" aria-hidden="true">⌃</span></div></div></div></section>
 <section id="behavior"><div class="vr-section-head"><h2>06 · UX rules to carry over</h2><p>Reuse the organization and interaction principles; adapt the workflow to the new product.</p></div><p><strong>Strong visual preference, applied with judgment.</strong> Keep specialized document viewers, editors, comparisons, pickers, bulk actions and upload workflows when the application needs them. B does not prohibit an embedded document view where simultaneous review is necessary.</p><details class="simple-details"><summary>Authoritative baseline · embedded release copy <span class="icon" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></summary><pre class="vr-brief"># Suite Workspace UI Standard
 
-Version: **1.17.0** (2026-12-11). Shared search dialog size. Shared by ATO Workspace, Threat Hunt Workspace,
+Version: **1.18.0** (2026-12-13). Shared assistant thinking indicator. Shared by ATO Workspace, Threat Hunt Workspace,
 and Incident Response Workspace, including its four deployment variants.
 Editorial consolidation: **2026-12-04**; icon and selection-state guidance: **2026-12-05**.
 
@@ -924,10 +939,13 @@ workflow-specific differences using the interaction and workflow checks below.
   views. Use the [typography role table](#typography), including subsection,
   read-only metadata and editable field-label roles. Verify computed styles when switching states.
   Preserve the space used by persistent labels and actions during loading.
-- **Use the shared status and revision badge.** Use the typography table and shared badge geometry below.
-  Allow long labels to wrap and the badge to grow. Keep status text and semantic
-  color legible on hover and focus. Navigation counters, action buttons and
-  documented native or domain-specific exceptions keep their own component roles.
+- **Use the dot style for every status and revision badge.** Render a small
+  semantic-color dot followed by the label in the same semantic color, with no
+  fill, border, padding box or pill shape. Do not use the tinted/bordered pill
+  badge in any app. Use the typography table and dot geometry below. Allow long
+  labels to wrap. Keep status text and semantic color legible on hover and focus.
+  Navigation counters, action buttons and documented native or domain-specific
+  exceptions keep their own component roles.
 - **Make toolbars compact through layout.** Put related search, filters and
   counts on one row when they fit. Wrap or stack related groups as the pane
   narrows, keeping the visual order and keyboard order aligned. For a long
@@ -981,8 +999,9 @@ hashes. These files are one suite release, not six independently evolving forks.
 - **Fields:** ATO's 36px default height, 6px radius, opaque page background and
   common high-contrast border; ordinary values are 14px. Native-select and popup
   select triggers use the same field geometry. Keep native input semantics.
-- **Badges:** ATO's 12px tinted/bordered family with semantic status variants.
-  Hunt's optional status dot carries the same meaning; never rely on color alone.
+- **Badges:** dot style only: a 5px semantic-color dot plus 12px label text in
+  the same semantic color, with no background, border or pill. The tinted/bordered
+  pill family is retired for status and revision badges; never rely on color alone.
 - **Confirmation dialogs:** IR's 520px maximum width and 8px radius, shared Radix
   focus containment/restoration, accessible title/description, Cancel-first focus,
   busy dismissal/duplicate-submit protection and inline actionable failures.
@@ -1361,10 +1380,12 @@ existing value; this table does not introduce a new override.
 | Account display name; Account label | 13px / 600; 12px / 400 | inherited | Account-control behavior and geometry below |
 | Emphasis / metric / document hierarchy | 20px or 24px / inherited | inherited | Not alternative page/section defaults |
 
-Shared badges use **2px vertical / 8px horizontal padding**, **24px minimum height**,
-**1px border**, **4px radius**, **6px gap** and an optional **5px dot** at the
-standard scale. Let long labels wrap and badges grow; use the shared component
-CSS for scaling and semantic variants. Never rely on color alone.
+Shared badges use the **dot style only**: a **5px round dot** in the semantic
+color, a **6px gap**, then the label at 12px / 500 in the same semantic color.
+No background fill, no border, no padding box and no pill or rounded-rectangle
+container. Do not use the larger tinted/bordered pill badge. Let long labels
+wrap; use the shared component CSS for scaling and semantic variants. The label
+text always states the status, so meaning never relies on color alone.
 
 Equivalent roles retain family, size, weight and semantic color across read,
 edit and loading states. Verify computed styles across transitions and preserve
@@ -1455,14 +1476,33 @@ motion parity. This section closes that gap without changing layouts or workflow
 - Loading spinners use **1s linear**; skeleton/loading pulses use **2s** with
   **cubic-bezier(0.4, 0, 0.6, 1)**. Use the shared spinner/pulse tokens and roles;
   do not add loading animations or loading delays to otherwise static controls.
-- IR's existing typing dots retain their distinct **1.2s ease-in-out** cycle and
-  **120ms** stagger through `--workspace-motion-typing-duration`. This is a
-  documented feedback role, not a different speed for the same ordinary control.
+- **Assistant thinking indicator.** Every suite assistant uses it while a model
+  answer or drafted edit is pending. Show the assistant's spark icon (lucide
+  `Sparkles`, 16px, link color) breathing on a **2s ease-in-out** cycle (opacity
+  0.45 to 1, scale 0.86 to 1, a 45° turn) beside a muted **Thinking** label with a
+  light shimmer sweep (**1.8s linear**, heading-color highlight). Do not show an
+  elapsed-time counter. After **15s**, change the label once to **Still working**;
+  where the view has a stop control, add one muted line naming it (for example
+  “Stop response cancels the request.”). The shared stylesheet owns the
+  `workspace-thinking`, `workspace-thinking-line`, `workspace-thinking-spark`,
+  `workspace-thinking-text` and `workspace-thinking-note` roles and the
+  `--workspace-motion-thinking-duration`/`--workspace-motion-shimmer-duration`
+  tokens; each app keeps a small local component for the icon, label and timer.
+  Keep the view's existing status text and live announcements beside it. This is a
+  documented feedback role; it does not change request timing, cancellation or
+  announcements. Threat Hunt (New hunt chat and saved-results questions), ATO
+  (workspace assistant and assistant edits) and Incident Response (case assistant)
+  implement it.
+- Do not use typing dots or elapsed-time counters for pending assistant answers.
+  The `--workspace-motion-typing-duration` token and `workspace-motion-typing`
+  role (**1.2s ease-in-out**, **120ms** stagger) remain only for non-assistant
+  feedback that already uses them.
 - With `prefers-reduced-motion: reduce`, disable CSS animations, transitions and
   smooth scrolling across the app, including portals and pseudo-elements. Keep
   loading/status content visible and final disclosure/selection states intact;
-  typing dots become static. Honor preference changes without a reload. Do not
-  change API calls, polling, request cancellation, timers or measurement frames.
+  the thinking indicator and typing dots become static, keeping their text.
+  Honor preference changes without a reload. Do not change API calls, polling,
+  request cancellation, timers or measurement frames.
 - Verify both preference modes in Chromium, Firefox and WebKit. Check actual
   navigation/disclosure roles, keyboard focus, portal scope, loading indicators,
   unchanged geometry, and restoration when the preference changes back. Include
@@ -1604,7 +1644,7 @@ and assistant-feedback checks. Preserve request timing and cancellation behavior
   filters, required fields, submit actions, assistant composers and modal buttons.
   Preserve modal focus/guard behavior and existing app-specific pane semantics.
 - Apply the core loading/error announcement rules to chat: waiting status stays
-  outside the busy transcript; time counters/typing dots do not announce every tick.
+  outside the busy transcript; the thinking indicator, time counters and typing dots do not announce every tick.
 - After a **newly completed** assistant response, announce **“Assistant response
   ready.”** once without moving focus or reading a long answer automatically.
   Do not announce initial/restored history, pagination, refreshes, failed/cancelled
@@ -1722,10 +1762,14 @@ Editorial consolidation does not change runtime/component/foundation versions.
 Keep app builds independent; theme notes and skills link here rather than repeat
 numeric specifications.
 
-Run `python3 scripts/check_suite_ui.py --peer &lt;ato> --peer &lt;incident>` in Hunt
-(and the existing local gates in each peer). It includes stack, component and
-foundation checks. Use `--peer` on their individual scripts for focused parity
-checks. Run component/foundation fixtures where those sources change, production
+Run `python3 scripts/check_suite_ui.py --require-peers --peer &lt;ato> --peer &lt;incident>`
+in Hunt (and the existing local gates in each peer). It includes stack, component
+and foundation checks. Without `--peer`, each check covers only its own repository
+and says so; `--require-peers` makes that a failure. Use `--peer` on their
+individual scripts for focused parity checks. The foundation check applies a
+repository's recorded validation release (Incident Response's
+`native_validation_release` in `docs/incident-response-ui-parity.json`) only to the
+frontends that release lists. Run component/foundation fixtures where those sources change, production
 build/budgets where assets change, and the affected app workflows under the core
 verification checklist. Source consistency is not usability sign-off.
 

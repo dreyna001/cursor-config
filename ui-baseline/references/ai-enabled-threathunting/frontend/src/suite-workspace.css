@@ -1,4 +1,4 @@
-/* Suite Workspace UI v1.17.0. Keep this file identical across suite frontends.
+/* Suite Workspace UI v1.18.0. Keep this file identical across suite frontends.
    Role mappings and permitted exceptions: docs/suite-ui-standard.md. */
 @font-face { font-family: "Public Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("./assets/fonts/public-sans-400.woff2") format("woff2"); }
 @font-face { font-family: "Public Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("./assets/fonts/public-sans-500.woff2") format("woff2"); }
@@ -11,6 +11,8 @@
   --workspace-motion-spinner-duration: 1s;
   --workspace-motion-pulse-duration: 2s;
   --workspace-motion-typing-duration: 1.2s;
+  --workspace-motion-thinking-duration: 2s;
+  --workspace-motion-shimmer-duration: 1.8s;
   --workspace-color-page: #0d1117;
   --workspace-color-surface: #161b22;
   --workspace-color-text: #bbc6d3;
@@ -277,6 +279,18 @@
     0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
     40% { opacity: 1; transform: translateY(-4px); }
   }
+  /* Assistant thinking indicator: the spark breathes and the label shimmers. */
+  .workspace-thinking { display: flex; flex-direction: column; gap: 4px; padding: 4px 0; }
+  .workspace-thinking-line { display: flex; align-items: center; gap: 8px; min-height: 24px; margin: 0; color: var(--workspace-color-muted); font-size: var(--workspace-font-size-13); line-height: 1.4; }
+  .workspace-thinking-line > svg.workspace-thinking-spark { flex: none; inline-size: 16px; block-size: 16px; color: var(--workspace-color-link); animation: workspace-thinking-spark var(--workspace-motion-thinking-duration) ease-in-out infinite; }
+  .workspace-thinking-text {
+    background: linear-gradient(90deg, var(--workspace-color-muted) 0%, var(--workspace-color-muted) 38%, var(--workspace-color-heading) 50%, var(--workspace-color-muted) 62%, var(--workspace-color-muted) 100%);
+    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: workspace-thinking-shimmer var(--workspace-motion-shimmer-duration) linear infinite;
+  }
+  .workspace-thinking-note { margin: 0; color: var(--workspace-color-muted); font-size: var(--workspace-font-size-12); line-height: 1.4; }
+  @keyframes workspace-thinking-spark { 0%, 100% { opacity: 0.45; transform: scale(0.86) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+  @keyframes workspace-thinking-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 }
 
 /* App-wide so portalled menus/dialogs and pseudo-elements honor the same preference. */
@@ -287,6 +301,7 @@
     scroll-behavior: auto !important;
   }
   .workspace-motion-typing { opacity: 1; }
+  .workspace-thinking-text { background: none; color: var(--workspace-color-muted); }
 }
 
 /* Essential field boundaries are separate from decorative dividers. */

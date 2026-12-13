@@ -26,6 +26,7 @@ test('confirmation traps focus, restores focus, guards duplicate submission and 
 });
 test('popup and tabs retain keyboard behavior',async({page})=>{
  const popup=page.getByRole('combobox',{name:'Popup choice'});await popup.focus();await page.keyboard.press('Enter');await expect(page.getByRole('option',{name:'One',exact:true})).toBeFocused();await page.keyboard.press('ArrowDown');await expect(page.getByRole('option',{name:'Two',exact:true})).toBeFocused();await page.keyboard.press('Enter');await expect(popup).toHaveText('Two');await expect(popup).toBeFocused();
+ await page.getByRole('tab',{name:'First view'}).click();await expect(page.getByRole('tab',{name:'First view'})).toBeFocused();await expect(page.getByRole('tab',{name:'First view'})).toHaveCSS('outline-style','none');await expect(page.getByRole('tab',{name:'First view'})).toHaveCSS('box-shadow','none');await page.keyboard.press('ArrowRight');await expect(page.getByRole('tab',{name:'Second view'})).toHaveCSS('outline-width','2px');await page.keyboard.press('ArrowLeft');
  await page.getByRole('tab',{name:'First view'}).focus();await page.keyboard.press('ArrowRight');await expect(page.getByRole('tab',{name:'Second view'})).toBeFocused();await expect(page.getByRole('tabpanel')).toHaveText('Second view content');
 });
 test('constrained desktop dialog and enlarged content stay reachable',async({page})=>{

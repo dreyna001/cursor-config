@@ -23,9 +23,14 @@ TabsList.displayName = TabsPrimitive.List.displayName;
 const TabsTrigger = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
->(({ className, ...props }, ref) => (
+>(({ className, onBlur, onKeyDown, onPointerDown, ...props }, ref) => (
+  // Radix focuses the trigger from script on mouse down, which Chromium shows as
+  // keyboard focus. Mark pointer focus so the ring appears only for keyboard use.
   <TabsPrimitive.Trigger
     ref={ref}
+    onBlur={(event) => { delete event.currentTarget.dataset.pointerFocus; onBlur?.(event); }}
+    onKeyDown={(event) => { delete event.currentTarget.dataset.pointerFocus; onKeyDown?.(event); }}
+    onPointerDown={(event) => { event.currentTarget.dataset.pointerFocus = "true"; onPointerDown?.(event); }}
     className={cn(
       "suite-tab inline-flex items-center justify-center whitespace-nowrap border-b-2 border-transparent px-1 py-3 text-[length:var(--workspace-font-size-13)] font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:text-heading data-[state=active]:border-link data-[state=active]:text-heading",
       className,

@@ -1,3 +1,32 @@
+## Assistant thinking indicator — 2026-12-13
+
+v1.18.0 makes the assistant thinking indicator the shared pending-answer style:
+the suite stylesheet owns the `workspace-thinking` roles, spark and shimmer
+keyframes and motion tokens, static under reduced motion. Threat Hunt `658b40b`,
+ATO `14e3c460` and Incident Response `480909f6` carry the same standard, history,
+contracts and stylesheet; each app keeps a small local component. The release also
+records the dot-only status badge rule and the shared tab focus-ring fix.
+
+- Source parity: `check_suite_ui.py`, `check_suite_components.py`,
+  `check_suite_foundation.py` and `check_suite_terminology.py` passed with both
+  peers from each of the three repositories.
+- Component fixture (`npm run test:components`): 18/18 in each frontend.
+- Threat Hunt: typecheck; vitest for the indicator and Investigation chat;
+  `new-hunt-conversation` and `saved-analysis` 48/48. Screenshot checked: spark and
+  Thinking beside the assistant avatar while a reply is pending.
+- ATO: typecheck; vitest for the indicator (including the 15s Still working switch),
+  workspace assistant, assistant edits and global chatbot 76/76;
+  `desktop-accessibility` assistant cases 7/7 portal-only with mocked APIs.
+  Screenshot checked: spark and Thinking in the pending saved-request box.
+- Incident Response: typecheck; `ChatPanel` and `ChatPanelAssistant` 43/43;
+  `onprem-assistant` 14/14 (Chromium). `check_suite_performance.py` reports
+  `totalJavaScriptBytes` 892551 over the 840000 budget; the unchanged base revision
+  fails the same way (892536).
+- The offline app comparison now lists only Incident Response's active on-prem
+  frontend; the three retired frontend CSS snapshots remain as history.
+- Known gaps: no live model or deployment checks; real screen-reader speech not
+  verified; ATO's managed-stack browser journeys were not run.
+
 ## Search dialog size — 2026-12-11
 
 v1.17.0 adds the shared `search` dialog size (ATO Search workspace sizing:

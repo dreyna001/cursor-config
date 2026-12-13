@@ -96,9 +96,9 @@
     {
       "path": "frontend/src/GuidedWorkspace.tsx",
       "tag": "button",
-      "sha256": "fc914a70015a5a905649c40e725f3d986831d020c72986942ad7b8a3acc8241a",
+      "sha256": "4779601501278e06c53da96a5f176904c05d6ace87589a03207bd4aef2fe0715",
       "count": 1,
-      "reason": "Preserves native field semantics or a scoped ATO calendar, number stepper, and search affordance while using workspace styling."
+      "reason": "Sidebar Connections row keeps the shared navigation row sizing; it adds a description reference for the certificate attention dot (reviewed 12 Dec 2026). Browser coverage: frontend/e2e/connection-status.spec.ts."
     },
     {
       "path": "frontend/src/HuntPlanReview.tsx",
@@ -127,6 +127,13 @@
       "sha256": "3f19c1e336129020a69ca6ba249e13d61ad6acf284903d4e9c60ec4acd248446",
       "count": 1,
       "reason": "Reviewed native file picker reused by composer Attach text and supporting-context import; extension, size, append/replace/cancel and stale-read guards remain. Browser evidence: new-hunt-conversation-implementation-20261031.md."
+    },
+    {
+      "path": "frontend/src/NewHuntForm.tsx",
+      "tag": "input",
+      "sha256": "76f7049e56a131fad16fe8a6a1d0f5ebdc80625e2f2149d33ade5258cc1b6a55",
+      "count": 1,
+      "reason": "Native radio inputs for New hunt's first-message type and Search window time range (ChoiceRadio), replacing two selects as in mockups/new-hunt.html; native arrow-key grouping, fieldset legends, disabled-while-busy and preset/custom window guards remain. Browser coverage: frontend/e2e/new-hunt-conversation.spec.ts."
     },
     {
       "path": "frontend/src/SearchActivity.tsx",
@@ -258,7 +265,7 @@
     },
     {
       "path": "frontend/src/workspace-header-tabs.css",
-      "sha256": "3e10c018e0204e82aef95ece79bc7cf41423dbdf951febbf3026714863a89623",
+      "sha256": "befb759c074c60165de798bcbf9f6c9559eddb5345d6b35ac53eca3f6fa3a6ae",
       "scope": ".vs-header-tabs",
       "review": "docs/enterprise-ui-visual-standard.md",
       "reason": "The user selected ATO Controls header styling for equivalent Hunts filters and hunt workspace links. Shared primitives retain their keyboard, focus and navigation behavior."
@@ -266,37 +273,46 @@
     {
       "path": "frontend/src/new-hunt-conversation.css",
       "scope": ".vs-intake-reference",
-      "sha256": "bd96302f441ef62c49a0611745bb1bffda9e01e7900de4b4c748091ebf2d74b8",
+      "sha256": "2caa297ce53786e7514cee019f636dbeac0b191554059dac2049e57db1c319e3",
       "review": "docs/enterprise-ui-visual-standard.md",
-      "reason": "User-approved conversation-first manual and scheduled intake: content-sized reply bubbles, persistent growing composer, compact Context and Search window dialogs. Reuse ATO/IR interaction patterns and shared primitives; preserve source context, drafts, uncertain-request recovery and exact plan/schedule approvals. Desktop rendered review is recorded in design-qa.md."
+      "reason": "User-approved conversation-first manual and scheduled intake: content-sized reply bubbles, persistent growing composer, compact Context and Search window dialogs. Reuse ATO/IR interaction patterns and shared primitives; preserve source context, drafts, uncertain-request recovery and exact plan/schedule approvals. Desktop rendered review is recorded in design-qa.md. New hunt mockup (mockups/new-hunt.html) applied 12 Dec 2026: numbered setup steps, saved-setup title and status, labeled composer settings, single composer focus ring, Context fields with per-field import, and Search window choices with resolved ranges; browser coverage in frontend/e2e/new-hunt-conversation.spec.ts. A muted 11px AI disclaimer line sits directly under the bordered composer box (user-approved 12 Dec 2026); browser coverage in frontend/e2e/new-hunt-conversation.spec.ts."
     },
     {
       "path": "frontend/src/investigation-reference.css",
-      "sha256": "9c1f1150a396563d706e36ca778a6ce784f6c202402d3e285b0349c04c6d3993",
+      "sha256": "a38d9369c22f3236f57d7eebf652d4a065cd3fc64d31a84603b5eeb36eecfaa3",
       "scope": ".vs-investigation-reference",
       "review": "docs/enterprise-ui-visual-standard.md",
-      "reason": "ATO-aligned Investigation uses the hunt identity and saved scope, separates coverage caveats from budgets, and highlights the cited record in the dock. Preserve the conversation, approval and source bindings."
+      "reason": "ATO-aligned Investigation uses the hunt identity and saved scope, separates coverage caveats from budgets, and highlights the cited record in the dock. Preserve the conversation, approval and source bindings. The hunt header (context bar, tabs, inset, scope line) now comes from the one shared hunt shell in workspace-header-tabs.css; desktop Chromium coverage: frontend/e2e/hunt-shell.spec.ts."
     },
     {
       "path": "frontend/src/report-reference.css",
-      "sha256": "b5e9da26402f42a3058b79309eb242c994c497b2d12ac72beac86f9830fe9de6",
+      "sha256": "0c7b9be7660375e13a321f2843d520ed4731ddac9d4a6d98729861bbb4a759de",
       "scope": ".vs-report-reference",
       "review": "docs/enterprise-ui-visual-standard.md",
-      "reason": "User approved Report reference with continuous assessment/answers and reserved source pane; retain shared controls, all saved content/citations, editing and PDF lifecycle."
+      "reason": "User approved Report reference with continuous assessment/answers and reserved source pane; retain shared controls, all saved content/citations, editing and PDF lifecycle. The hunt header (context bar, tabs, inset, scope line) now comes from the one shared hunt shell in workspace-header-tabs.css; desktop Chromium coverage: frontend/e2e/hunt-shell.spec.ts."
     },
     {
       "path": "frontend/src/evidence-reference.css",
-      "sha256": "97a99cf64761eedad0d3a5a546004330486803426c74d34f5e2ce27db0325009",
+      "sha256": "c5d7bbcb151308714afafebca59fe858be83e692703362b97611e36afa449109",
       "scope": ".vs-evidence-reference",
       "review": "docs/enterprise-ui-visual-standard.md",
-      "reason": "User approved full-width flat Evidence selection rows: titles use the available row width, Record N joins the retained time/source/type metadata, selected rows use the local ATO tint and 2px inset line, and keyboard focus stays inside the scroll clip. Keep the saved-record count beside the filters, saved facts, identifiers, provenance, selection callbacks and bounded read/export behavior. Desktop Chromium, Firefox and WebKit evidence is recorded in the existing visual review."
+      "reason": "User approved full-width flat Evidence selection rows: titles use the available row width, Record N joins the retained time/source/type metadata, selected rows use the local ATO tint and 2px inset line, and keyboard focus stays inside the scroll clip. Keep the saved-record count beside the filters, saved facts, identifiers, provenance, selection callbacks and bounded read/export behavior. Desktop Chromium, Firefox and WebKit evidence is recorded in the existing visual review. The hunt header (context bar, tabs, inset, scope line) now comes from the one shared hunt shell in workspace-header-tabs.css; desktop Chromium coverage: frontend/e2e/hunt-shell.spec.ts."
     },
     {
       "path": "frontend/src/configuration-reference.css",
-      "sha256": "b69cd92d9d0794455c41ed13a6412661c0a9c90773c1247a34a4fc66a58f12ba",
+      "sha256": "8df38b075c3ca33ecfdde6fd5049b63ee2e1f12a84f44708f54b15d1809dd1f5",
       "scope": ".vs-configuration-reference",
       "review": "docs/enterprise-ui-visual-standard.md",
-      "reason": "Approved Connections service table and Settings layout, including aligned default and deployment maximum columns for new plans. Verified the independent details disclosures in desktop Chromium with sample data. Status polling, diagnostic redaction and Settings access controls use the existing application logic."
+      "reason": "Approved Connections service table and Settings layout, including aligned default and deployment maximum columns for new plans. Verified the independent details disclosures in desktop Chromium with sample data. Status polling, diagnostic redaction and Settings access controls use the existing application logic. 12 Dec 2026: Connections and Settings use the shared utility page header (title and one-sentence subtitle, no Back to workspace button; the sidebar keeps the Current hunt group) and the deployment note moved into the Connections subtitle; desktop Chromium coverage in frontend/e2e/unified-workspace.spec.ts, connection-status.spec.ts and configuration-simplification.spec.ts."
+    }
+  ],
+  "appStatusLabels": [
+    {
+      "path": "frontend/src/StatusDot.tsx",
+      "styles": "frontend/src/status-dot.css",
+      "date": "2026-12-12",
+      "reason": "Suite dot badge style: status and revision badges render as a 5px status-colour dot beside 12px/500 text, with no fill, border, padding box or pill. Badge variants map to the same status colours (info, neutral, muted, warning, success, danger). The shared Badge primitive is unchanged and stays hash-pinned; Threat Hunt screens use StatusDot instead.",
+      "evidence": "Badge-dependent Playwright specs (connection status, investigation desk, new hunt conversation, report reference, scheduled hunts, hunts list) assert the dot geometry, tone and absence of fill and border."
     }
   ]
 }

@@ -100,6 +100,7 @@
 .suite-tab:hover { color:#e6edf3 !important; }
 .suite-tab[data-state="active"],.suite-tab[aria-current="page"] { border-bottom-color:#8cbcff !important; color:#e6edf3 !important; }
 .suite-tab:focus-visible { outline:2px solid #8cbcff !important; outline-offset:2px; }
+.suite-tab[data-pointer-focus]:focus-visible { outline:none !important; box-shadow:none !important; }
 .suite-tab:disabled { opacity:.5; }
 .suite-select-trigger { display:flex; justify-content:space-between; align-items:center; width:100%; height:2.25rem !important; min-height:2.25rem !important; border:1px solid #6e7b8d !important; border-radius:6px !important; padding:4px 12px !important; background:#0d1117 !important; color:#bbc6d3 !important; font:400 0.875rem/1.25rem var(--workspace-font-ui) !important; box-shadow:none !important; }
 .suite-select-trigger:focus-visible { outline:2px solid #8cbcff; outline-offset:2px; }

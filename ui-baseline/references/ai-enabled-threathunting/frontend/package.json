@@ -21,8 +21,7 @@
     "check:components": "python3 ../scripts/check_suite_components.py",
     "test:components": "playwright test --config playwright.components.config.ts",
     "test:foundation": "playwright test --config playwright.foundation.config.ts",
-    "check:foundation": "python3 ../scripts/check_suite_foundation.py",
-    "check:performance": "python3 ../scripts/check_suite_performance.py"
+    "check:foundation": "python3 ../scripts/check_suite_foundation.py"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.3.4",

@@ -4,6 +4,29 @@ Historical context and qualification boundaries, separated from the active
 [Suite Workspace UI Standard](suite-ui-standard.md). These records do not change
 current requirements or establish current runtime coverage.
 
+## Assistant thinking indicator — v1.18.0 — 2026-12-13
+
+Makes the assistant thinking indicator the shared pending-answer style for every
+suite assistant. The shared stylesheet adds the `workspace-thinking` roles, the
+spark and shimmer keyframes and their motion tokens, with a static label under
+reduced motion. Threat Hunt's New hunt chat and saved-results questions, ATO's
+workspace assistant and assistant edits, and Incident Response's case assistant
+use it; Incident Response's app-local thinking styles and unused typing-dots
+component are removed. Status text, live announcements, request timing and
+cancellation are unchanged. The same release records the dot-only status badge
+rule already published in the standard. The component, foundation and frontend
+stack contracts move to 1.18.0 with the baseline; this release does not change
+shared component or foundation sources.
+
+## Tab focus ring for keyboard use only — 2026-12-13
+
+Shared `TabsTrigger` fix. Radix Tabs focuses a trigger from script on mouse down,
+which Chromium shows as keyboard focus, so a mouse click left the focus ring on the
+tab. The trigger now marks pointer focus and `suite-components.css` hides the ring
+only in that state; keyboard focus, including arrow-key moves between tabs, still
+shows the 2px ring. The component fixture test checks both. Default tab appearance
+is unchanged; the baseline version stays 1.17.0.
+
 ## Suite check peer reporting — 2026-12-12
 
 Check and documentation change only. The suite check scripts say when no peer

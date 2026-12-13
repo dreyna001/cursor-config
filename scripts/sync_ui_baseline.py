@@ -14,13 +14,9 @@ from pathlib import Path
 APP_CSS = {
     "ai-enabled-threathunting": ["frontend/src/suite-workspace.css"],
     "ai-enabled-ato": ["portal/src/suite-workspace.css"],
-    "llm_notable_analysis": [
-        f"{variant}/frontend/analyst-portal/src/suite-workspace.css"
-        for variant in (
-            "s3_notable_pipeline", "s3_notable_pipeline_commercial",
-            "azure_notable_pipeline", "llm_notable_analysis_onprem_systemd",
-        )
-    ],
+    # Incident Response retired its three standalone deployment copies (669d77c2);
+    # their bundle snapshots remain as history and are not compared.
+    "llm_notable_analysis": ["llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/suite-workspace.css"],
 }
 
 

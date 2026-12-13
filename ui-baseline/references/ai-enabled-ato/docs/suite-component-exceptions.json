@@ -191,5 +191,14 @@
       "count": 1,
       "reason": "Native checkbox/radio/file interaction; not an ordinary text-field primitive."
     }
+  ],
+  "appStatusLabels": [
+    {
+      "path": "portal/src/components/StatusDot.tsx",
+      "styles": "portal/src/components/status-dot.css",
+      "date": "2026-12-12",
+      "reason": "User-selected ATO style: status badges render as a 5px status-colour dot beside 11px text, with no pill background or border. Badge variants map to the same status colours (warning, success, danger, info, neutral, muted). The shared Badge primitive is unchanged and stays hash-pinned; ATO screens use StatusDot instead. Status filter toggles keep a button with a hover and selected border.",
+      "evidence": "Unit tests for the converted screens and the badge-dependent Playwright specs (management layout, evidence matches, field references, assessment export) assert the dot style."
+    }
   ]
 }

@@ -73,13 +73,6 @@
       "reason": "ATO's SearchField Clear button sits inside the shared input on the on-prem Closed Tickets and Cases lists; it clears the search and returns focus to the field."
     },
     {
-      "path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/case-detail/CaseAnalysisView.tsx",
-      "tag": "button",
-      "sha256": "e987bce97c5c1c97f5aa1a26698fa3e1c5e1a0af52c5e0493ab3749229e51e06",
-      "count": 1,
-      "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
-    },
-    {
       "path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/case-detail/CaseDetailUi.tsx",
       "tag": "button",
       "sha256": "3de65af7b9a090f1bc1f80bb1b607f4e78ad56f09a04b872d6f5ff55545735e8",
@@ -92,6 +85,36 @@
       "sha256": "e0e25d2f3c348ffe614ddff5b8e1fb1a9672678333cf85525c7cf5bda365e74f",
       "count": 1,
       "reason": "ATO's DateInput calendar opener sits inside the shared date input on the on-prem Cases list and opens the browser's date picker from the keyboard or pointer."
+    },
+    {
+      "path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/case-detail/CaseDetailParts.tsx",
+      "tag": "button",
+      "sha256": "b75d8e0419ac8d7b79926fe8981e432813a4dcef95c37f8932c3635fbb673e72",
+      "count": 1,
+      "reason": "Inline alert-field link inside case-detail prose, tables and the evidence matrix; it opens the cited field on the Evidence tab and must read as a field name, not a control button."
+    },
+    {
+      "path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/case-detail/CaseDetailParts.tsx",
+      "tag": "button",
+      "sha256": "3cc5205553a9ed52d6df39c51bbad69f5e31423b47dbfb2b7537ba0f73a77116",
+      "count": 1,
+      "reason": "Compact gap and explanation reference pills in case-detail rows; each moves to and focuses the referenced numbered gap or explanation and carries a full aria-label."
+    },
+    {
+      "path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/OnpremAssistantParts.tsx",
+      "tag": "button",
+      "sha256": "e91a1c8f24551a0ecc469b8d6cdc65c9a36d6f6c544aecc3d2088f424e171f49",
+      "count": 1,
+      "reason": "Saved-conversation record selection row (wrapping title and case name, aria-current) shared by the dock picker and the Assistant page list, as in ATO's AssistantConversationPicker; actions use the shared Button. Browser evidence: e2e/onprem-assistant.spec.ts."
+    }
+  ],
+  "appStatusLabels": [
+    {
+      "path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/StatusDot.tsx",
+      "styles": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/styles/onprem-status-dot.css",
+      "date": "2026-12-13",
+      "reason": "The suite baseline requires dot-style status badges. Until the shared Badge primitive adopts it, Incident Response screens render status labels with StatusDot: a 5px status-colour dot, 6px gap and 12px/500 text in the same colour, with no fill, border or pill. Badge variants map to the same status colours. The shared Badge stays hash-pinned and unchanged.",
+      "evidence": "onprem-cases e2e asserts the dot geometry (no fill or border, 12px text, 5px dot) and that no pill badge remains in the results table."
     }
   ]
 }

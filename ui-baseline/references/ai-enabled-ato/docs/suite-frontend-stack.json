@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baselineVersion": "1.17.0",
+  "baselineVersion": "1.18.0",
   "verifiedOn": "2026-12-10",
   "node": "26.14.0",
   "packageManager": "npm@12.2.3",

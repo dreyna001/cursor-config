@@ -165,6 +165,14 @@ requested current-record states. The inspector links to an excerpt already in
 the Event timeline. Open the full retained evidence record in the Evidence workspace,
 where its source identity and revision can be checked. PDF citations link directly
 to the saved excerpt or its metadata.
+New reports also save app-owned `timeline_total`, `question_outcomes` and
+`caveat_omissions`; analyst saves cannot add, change or remove them, and older
+reports keep their previous wording without a backfill. Both surfaces show the
+timeline excerpt as "20 of N" retained raw records. Each question shows its saved
+outcome (Answered, Partly answered, Unanswered) with its basis: no saved finding,
+a recorded unresolved requirement or coverage gap, or saved findings without a
+recorded gap. Outcomes never verify completeness. Omitted finding caveats and
+report-context lines are shown from the saved counts, never by parsing notices.
 Citation and note navigation opens every enclosing disclosure and focuses the
 original target. The PDF prints every answer, caveat, source qualification and
 recommended check in full; browser expansion is a medium-specific interaction.
