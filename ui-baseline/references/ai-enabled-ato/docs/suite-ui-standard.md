@@ -1,8 +1,9 @@
 # Suite Workspace UI Standard
 
 Version: **1.18.0** (2026-12-13). Shared assistant thinking indicator. Shared by ATO Workspace, Threat Hunt Workspace,
-and Incident Response Workspace, including its four deployment variants.
-Editorial consolidation: **2026-12-04**; icon and selection-state guidance: **2026-12-05**.
+and Incident Response Workspace (one frontend for each app).
+Editorial consolidation: **2026-12-04**; icon and selection-state guidance: **2026-12-05**;
+frontend count: **2026-12-14**.
 
 ## Start here: the UI/UX index
 
@@ -119,7 +120,7 @@ layout, palette, component skin or historical template.
   disabled, loading, validation and error states. Record rendered evidence and
   source/import checks. A static screenshot or source parity alone is insufficient.
 - **Scope:** a mockup or guidance amendment does not authorize production edits
-  across six frontends. Label the selected reference and unimplemented scope.
+  across the three frontends. Label the selected reference and unimplemented scope.
   Complete an approved shared production rollout using **Keeping one baseline**.
 
 This section qualifies all preservation, palette, layout and template defaults
@@ -244,11 +245,11 @@ let a section or tab fill stop partway across its container.
 
 ## Shared components and drift prevention
 
-The approved component contract applies across **all six frontends**.
+The approved component contract applies across **all three frontends**.
 The canonical source is Hunt's `frontend/src/components/ui/`; the same files and
-`src/lib/utils.ts` are mirrored byte-for-byte into ATO and all four IR builds.
+`src/lib/utils.ts` are mirrored byte-for-byte into ATO and Incident Response.
 The checked [component contract](suite-component-contract.json) records the file
-hashes. These files are one suite release, not six independently evolving forks.
+hashes. These files are one suite release, not three independently evolving forks.
 
 - **Buttons:** IR's 37px default height and 6px radius, ATO's blue-tinted secondary
   hover, soft red destructive treatment, consistent visible keyboard focus.
@@ -283,7 +284,7 @@ Use the shared primitives for new ordinary controls. The reviewed native-control
 inventory in each app's `suite-component-exceptions.json` preserves specialized
 navigation/record selectors, anchored non-modal context popups, native file and
 checkbox inputs, code editors, single-border assistant composers and app-specific login presentation. These are
-explicit scope exceptions, not six alternative implementations of generic fields.
+explicit scope exceptions, not three alternative implementations of generic fields.
 Do not mass-convert specialized controls or change their guards to satisfy a hash.
 
 Follow [Keeping one baseline](#keeping-one-baseline) for canonical edits,
@@ -297,7 +298,7 @@ Run `npm run test:components` in each frontend. The identical
 `/e2e/fixtures/suite-components.html` in its actual CSS context. The component
 tests are explicitly enabled by this configuration and stay skipped in ordinary
 product journeys, whose server may serve only compiled assets. Compare
-the computed-style attachments within each browser engine across all six builds.
+the computed-style attachments within each browser engine across all three builds.
 The approved per-engine computed styles are also checked inside every frontend's
 component test, so an app-local generic CSS rule cannot quietly change a control
 while its shared source still matches. Update these expectations only after an
@@ -336,7 +337,7 @@ the decision changes, including edit, review, error and confirmation states.
 
 ## Shared frontend foundations and independent deployment
 
-Routing, HTTP transport, state conventions, forms and validation share one contract across all six frontends. The canonical source is Hunt's
+Routing, HTTP transport, state conventions, forms and validation share one contract across all three frontends. The canonical source is Hunt's
 `frontend/src/lib/suite/`; each other frontend contains the **same source bytes**
 inside its own repository. The [foundation contract](suite-foundation-contract.json)
 records their hashes and the shared verification assets.
@@ -348,7 +349,7 @@ variant remains a standalone build within the IR repository. Peer checkouts are
 optional inputs to development-time drift checks, never application dependencies.
 
 - **Routing:** React Router at the [contract pin](suite-frontend-stack.json) through the shared `routing.tsx` entrypoint and
-  BrowserRouter in all six apps. Route tables, allowlists, authentication redirects,
+  BrowserRouter in all three apps. Route tables, allowlists, authentication redirects,
   draft/review permission decisions and recovery destinations remain app-owned.
   Hunt's event-driven navigation adapter now feeds this same browser engine and
   preserves citation history state. Its pre-router Back/Forward guard restores
@@ -417,7 +418,7 @@ During implementation, run the local source gate and focused unit/browser tests
 for the changed boundary. Use the installed Node/browser caches and the dedicated
 `test:foundation` / `test:components` commands; freeze application files during a
 browser qualification run so hot reload does not contaminate the result. Run the
-complete affected six-frontend matrix once the shared candidate is stable, and
+complete affected three-frontend matrix once the shared candidate is stable, and
 repeat affected checks only after a relevant change or unresolved failure. Do
 not shorten the final release matrix by hiding failures or dropping required
 roles/states.
@@ -497,7 +498,7 @@ that gap and link it from this entry point.
 
 ## Frontend stack and Python compatibility
 
-ATO, Threat Hunt and all four Incident Response frontends share the toolchain contract. The exact, offline-checkable pins are
+ATO, Threat Hunt and Incident Response share the toolchain contract. The exact, offline-checkable pins are
 in [the frontend stack contract](suite-frontend-stack.json). The contract and
 the package manifests/lockfiles are released together. A newest-version lookup
 does not by itself qualify a release; upgrades must pass the checks below.
@@ -511,7 +512,7 @@ All common packages that are present must match the contract. Run
 
 Stack alignment preserves product behavior, security and layout. Tailwind may
 coexist with the approved custom CSS; Hunt excludes Tailwind Preflight and prefixes
-its utility layer to prevent new global resets. All six frontends mount the same React Router browser engine through the shared foundation entrypoint. Hunt retains its event-driven navigation adapter, route allowlist and workflow callbacks around that engine.
+its utility layer to prevent new global resets. All three frontends mount the same React Router browser engine through the shared foundation entrypoint. Hunt retains its event-driven navigation adapter, route allowlist and workflow callbacks around that engine.
 Use Radix primitives for equivalent interactions while keeping the documented
 native dialogs, layout density, exports and customer identity providers intact.
 
@@ -551,7 +552,7 @@ MSAL is product-specific; its selected common version is **5.26.0** wherever use
 - Update manifests, locks, Node selectors, build images, generated clients where
   applicable, the contract, release mirrors, companion and permanent baseline.
   Record exceptions with an objective exit condition; do not silently fork pins.
-- Require type checks, production builds and relevant unit tests for all six
+- Require type checks, production builds and relevant unit tests for all three
   frontends. Browser checks must include the central interaction/accessibility,
   popup/workflow, desktop zoom and reduced-motion requirements. Keep tests that
   detect real regressions; update only stale API usage, ambiguous locators and
@@ -984,7 +985,7 @@ An approved shared UI change is incomplete until these are synchronized:
 
 1. Update the versioned suite baseline and shared stylesheet together where the
    approved change affects their contract; keep the same released version across
-   Threat Hunting, ATO and all four Incident Response frontends.
+   Threat Hunting, ATO and Incident Response.
 2. Update the three app release copies,
    terminology/theme exceptions and supporting references affected by the change.
    Preserve newer approved login/account flows, spacing, typography, colors,
@@ -1012,7 +1013,7 @@ not require forcing unrelated parity; record an exception when they affect a
 shared rule. These instructions do not grant new deployment or merge permission.
 
 For component/foundation changes, edit canonical sources and their contracts,
-copy exact bytes to all six frontends and update affected exception/adapter records.
+copy exact bytes to all three frontends and update affected exception/adapter records.
 For shared-rule changes, bump the baseline and stylesheet release together.
 Editorial consolidation does not change runtime/component/foundation versions.
 Keep app builds independent; theme notes and skills link here rather than repeat

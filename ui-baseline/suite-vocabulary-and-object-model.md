@@ -26,8 +26,8 @@ change operational authority, or rename existing technical contracts.
 Use the full name in app branding, sign-in identity, and the HTML browser title.
 Use short names in a suite app switcher or breadcrumb with clear product context.
 Deployment platform, model provider, AI/LLM implementation, and user role do not
-change product identity. All four Incident Response delivery variants use the
-same name. Describe the actual available capabilities beside the name.
+change product identity. Every Incident Response deployment uses the same
+name. Describe the actual available capabilities beside the name.
 
 Retire these product aliases from current UI: Alert Analysis Portal, Notable
 Analyst Portal, Threat Hunt Console, Analyst workspace as product branding,

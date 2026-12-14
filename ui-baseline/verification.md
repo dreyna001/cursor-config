@@ -1,3 +1,11 @@
+## Frontend count wording — 2026-12-14
+
+Editorial correction in Threat Hunt `2add0f9`, ATO `0daf259d` and Incident
+Response `e0762f58`: the standard and shared vocabulary say the suite has three
+frontends, one per app, instead of six frontends or four Incident Response
+variants. No requirement, style or source changed; the baseline stays 1.18.0.
+All four suite checks passed with both peers.
+
 ## Assistant thinking indicator — 2026-12-13
 
 v1.18.0 makes the assistant thinking indicator the shared pending-answer style:

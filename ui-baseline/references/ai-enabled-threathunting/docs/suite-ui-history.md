@@ -4,6 +4,14 @@ Historical context and qualification boundaries, separated from the active
 [Suite Workspace UI Standard](suite-ui-standard.md). These records do not change
 current requirements or establish current runtime coverage.
 
+## Frontend count wording — 2026-12-14
+
+Editorial correction. Incident Response retired its standalone deployment copies,
+so the suite has three frontends, one per app. The standard and the shared
+vocabulary no longer refer to six frontends or four Incident Response variants.
+Requirements, runtime styles, shared sources and versions are unchanged; the
+baseline version stays 1.18.0.
+
 ## Assistant thinking indicator — v1.18.0 — 2026-12-13
 
 Makes the assistant thinking indicator the shared pending-answer style for every

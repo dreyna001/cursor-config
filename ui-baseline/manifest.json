@@ -2,27 +2,27 @@
   "version": "1.18.0",
   "prepared": "2026-12-13",
   "source_commits": {
-    "ai-enabled-threathunting": "658b40bcd1ffa5222924f90af55c317e96c8274a",
-    "ai-enabled-ato": "14e3c460d8be4b90b40c556bec7aaf20abe120e4",
-    "llm_notable_analysis": "480909f6aa339397d2b1ed8cce34d9b77e17e7bf"
+    "ai-enabled-threathunting": "46554cc9cb3c1a300e9089af811915bc844ba830",
+    "ai-enabled-ato": "0daf259dac8e9bd915cebdc9a7acb9aef1ecaf9e",
+    "llm_notable_analysis": "e0762f58067deb10074d676eddfe094a26e3dbc2"
   },
   "files": [
     {
       "path": "references/ai-enabled-threathunting/docs/suite-ui-standard.md",
       "repository": "ai-enabled-threathunting",
       "source_path": "docs/suite-ui-standard.md",
-      "source_sha256": "133c6e28bc7a93f51434bd5ba44703f8f69052390085b5e851e9f66d5fa6d43e",
-      "local_sha256": "133c6e28bc7a93f51434bd5ba44703f8f69052390085b5e851e9f66d5fa6d43e",
-      "source_base_commit": "658b40bcd1ffa5222924f90af55c317e96c8274a",
+      "source_sha256": "c05a39fd65bbb40051c837e54ff6b0ec78387ea9a8e1cc1643b04928ecc9ccf7",
+      "local_sha256": "c05a39fd65bbb40051c837e54ff6b0ec78387ea9a8e1cc1643b04928ecc9ccf7",
+      "source_base_commit": "46554cc9cb3c1a300e9089af811915bc844ba830",
       "source_state": "published Git commit"
     },
     {
       "path": "references/ai-enabled-threathunting/docs/suite-vocabulary-and-object-model.md",
       "repository": "ai-enabled-threathunting",
       "source_path": "docs/suite-vocabulary-and-object-model.md",
-      "source_sha256": "5727abe0b63ded904e86039501a758797c232849b50f5a21797b742f601e9e61",
-      "local_sha256": "5727abe0b63ded904e86039501a758797c232849b50f5a21797b742f601e9e61",
-      "source_base_commit": "832b13bc62c5a8b2e6047dbb4d2e87fb98cfb34b",
+      "source_sha256": "b94fc655d1a6b78e447ae531997ec51d11cb3a8ce20e14f41482cfb63ff20266",
+      "local_sha256": "b94fc655d1a6b78e447ae531997ec51d11cb3a8ce20e14f41482cfb63ff20266",
+      "source_base_commit": "46554cc9cb3c1a300e9089af811915bc844ba830",
       "source_state": "published Git commit"
     },
     {
@@ -89,9 +89,9 @@
       "path": "references/ai-enabled-ato/docs/suite-ui-standard.md",
       "repository": "ai-enabled-ato",
       "source_path": "docs/suite-ui-standard.md",
-      "source_sha256": "133c6e28bc7a93f51434bd5ba44703f8f69052390085b5e851e9f66d5fa6d43e",
-      "local_sha256": "133c6e28bc7a93f51434bd5ba44703f8f69052390085b5e851e9f66d5fa6d43e",
-      "source_base_commit": "14e3c460d8be4b90b40c556bec7aaf20abe120e4",
+      "source_sha256": "c05a39fd65bbb40051c837e54ff6b0ec78387ea9a8e1cc1643b04928ecc9ccf7",
+      "local_sha256": "c05a39fd65bbb40051c837e54ff6b0ec78387ea9a8e1cc1643b04928ecc9ccf7",
+      "source_base_commit": "0daf259dac8e9bd915cebdc9a7acb9aef1ecaf9e",
       "source_state": "published Git commit"
     },
     {
@@ -123,9 +123,9 @@
       "path": "references/llm_notable_analysis/docs/suite-ui-standard.md",
       "repository": "llm_notable_analysis",
       "source_path": "docs/suite-ui-standard.md",
-      "source_sha256": "133c6e28bc7a93f51434bd5ba44703f8f69052390085b5e851e9f66d5fa6d43e",
-      "local_sha256": "133c6e28bc7a93f51434bd5ba44703f8f69052390085b5e851e9f66d5fa6d43e",
-      "source_base_commit": "480909f6aa339397d2b1ed8cce34d9b77e17e7bf",
+      "source_sha256": "c05a39fd65bbb40051c837e54ff6b0ec78387ea9a8e1cc1643b04928ecc9ccf7",
+      "local_sha256": "c05a39fd65bbb40051c837e54ff6b0ec78387ea9a8e1cc1643b04928ecc9ccf7",
+      "source_base_commit": "e0762f58067deb10074d676eddfe094a26e3dbc2",
       "source_state": "published Git commit"
     },
     {
@@ -148,17 +148,17 @@
     },
     {
       "path": "README.md",
-      "local_sha256": "2f45c37170afd633ca69e5ec551c6ffd028123d3cab44dd87b2e16acfffc295d",
+      "local_sha256": "697bc1ced7b30e9d58be9e77c1752b7494a5e8178fec5dda595a5fc309e09ac5",
       "note": "Local navigation edition of v1.17.0 guidance; links resolve to bundled references where available."
     },
     {
       "path": "visual-reference.html",
-      "local_sha256": "ce996ce68f42fd33154c064db18499a09e049dcec2c1a5548160fa9aa7926c24",
+      "local_sha256": "b592f5133598bef7eb3dfba953297f265423dd971683b5088df87981f6c4efa8",
       "note": "Embedded baseline refreshed for v1.17.0 on 2026-12-11; visual layout and historical examples retained."
     },
     {
       "path": "verification.md",
-      "local_sha256": "de3fc3940735c76fdd3d0556fa5acff893942a955a2c577e055e0f4f980c93e3",
+      "local_sha256": "2bc07d9645e22c2f31bb57a9f1a63db3be8282b0ec5583f530a45348d28f45c0",
       "note": "Local navigation edition or verification record; does not replace published source."
     },
     {
@@ -1861,7 +1861,7 @@
     },
     {
       "path": "suite-vocabulary-and-object-model.md",
-      "local_sha256": "5727abe0b63ded904e86039501a758797c232849b50f5a21797b742f601e9e61"
+      "local_sha256": "b94fc655d1a6b78e447ae531997ec51d11cb3a8ce20e14f41482cfb63ff20266"
     },
     {
       "path": "references/ai-enabled-threathunting/.gitattributes",
@@ -3045,37 +3045,37 @@
       "path": "references/ai-enabled-threathunting/docs/suite-ui-history.md",
       "repository": "ai-enabled-threathunting",
       "source_path": "docs/suite-ui-history.md",
-      "source_sha256": "45b2cba57fe58bc7631c1c2ba401a9936f33937209252ebd0cefb2d60c964aa5",
-      "source_base_commit": "658b40bcd1ffa5222924f90af55c317e96c8274a",
+      "source_sha256": "16313a42d8cae73f3596c9e8c9e602714b0b2219922fc46c82d66308ced89b75",
+      "source_base_commit": "46554cc9cb3c1a300e9089af811915bc844ba830",
       "source_state": "published Git commit",
-      "local_sha256": "45b2cba57fe58bc7631c1c2ba401a9936f33937209252ebd0cefb2d60c964aa5"
+      "local_sha256": "16313a42d8cae73f3596c9e8c9e602714b0b2219922fc46c82d66308ced89b75"
     },
     {
       "path": "references/ai-enabled-ato/docs/suite-ui-history.md",
       "repository": "ai-enabled-ato",
       "source_path": "docs/suite-ui-history.md",
-      "source_sha256": "45b2cba57fe58bc7631c1c2ba401a9936f33937209252ebd0cefb2d60c964aa5",
-      "source_base_commit": "14e3c460d8be4b90b40c556bec7aaf20abe120e4",
+      "source_sha256": "16313a42d8cae73f3596c9e8c9e602714b0b2219922fc46c82d66308ced89b75",
+      "source_base_commit": "0daf259dac8e9bd915cebdc9a7acb9aef1ecaf9e",
       "source_state": "published Git commit",
-      "local_sha256": "45b2cba57fe58bc7631c1c2ba401a9936f33937209252ebd0cefb2d60c964aa5"
+      "local_sha256": "16313a42d8cae73f3596c9e8c9e602714b0b2219922fc46c82d66308ced89b75"
     },
     {
       "path": "references/llm_notable_analysis/docs/suite-ui-history.md",
       "repository": "llm_notable_analysis",
       "source_path": "docs/suite-ui-history.md",
-      "source_sha256": "45b2cba57fe58bc7631c1c2ba401a9936f33937209252ebd0cefb2d60c964aa5",
-      "source_base_commit": "480909f6aa339397d2b1ed8cce34d9b77e17e7bf",
+      "source_sha256": "16313a42d8cae73f3596c9e8c9e602714b0b2219922fc46c82d66308ced89b75",
+      "source_base_commit": "e0762f58067deb10074d676eddfe094a26e3dbc2",
       "source_state": "published Git commit",
-      "local_sha256": "45b2cba57fe58bc7631c1c2ba401a9936f33937209252ebd0cefb2d60c964aa5"
+      "local_sha256": "16313a42d8cae73f3596c9e8c9e602714b0b2219922fc46c82d66308ced89b75"
     },
     {
       "path": "suite-ui-history.md",
       "repository": "ai-enabled-threathunting",
       "source_path": "docs/suite-ui-history.md",
-      "source_sha256": "45b2cba57fe58bc7631c1c2ba401a9936f33937209252ebd0cefb2d60c964aa5",
-      "local_sha256": "45b2cba57fe58bc7631c1c2ba401a9936f33937209252ebd0cefb2d60c964aa5",
+      "source_sha256": "16313a42d8cae73f3596c9e8c9e602714b0b2219922fc46c82d66308ced89b75",
+      "local_sha256": "16313a42d8cae73f3596c9e8c9e602714b0b2219922fc46c82d66308ced89b75",
       "note": "Local navigation edition of release history.",
-      "source_base_commit": "658b40bcd1ffa5222924f90af55c317e96c8274a",
+      "source_base_commit": "46554cc9cb3c1a300e9089af811915bc844ba830",
       "source_state": "published Git commit"
     }
   ],
@@ -3083,7 +3083,7 @@
   "published": null,
   "guidance_amended": "2026-12-12",
   "production_visual_version": "1.15.0",
-  "editorial_revision": "2026-12-13",
+  "editorial_revision": "2026-12-14",
   "previous_published_guidance_commits": {
     "ai-enabled-threathunting": "832b13bc62c5a8b2e6047dbb4d2e87fb98cfb34b",
     "ai-enabled-ato": "a704d07140897a2b31a80d589641741e3cfff4f0",
