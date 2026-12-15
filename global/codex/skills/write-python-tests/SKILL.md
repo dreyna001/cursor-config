@@ -18,6 +18,8 @@ Use this skill when adding or updating Python tests.
 8. Mock or stub external APIs and model calls in unit tests. Use isolated integration tests against the production database engine when correctness depends on migrations, constraints, locking, or transaction isolation; SQLite and mocks do not prove PostgreSQL behavior. Report unavailable integration infrastructure explicitly. Keep paid model evaluation and live services separately scoped and authorized.
 9. Add contract tests when env vars, model names, payload fields, ports, paths, or schemas change.
 10. Keep assertions specific and behavior-focused.
+11. When a test expects an exception, match the exact message or constraint name, for example `pytest.raises(IntegrityError, match="uq_finding_hash")`. A bare exception type also passes when an unrelated error occurs.
+12. When tests need real infrastructure, such as PostgreSQL with pgvector, give the suite a switch that makes missing infrastructure fail instead of skip. Turn the switch on for required runs.
 
 ## Coverage Bias
 

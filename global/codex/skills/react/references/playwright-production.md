@@ -10,6 +10,7 @@ Read when using Playwright for browser-level user flows. Keep browser E2E covera
 
 - For material desktop UI or browser-flow changes, run focused checks in Chromium, Firefox, and WebKit using the existing harness; report unavailable engines instead of treating one browser as complete coverage.
 - Label browser flows with mocked application APIs separately from real application-stack journeys. For important persistence/auth journeys, exercise the actual application boundary with isolated test data and verify the outcome through reload or a fresh request; keep upstream external side effects controlled and state the limits of any doubles. Follow the shared testing guidance for independent expectations, failure-detection controls, and execution evidence.
+- In specs that mock application APIs, make any request to an unmocked application API route fail the test. Otherwise a new or renamed call passes silently. Keep mocked response bodies in the same shape as the backend responses, for example by building them from shared fixtures or checking them against the API schema.
 
 ## Official references
 

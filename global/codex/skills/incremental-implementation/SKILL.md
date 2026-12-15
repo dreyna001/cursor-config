@@ -21,6 +21,7 @@ Deliver the smallest complete implementation that satisfies the current requirem
 - Do not add speculative configurability, extensibility, fallbacks, compatibility layers, or future-facing architecture.
 - Do not make unsolicited architectural improvements.
 - Do not refactor or clean up unrelated code.
+- Remove imports, variables and functions that your change made unused. Leave pre-existing dead code in place and mention it instead.
 - Prefer one clear implementation path.
 - Each increment must produce user-visible or test-visible value.
 - Keep each increment small enough to understand and verify independently.

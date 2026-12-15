@@ -29,7 +29,7 @@ Integration details are in the [pgvector-python SQLAlchemy documentation](https:
 
 - Use only United States-made models. Pin model IDs and immutable revisions; record license, dimensions, normalization, and maximum input length.
 - Batch and cache only when it reduces measured cost or latency without weakening freshness or tenant isolation.
-- Add a reranker only when evaluation shows retrieval quality needs it.
+- Add a reranker only when evaluation shows retrieval quality needs it. Where evaluation supports one, start from the qualified default: a chat-model reranker (Claude Haiku on Bedrock, gpt-5.6-luna on Azure), a candidate pool of 20 and three excerpts per source type. Haiku and luna tied in the benchmark and Haiku costs about half, so use Haiku where both are available. Run the project's retrieval harness again before you change the model, model version, pool size or excerpt count.
 
 ## Polars And Interchange
 

@@ -54,3 +54,5 @@ Return these sections:
 - Do not use the LLM to compensate for missing domain rules.
 - Do not produce free-form output when structured output is appropriate.
 - Prefer a single bounded call over agentic multi-step behavior unless the prompt explicitly asks otherwise.
+- Compile each generated output schema against each target provider, for example Claude on Bedrock, which limits some `anyOf` forms. A schema that one provider accepts can fail on another.
+- Record a model-step timeout as its own failure kind. Follow the exception chain, because SDKs and frameworks often wrap the timeout in another exception.

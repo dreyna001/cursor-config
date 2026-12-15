@@ -41,6 +41,8 @@ When production ingress serves browser content or authenticated data, also apply
 10. Automate required bootstrap dependencies, such as image repositories and remote-state storage, without creating a second infrastructure path.
 11. Validate customer inputs before planning and expose useful non-secret outputs needed for operation and troubleshooting.
 12. Keep code, examples, deployment instructions, rollback steps, and tests synchronized.
+13. Ship monitoring with each production root. On AWS, create CloudWatch alarms that publish to an SNS topic. On Azure, create Azure Monitor metric alerts and send diagnostic settings to Log Analytics. Make the notification target a customer input.
+14. When a root enables model inference, reject inputs that allow unmetered model spend, such as a missing rate card, quota or budget limit. Accept them only when an explicit acknowledgement input is set. Validate this at input time, before planning.
 
 ## Customer apply gate
 
