@@ -2,9 +2,7 @@
 
 For UI/UX work, start at the permanent local baseline:
 `$HOME/.agents/ui-baseline/README.md` (Windows:
-`%USERPROFILE%\.agents\ui-baseline\README.md`). On the current workstation,
-open [Windows](C:/Users/Daniel.Reyna/.agents/ui-baseline/README.md) or
-`$HOME/.agents/ui-baseline/README.md` (WSL).
+`%USERPROFILE%\.agents\ui-baseline\README.md`).
 If absent, install the versioned `ui-baseline/` bundle from `cursor-config`;
 the app's `docs/suite-ui-standard.md` release copy is the fallback. No GitHub
 sign-in is required to read the installed reference. This is the single entry
@@ -40,7 +38,16 @@ notice treatment and independent control or panel surfaces.
 - When simplifying an existing interface, account for its fields, actions, and prerequisites before moving them. Preserve functionality and validation or approval gates unless the user explicitly requests a behavior change.
 - Keep one coherent navigation hierarchy. Use global navigation for app-wide destinations and workspace navigation for sections within the current task. Avoid multiple persistent rails that repeat destinations or compete for the same space.
 - Keep persistent context compact: show the current object or system, its relevant status, and the action needed to orient the user. Put detailed profile, version, or update metadata in a suitable overview or detail area rather than repeating it in the persistent header.
-- Choose widths for the content. Keep dense lists and detail forms readable instead of stretching them across an unnecessarily wide workspace. At narrow widths, let related regions stack and keep navigation and actions reachable.
+- Share responsive sizing rules for panes with the same job, such as a list
+  paired with an editor. Size each layout for the task. Keep prose and ordinary
+  forms at readable widths, give wide tables and previews the room they need,
+  and use equal columns for comparable material. Reflow related panes when their
+  available space becomes too narrow. Keep navigation and actions reachable.
+- Define the workspace surface edge separately from the inset for its content.
+  Where the design calls for adjacent full-width surfaces, bring those surfaces
+  and their dividers to the shell edge. Use a shared spacing token for equivalent
+  heading, tab, toolbar, and pane-content starts. Give nested panels their own
+  consistent inset relative to the panel edge. Use the product's approved scale.
 
 ## Repeatable UI review
 
@@ -59,6 +66,11 @@ notice treatment and independent control or panel surfaces.
   task when claiming less friction. Save the approved reference with the
   app-specific acceptance criteria. Test long names, missing values, empty
   filters, and representative large queues wherever they apply.
+- For before-and-after screenshots, capture the running baseline and built
+  candidate with the same record and state. Label proposed mockups explicitly.
+  Use synthetic data and scripted responses when live services are outside the
+  review scope. For annotated walkthroughs, keep an unmarked capture and use
+  numbered callouts for where to look, what to do, and what changes next.
 - Follow the product motion contract for timing, easing, and reduced motion.
   Keep keyboard focus and ready tab content immediate, and apply size changes
   directly when opening and closing work panes. Exercise rapid reversals,
@@ -89,6 +101,14 @@ notice treatment and independent control or panel surfaces.
   through read/edit/loading transitions. Check long badge labels, toolbar
   wrapping and keyboard order, and the primary action in a short desktop
   window before and after loading.
+- For shared insets, measure both the surface edge and the content start in
+  the rendered browser. Compare equivalent landmarks at supported viewport
+  widths and across supported sidebar states. Verify the accessible heading
+  role and level alongside its visual treatment.
+- Verify pane sizing with long content and contextual readers open. Check
+  that ordinary text wraps without sideways scrolling. Keep intentional
+  horizontal scrolling within wide tables, diagrams or other content that
+  needs it.
 - Exercise relevant delayed responses, mid-action failures, repeated submits,
   and retries. Verify accessible pending feedback for user-visible waits, stable
   control placement during loading, preserved input, and the expected number of
@@ -114,11 +134,45 @@ readable and inside the viewport. Verify pointer, keyboard and dismissal behavio
 in the browser. Menus, action buttons and expandable guidance keep their existing
 interactions; this rule applies to informational hints.
 
+Where optional hints can be disabled, keep accessible names, essential
+instructions and action menus available in both settings.
+
+## Button-anchored action popups
+
+For menus and small popups opened by action buttons, attach the visible popup
+edge to the button. Use a consistent inline alignment for equivalent buttons.
+When a bottom action bar has little room below it, attach the popup's bottom
+edge to the button's top edge. Keep it in the viewport and scroll a long menu
+internally. Position from the attached edge so the gap stays the same as
+the menu grows or shrinks.
+
+In Playwright, measure both edges for short and long menus. With the popup open,
+verify desktop resize, native zoom, and the relevant scrolling panes. Check that
+the popup follows its button, every enabled action stays reachable, the pointer
+can cross into the popup, and Escape restores focus to the button. Preserve each
+component's outside-click and pointer-dismissal behavior.
+
+## Navigation flyouts
+
+When compact navigation provides quick actions, anchor each flyout to the
+content-facing edge of its rail. Keep it reachable as the pointer crosses from the
+trigger to the menu. Align it to its trigger when space permits and shift it
+along the edge to fit the viewport. Give users keyboard access to the same
+actions, with Escape dismissal and focus return. Keep single-purpose toggles
+as ordinary buttons. Apply this to supported actions in the current workflow.
+
 ## Keep data and hierarchy clear
 
 - Give each editable value one canonical edit location. Other views can summarize it or link to that location, but should not invite duplicate entry of the same data.
 - Preserve an established task or workflow order. Where no order is defined, group items by meaning and use natural ascending numeric order for numbered requirements or sections. Keep custom or unknown items stable instead of silently dropping or arbitrarily reshuffling them.
 - Use concise summaries and progressive disclosure for detail. Keep blockers, unmet prerequisites, review decisions, validation errors, and required actions visible in the summary or clearly marked on the collapsed item; do not make the only signal depend on opening it.
+- When a filename does not fit in a compact label, use a middle ellipsis. Keep its beginning, ending and extension visible, and keep the full name accessible and available in the opened picker or detail.
+- Use a native heading at the level its visible role implies. If a tab already
+  identifies its panel, add a separate heading only where it names a distinct
+  subsection or decision.
+- When users switch among peer details, use tabs or a stable context pane if
+  repeated expansion would push the primary task down the page. Keep brief
+  supporting details in place and preserve the selected record when switching.
 - Make drill-down and return paths clear, preserve the selected item and pending edits, and use accessible disclosure controls with keyboard operation and an announced expanded state.
 - Describe permissions using roles actually supported by the application. Avoid naming a role that users cannot hold; refer to the responsible team when an action belongs outside the application.
 - Name metrics for what they measure. Draft-content completeness describes how much content is present; approval or review status describes a decision. Keep those concepts distinct and explain the basis of a metric when users need it to interpret the value.

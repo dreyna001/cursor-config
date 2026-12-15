@@ -1,6 +1,6 @@
 ---
 name: self-explanatory-ui
-description: Write and review clear interface wording and verify user-facing error feedback in the browser.
+description: Write and review clear interface wording and verify user-facing error feedback in the browser. Use when writing or reviewing labels, messages, empty states, errors, or help text.
 ---
 
 # Self-explanatory UI
@@ -28,6 +28,14 @@ it for the first time.
   changes. Do not imply that generated content has been verified.
 - Name actions for what they actually do and identify what they affect.
   Preserve distinctions such as applying changes versus approving content.
+- Omit fields from edit or import choices when that workflow can never change
+  them. Keep useful read-only values visible. Show actions allowed for the
+  current role. For a temporary prerequisite, explain what is missing and give
+  the next available action near the blocked task.
+- Lead with meaningful names and status. Put optional operator diagnostics
+  such as raw IDs, checksums and token counts under **Technical details**
+  when they serve a support task. Keep domain identifiers that users need to
+  do their work visible.
 - Improve existing headings, labels, buttons, and sentences first.
   Remove repetition. Do not compensate for unclear wording by adding
   hints, tooltips, banners, or onboarding text.
