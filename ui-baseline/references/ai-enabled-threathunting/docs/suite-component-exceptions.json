@@ -293,10 +293,10 @@
     },
     {
       "path": "frontend/src/evidence-reference.css",
-      "sha256": "c5d7bbcb151308714afafebca59fe858be83e692703362b97611e36afa449109",
+      "sha256": "10c11012e6f4f451c582df1574f3672ab048234589b54ee45291733be4235ca0",
       "scope": ".vs-evidence-reference",
       "review": "docs/enterprise-ui-visual-standard.md",
-      "reason": "User approved full-width flat Evidence selection rows: titles use the available row width, Record N joins the retained time/source/type metadata, selected rows use the local ATO tint and 2px inset line, and keyboard focus stays inside the scroll clip. Keep the saved-record count beside the filters, saved facts, identifiers, provenance, selection callbacks and bounded read/export behavior. Desktop Chromium, Firefox and WebKit evidence is recorded in the existing visual review. The hunt header (context bar, tabs, inset, scope line) now comes from the one shared hunt shell in workspace-header-tabs.css; desktop Chromium coverage: frontend/e2e/hunt-shell.spec.ts."
+      "reason": "User approved full-width flat Evidence selection rows: titles use the available row width, Record N joins the retained time/source/type metadata, selected rows use the local ATO tint and 2px inset line, and keyboard focus stays inside the scroll clip. Keep the saved-record count beside the filters, saved facts, identifiers, provenance, selection callbacks and bounded read/export behavior. Desktop Chromium, Firefox and WebKit evidence is recorded in the existing visual review. The hunt header (context bar, tabs, inset, scope line) now comes from the one shared hunt shell in workspace-header-tabs.css; desktop Chromium coverage: frontend/e2e/hunt-shell.spec.ts. 15 Dec 2026: the record inspector stacks each label directly over its value (.5rem row padding, no dt/dd padding, .125rem label gap); reviewed in desktop Chromium at 1280x720, 1440x1000, 1920x1080 and a 20px root font in frontend/e2e/evidence-reference.spec.ts, with evidence-provenance, evidence-long-lists and evidence-browsing passing."
     },
     {
       "path": "frontend/src/configuration-reference.css",

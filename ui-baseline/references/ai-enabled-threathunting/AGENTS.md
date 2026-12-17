@@ -15,7 +15,7 @@ The selected retrieval stack is SQLAlchemy with `pgvector-python` (the `pgvector
 package), psycopg, and PostgreSQL's `vector` extension. Use native vector columns
 and database-side similarity search for the dense lane. Follow the installed
 `development-stack` skill and its `references/data-and-retrieval.md` guidance.
-The migration from JSON vectors and Python dense scoring is tracked in
+Open retrieval work is tracked in
 [the backlog](docs/backlog.md#saved-hunt-retrieval).
 Preserve the existing BM25 lane, equal-weight RRF, evidence provenance,
 owner/hunt/revision filters, and saved-index recovery behavior during migration.
@@ -52,13 +52,16 @@ This grants no application, deployment, access or external-action authority.
 - Test this application at desktop viewport sizes only. Do not run mobile viewport checks, device emulation, mobile screenshot capture, or mobile-specific development unless the user explicitly requests it.
 - Keep browser regression tests and ad hoc verification desktop-only. Preserve historical mobile artifacts as evidence; do not rerun them.
 
-## Optional hover hints
+## Button hover hints
 
-Default optional hover and keyboard-focus hints to off. Use the backend's
-[`hover_hints_enabled` deployment setting](docs/deployment.md#workspace-hover-hints).
-Keep accessible labels, keyboard navigation, explicit Help and information
-controls, and actionable popouts available in both states. Verify both states
-in desktop Playwright when changing a hint.
+Hover and keyboard-focus hints are always on and apply to buttons only. An
+icon-only button shows its accessible name. Give a text button a
+`data-workspace-hint` only when its label does not make the effect clear; plain
+Save, Cancel and Close get none. Do not put hints on headings, text, cells or
+other elements that are not buttons. See
+[workspace hover hints](docs/deployment.md#workspace-hover-hints). Keep
+accessible labels, keyboard navigation, explicit Help and information controls,
+and actionable popouts. Verify a changed hint in desktop Playwright.
 
 ## Suite terminology
 

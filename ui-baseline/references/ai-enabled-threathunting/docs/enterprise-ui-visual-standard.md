@@ -130,7 +130,7 @@ stay below the scrolling navigation. Collapsed navigation opens action
 flyouts beside the rail, with the first action aligned to its icon when
 the viewport allows. Collapsed Help opens the existing role guides and the
 account flyout offers sign-out through the same workspace guard. The expand
-control shows its hint when [enabled for the deployment](deployment.md#workspace-hover-hints).
+control shows its [hover hint](deployment.md#workspace-hover-hints).
 Go to uses the ATO search layout with grouped
 Threat Hunt destinations and accessible hunt matches. The Hunts
 toolbar places page search, result count and filter recovery above the status

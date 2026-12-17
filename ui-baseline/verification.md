@@ -1,3 +1,42 @@
+## Snapshot refresh — 2026-12-17
+
+Source snapshots follow Threat Hunt `245da63`, ATO `88b4247b` and Incident
+Response `14a28ff1` (origin/main). The three apps publish the same 1.18.0
+standard, history, vocabulary and `suite-workspace.css` bytes as the previous
+refresh, so the baseline stays 1.18.0 and the reading edition body, visual
+companion and generated skill previews do not change. 24 snapshots changed
+(Threat Hunt 9, ATO 7, Incident Response 8):
+
+- Shared components, identical in the three frontends under the unchanged 1.18.0
+  contract: the Badge is a dot and label with no fill, border or pill
+  (`suite-components.css`, style fixture and contract hashes). The component and
+  foundation Playwright configs cap Mesa llvmpipe at AVX so WebKit does not crash
+  on WSL2.
+- App records: Threat Hunt `AGENTS.md` and visual standard (button hover hints
+  always on), Threat Hunt and Incident Response component exceptions (reviewed
+  source hashes), Incident Response `AGENTS.md` (all instances serve one portal)
+  and ATO `portal/package.json` (removes `openapi-zod-client`).
+- The bundle-level `suite-component-contract.json` and
+  `suite-foundation-contract.json` that the visual companion links to now copy
+  Threat Hunt's 1.18.0 contracts (they were 1.16.0). The installed copy already
+  had these bytes from an unversioned local install on 2026-12-14, so installing
+  this bundle does not downgrade them.
+- 23 snapshots have no source at origin/main. Each removal is a committed app
+  change made before the previous refresh. They stay as history with their
+  recorded provenance: Threat Hunt `design-previews/20261018/unified/*`,
+  terminology audit, qualification records and performance check; ATO
+  `PORTAL_THEME.md`, unified mockup and qualification records; Incident Response
+  qualification records and `openapi/schemas-only.hbs`. The three retired
+  Incident Response frontend snapshots also stay as history and are not compared.
+
+Checks: `sync_ui_baseline.py check --ref origin/main` with the three app roots
+passed (3 frontends). `check_suite_ui.py`, `check_suite_components.py`,
+`check_suite_foundation.py` and `check_suite_terminology.py` passed with both peers
+in each app at origin/main (ATO's `check_suite_ui.py` has no `--require-peers`
+option and ran with both peers). Incident Response keeps its recorded `zod/mini`
+validation adapter. No rendered, workflow or deployment checks ran; no source
+behavior changed in this refresh.
+
 ## Frontend count wording — 2026-12-14
 
 Editorial correction in Threat Hunt `2add0f9`, ATO `0daf259d` and Incident

@@ -51,19 +51,19 @@
 .suite-input[type="file"],.suite-input[type="hidden"],.suite-input[type="range"],.suite-input[type="color"] { height:auto !important; min-height:0 !important; }
 .suite-badge {
   display:inline-flex !important; align-items:center !important; gap:6px !important; box-sizing:border-box !important;
-  min-height:24px !important; padding:2px 8px !important; border:1px solid rgba(31,111,235,.3) !important;
-  border-radius:4px !important; font-family:var(--workspace-font-ui) !important; font-size:0.75rem !important;
+  min-height:0 !important; padding:0 !important; border:0 !important;
+  border-radius:0 !important; font-family:var(--workspace-font-ui) !important; font-size:0.75rem !important;
   font-weight:500 !important; line-height:1.03125rem !important; box-shadow:none !important; text-transform:none !important;
-  background:rgba(31,111,235,.1) !important; color:#8cbcff !important;
+  background:transparent !important; color:#8cbcff !important;
 }
-.suite-badge::before { content:none !important; }
-.suite-badge[data-dot="true"]::before { content:"" !important; width:5px; height:5px; border-radius:50%; background:currentColor; flex-shrink:0; }
-.suite-badge--secondary { background:#1c2129 !important; color:#bbc6d3 !important; border-color:transparent !important; }
-.suite-badge--muted { background:#1c2129 !important; color:#8b949e !important; border-color:transparent !important; }
-.suite-badge--outline { background:transparent !important; color:#bbc6d3 !important; border-color:#30363d !important; }
-.suite-badge--warning { background:#292317 !important; color:#e3b341 !important; border-color:rgba(227,179,65,.2) !important; }
-.suite-badge--success { background:#16271f !important; color:#85bd96 !important; border-color:rgba(133,189,150,.2) !important; }
-.suite-badge--destructive { background:#2d1c20 !important; color:#ff8b85 !important; border-color:rgba(255,139,133,.2) !important; }
+/* Dot style only (suite baseline): every badge is a 5px semantic-color dot plus label; no fill, border or pill. */
+.suite-badge::before, .suite-badge[data-dot="true"]::before { content:"" !important; width:5px; height:5px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.suite-badge--secondary { color:#bbc6d3 !important; }
+.suite-badge--muted { color:#8b949e !important; }
+.suite-badge--outline { color:#bbc6d3 !important; }
+.suite-badge--warning { color:#e3b341 !important; }
+.suite-badge--success { color:#85bd96 !important; }
+.suite-badge--destructive { color:#ff8b85 !important; }
 .suite-dialog-overlay { position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.6); }
 .suite-dialog { position:fixed; z-index:1001; top:50%; left:50%; transform:translate(-50%,-50%); box-sizing:border-box;
   width:calc(100vw - 32px); max-width:520px; max-height:calc(100dvh - 32px); overflow:auto; margin:0; padding:0;

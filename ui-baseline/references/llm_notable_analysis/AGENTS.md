@@ -10,11 +10,13 @@ and untracked.
 The [case-analysis contract](docs/case-analysis-contract.md) and
 [UI parity contract](docs/incident-response-ui-parity.md) describe current
 behavior across the four native products. Preserve retrieval-bound read-only
-chat, retired automatic-query boundaries and action gates. Preserve the
-on-prem-only presentation pilot and its exact reviewed source/hash exceptions;
-it does not authorize cloud rollout, and never import a sibling checkout at
-build or runtime to manufacture parity. Documentation and
-local verification do not authorize response execution or deployment.
+chat, retired automatic-query boundaries and action gates. All instances serve
+one analyst portal from the shared image; keep screens the same everywhere
+and limit per-instance differences to deployment adapters. Preserve the
+reviewed Incident Response presentation overrides and their exact source/hash
+entries, and never import a sibling checkout at build or runtime to
+manufacture parity. Documentation and local verification do not authorize
+response execution or deployment.
 
 ## Cloud infrastructure policy
 

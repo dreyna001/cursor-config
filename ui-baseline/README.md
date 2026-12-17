@@ -1,6 +1,6 @@
 # Suite Workspace UI Standard
 
-> **Permanent local guidance edition · v1.18.0 · 2026-12-14**
+> **Permanent local guidance edition · v1.18.0 · 2026-12-17**
 >
 > Start here on Windows: `C:\Users\Daniel.Reyna\.agents\ui-baseline\README.md`.
 > WSL opens the same files through `/home/dreyna/.agents/ui-baseline/README.md`.

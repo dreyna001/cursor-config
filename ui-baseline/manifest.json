@@ -2,9 +2,9 @@
   "version": "1.18.0",
   "prepared": "2026-12-13",
   "source_commits": {
-    "ai-enabled-threathunting": "46554cc9cb3c1a300e9089af811915bc844ba830",
-    "ai-enabled-ato": "0daf259dac8e9bd915cebdc9a7acb9aef1ecaf9e",
-    "llm_notable_analysis": "e0762f58067deb10074d676eddfe094a26e3dbc2"
+    "ai-enabled-threathunting": "245da63eae9a4b3d06d75b0408c44ec6a45002d3",
+    "ai-enabled-ato": "88b4247b6a97592976bf63fe99f3f8b2dfd250f3",
+    "llm_notable_analysis": "14a28ff1e84da445529e7fad2b22e9898f5c355e"
   },
   "files": [
     {
@@ -45,19 +45,19 @@
       "path": "references/ai-enabled-threathunting/docs/enterprise-ui-visual-standard.md",
       "repository": "ai-enabled-threathunting",
       "source_path": "docs/enterprise-ui-visual-standard.md",
-      "source_sha256": "43fdf77b08dd049815edc5e987ef4e224ef907d87d12e59de2746e80e6369b50",
-      "local_sha256": "43fdf77b08dd049815edc5e987ef4e224ef907d87d12e59de2746e80e6369b50",
-      "source_base_commit": "658b40bcd1ffa5222924f90af55c317e96c8274a",
+      "source_sha256": "024b6e07f4fab79b677f52df777bc530327c373e2633169be82ea65498b9c625",
+      "local_sha256": "024b6e07f4fab79b677f52df777bc530327c373e2633169be82ea65498b9c625",
+      "source_base_commit": "245da63eae9a4b3d06d75b0408c44ec6a45002d3",
       "source_state": "published Git commit"
     },
     {
       "path": "references/ai-enabled-threathunting/AGENTS.md",
       "repository": "ai-enabled-threathunting",
       "source_path": "AGENTS.md",
-      "source_sha256": "28b66196283b3bd06caafa974d0d35626fe6f9818686e5741f960fcb041b05c7",
-      "local_sha256": "28b66196283b3bd06caafa974d0d35626fe6f9818686e5741f960fcb041b05c7",
-      "source_base_commit": "e4443ee4c295dfda01a6763edafe7f241711a423",
-      "source_state": "Local working tree"
+      "source_sha256": "e2288faeba8ecf7d2ba4451ff7c562c2e6510c4d3d4c0a164c3d03f2bee556fa",
+      "local_sha256": "e2288faeba8ecf7d2ba4451ff7c562c2e6510c4d3d4c0a164c3d03f2bee556fa",
+      "source_base_commit": "245da63eae9a4b3d06d75b0408c44ec6a45002d3",
+      "source_state": "published Git commit"
     },
     {
       "path": "references/ai-enabled-threathunting/frontend/src/suite-workspace.css",
@@ -141,14 +141,14 @@
       "path": "references/llm_notable_analysis/AGENTS.md",
       "repository": "llm_notable_analysis",
       "source_path": "AGENTS.md",
-      "source_sha256": "5a32fc87d188d9b0ff81fcf4a902fa8913753631e3c60a0c7200d65835903c68",
-      "local_sha256": "5a32fc87d188d9b0ff81fcf4a902fa8913753631e3c60a0c7200d65835903c68",
-      "source_base_commit": "501729fb92a0c2b005df452fb9198190383a2959",
-      "source_state": "Local working tree"
+      "source_sha256": "e3ece6ceca5ff65beb27cc1a79d21fa5379fae16b278f6d2241f7c5d3714866a",
+      "local_sha256": "e3ece6ceca5ff65beb27cc1a79d21fa5379fae16b278f6d2241f7c5d3714866a",
+      "source_base_commit": "14a28ff1e84da445529e7fad2b22e9898f5c355e",
+      "source_state": "published Git commit"
     },
     {
       "path": "README.md",
-      "local_sha256": "697bc1ced7b30e9d58be9e77c1752b7494a5e8178fec5dda595a5fc309e09ac5",
+      "local_sha256": "b3cc38941d5d34cb0ed245f02c29f665ddcf72f09fb54114b1377f3cc45df2c7",
       "note": "Local navigation edition of v1.17.0 guidance; links resolve to bundled references where available."
     },
     {
@@ -158,7 +158,7 @@
     },
     {
       "path": "verification.md",
-      "local_sha256": "2bc07d9645e22c2f31bb57a9f1a63db3be8282b0ec5583f530a45348d28f45c0",
+      "local_sha256": "d421626b9733b22baceea67d482376f53a0755da9b21c0cb2f6655b5cbebf82f",
       "note": "Local navigation edition or verification record; does not replace published source."
     },
     {
@@ -681,9 +681,9 @@
       "path": "references/ai-enabled-ato/portal/package.json",
       "repository": "ai-enabled-ato",
       "source_path": "portal/package.json",
-      "source_sha256": "917409c6fed8f1c1e5184df4ccb6f1cd27eef78d34570c15b9df081b1c91a490",
-      "local_sha256": "917409c6fed8f1c1e5184df4ccb6f1cd27eef78d34570c15b9df081b1c91a490",
-      "source_base_commit": "14e3c460d8be4b90b40c556bec7aaf20abe120e4",
+      "source_sha256": "2bdf0050ab7656dda55594e09e5fc72569987780b9956d90bb70643d9f133d20",
+      "local_sha256": "2bdf0050ab7656dda55594e09e5fc72569987780b9956d90bb70643d9f133d20",
+      "source_base_commit": "88b4247b6a97592976bf63fe99f3f8b2dfd250f3",
       "source_state": "published Git commit"
     },
     {
@@ -811,18 +811,18 @@
       "path": "references/ai-enabled-threathunting/docs/suite-component-contract.json",
       "repository": "ai-enabled-threathunting",
       "source_path": "docs/suite-component-contract.json",
-      "source_sha256": "5e564330257de8310d19bf3c47deca7563b4db33f99bd02a9bedcedbf8197d4d",
-      "local_sha256": "5e564330257de8310d19bf3c47deca7563b4db33f99bd02a9bedcedbf8197d4d",
-      "source_base_commit": "658b40bcd1ffa5222924f90af55c317e96c8274a",
+      "source_sha256": "229a2950ece140e9fab8c2a9864205c3778b4c5159de891ce8fd6addca0456ca",
+      "local_sha256": "229a2950ece140e9fab8c2a9864205c3778b4c5159de891ce8fd6addca0456ca",
+      "source_base_commit": "245da63eae9a4b3d06d75b0408c44ec6a45002d3",
       "source_state": "published Git commit"
     },
     {
       "path": "references/ai-enabled-threathunting/docs/suite-component-exceptions.json",
       "repository": "ai-enabled-threathunting",
       "source_path": "docs/suite-component-exceptions.json",
-      "source_sha256": "85e0d83c8d38dcc675c7416b32ba73daacc9335be05c66ff6cb44e609025a813",
-      "local_sha256": "85e0d83c8d38dcc675c7416b32ba73daacc9335be05c66ff6cb44e609025a813",
-      "source_base_commit": "658b40bcd1ffa5222924f90af55c317e96c8274a",
+      "source_sha256": "7bf4b7a7aa71ab7a1319eaaff8e136c5058d98370be13087e25464eb825e7c4c",
+      "local_sha256": "7bf4b7a7aa71ab7a1319eaaff8e136c5058d98370be13087e25464eb825e7c4c",
+      "source_base_commit": "245da63eae9a4b3d06d75b0408c44ec6a45002d3",
       "source_state": "published Git commit"
     },
     {
@@ -964,9 +964,9 @@
       "path": "references/ai-enabled-threathunting/frontend/src/components/ui/suite-components.css",
       "repository": "ai-enabled-threathunting",
       "source_path": "frontend/src/components/ui/suite-components.css",
-      "source_sha256": "29800fff5bbc96ae41352e3b62f22e9211657d000f16af50f66e62f3c48f9544",
-      "local_sha256": "29800fff5bbc96ae41352e3b62f22e9211657d000f16af50f66e62f3c48f9544",
-      "source_base_commit": "658b40bcd1ffa5222924f90af55c317e96c8274a",
+      "source_sha256": "df2facb3448c6d87786d652026cd38066faade76f14e08dba0557b088cc241ce",
+      "local_sha256": "df2facb3448c6d87786d652026cd38066faade76f14e08dba0557b088cc241ce",
+      "source_base_commit": "245da63eae9a4b3d06d75b0408c44ec6a45002d3",
       "source_state": "published Git commit"
     },
     {
@@ -1016,9 +1016,9 @@
       "path": "references/ai-enabled-ato/docs/suite-component-contract.json",
       "repository": "ai-enabled-ato",
       "source_path": "docs/suite-component-contract.json",
-      "source_sha256": "5e564330257de8310d19bf3c47deca7563b4db33f99bd02a9bedcedbf8197d4d",
-      "local_sha256": "5e564330257de8310d19bf3c47deca7563b4db33f99bd02a9bedcedbf8197d4d",
-      "source_base_commit": "14e3c460d8be4b90b40c556bec7aaf20abe120e4",
+      "source_sha256": "229a2950ece140e9fab8c2a9864205c3778b4c5159de891ce8fd6addca0456ca",
+      "local_sha256": "229a2950ece140e9fab8c2a9864205c3778b4c5159de891ce8fd6addca0456ca",
+      "source_base_commit": "88b4247b6a97592976bf63fe99f3f8b2dfd250f3",
       "source_state": "published Git commit"
     },
     {
@@ -1043,18 +1043,18 @@
       "path": "references/llm_notable_analysis/docs/suite-component-contract.json",
       "repository": "llm_notable_analysis",
       "source_path": "docs/suite-component-contract.json",
-      "source_sha256": "5e564330257de8310d19bf3c47deca7563b4db33f99bd02a9bedcedbf8197d4d",
-      "local_sha256": "5e564330257de8310d19bf3c47deca7563b4db33f99bd02a9bedcedbf8197d4d",
-      "source_base_commit": "480909f6aa339397d2b1ed8cce34d9b77e17e7bf",
+      "source_sha256": "229a2950ece140e9fab8c2a9864205c3778b4c5159de891ce8fd6addca0456ca",
+      "local_sha256": "229a2950ece140e9fab8c2a9864205c3778b4c5159de891ce8fd6addca0456ca",
+      "source_base_commit": "14a28ff1e84da445529e7fad2b22e9898f5c355e",
       "source_state": "published Git commit"
     },
     {
       "path": "references/llm_notable_analysis/docs/suite-component-exceptions.json",
       "repository": "llm_notable_analysis",
       "source_path": "docs/suite-component-exceptions.json",
-      "source_sha256": "71f2f72953bbbdafc7e614f007d2a880692cac0999a75990dd6d07b3583dc887",
-      "local_sha256": "71f2f72953bbbdafc7e614f007d2a880692cac0999a75990dd6d07b3583dc887",
-      "source_base_commit": "480909f6aa339397d2b1ed8cce34d9b77e17e7bf",
+      "source_sha256": "d302cfa015beaff34e5b8f766d14aec14bbf993c866230332902d9ecdbdd03e5",
+      "local_sha256": "d302cfa015beaff34e5b8f766d14aec14bbf993c866230332902d9ecdbdd03e5",
+      "source_base_commit": "14a28ff1e84da445529e7fad2b22e9898f5c355e",
       "source_state": "published Git commit"
     },
     {
@@ -1205,9 +1205,9 @@
       "path": "references/ai-enabled-ato/portal/src/components/ui/suite-components.css",
       "repository": "ai-enabled-ato",
       "source_path": "portal/src/components/ui/suite-components.css",
-      "source_sha256": "29800fff5bbc96ae41352e3b62f22e9211657d000f16af50f66e62f3c48f9544",
-      "local_sha256": "29800fff5bbc96ae41352e3b62f22e9211657d000f16af50f66e62f3c48f9544",
-      "source_base_commit": "14e3c460d8be4b90b40c556bec7aaf20abe120e4",
+      "source_sha256": "df2facb3448c6d87786d652026cd38066faade76f14e08dba0557b088cc241ce",
+      "local_sha256": "df2facb3448c6d87786d652026cd38066faade76f14e08dba0557b088cc241ce",
+      "source_base_commit": "88b4247b6a97592976bf63fe99f3f8b2dfd250f3",
       "source_state": "published Git commit"
     },
     {
@@ -1525,9 +1525,9 @@
       "path": "references/llm_notable_analysis/llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/ui/suite-components.css",
       "repository": "llm_notable_analysis",
       "source_path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/ui/suite-components.css",
-      "source_sha256": "29800fff5bbc96ae41352e3b62f22e9211657d000f16af50f66e62f3c48f9544",
-      "local_sha256": "29800fff5bbc96ae41352e3b62f22e9211657d000f16af50f66e62f3c48f9544",
-      "source_base_commit": "480909f6aa339397d2b1ed8cce34d9b77e17e7bf",
+      "source_sha256": "df2facb3448c6d87786d652026cd38066faade76f14e08dba0557b088cc241ce",
+      "local_sha256": "df2facb3448c6d87786d652026cd38066faade76f14e08dba0557b088cc241ce",
+      "source_base_commit": "14a28ff1e84da445529e7fad2b22e9898f5c355e",
       "source_state": "published Git commit"
     },
     {
@@ -1857,7 +1857,7 @@
     },
     {
       "path": "suite-component-contract.json",
-      "local_sha256": "21df48b2b9c1524e342885ee3d30755676413556796acce28af06b52af5df07a"
+      "local_sha256": "229a2950ece140e9fab8c2a9864205c3778b4c5159de891ce8fd6addca0456ca"
     },
     {
       "path": "suite-vocabulary-and-object-model.md",
@@ -1890,18 +1890,18 @@
       "path": "references/ai-enabled-threathunting/frontend/e2e/fixtures/suite-component-styles.json",
       "repository": "ai-enabled-threathunting",
       "source_path": "frontend/e2e/fixtures/suite-component-styles.json",
-      "source_sha256": "eb91e38a5596db3c2a9f2bdfb76df17d8a6c4293b2f865b5b870f055de1a89a4",
-      "local_sha256": "eb91e38a5596db3c2a9f2bdfb76df17d8a6c4293b2f865b5b870f055de1a89a4",
-      "source_base_commit": "e4443ee4c295dfda01a6763edafe7f241711a423",
-      "source_state": "Local working tree"
+      "source_sha256": "6b5c742bd21acd2f1f2441f79c3bee2496d731fa2055270b9a9232f1a1242f6a",
+      "local_sha256": "6b5c742bd21acd2f1f2441f79c3bee2496d731fa2055270b9a9232f1a1242f6a",
+      "source_base_commit": "245da63eae9a4b3d06d75b0408c44ec6a45002d3",
+      "source_state": "published Git commit"
     },
     {
       "path": "references/ai-enabled-threathunting/frontend/playwright.components.config.ts",
       "repository": "ai-enabled-threathunting",
       "source_path": "frontend/playwright.components.config.ts",
-      "source_sha256": "4b98e8e92337c88b031fcc0fb42d00a39203130711997b0498b5c0cc49336072",
-      "local_sha256": "4b98e8e92337c88b031fcc0fb42d00a39203130711997b0498b5c0cc49336072",
-      "source_base_commit": "832b13bc62c5a8b2e6047dbb4d2e87fb98cfb34b",
+      "source_sha256": "84469dace3923c518229db6b4f98f7c0c948d839b4b4fed3097921d7d7ebb29c",
+      "local_sha256": "84469dace3923c518229db6b4f98f7c0c948d839b4b4fed3097921d7d7ebb29c",
+      "source_base_commit": "245da63eae9a4b3d06d75b0408c44ec6a45002d3",
       "source_state": "published Git commit"
     },
     {
@@ -1940,18 +1940,18 @@
       "path": "references/ai-enabled-ato/portal/e2e/fixtures/suite-component-styles.json",
       "repository": "ai-enabled-ato",
       "source_path": "portal/e2e/fixtures/suite-component-styles.json",
-      "source_sha256": "eb91e38a5596db3c2a9f2bdfb76df17d8a6c4293b2f865b5b870f055de1a89a4",
-      "local_sha256": "eb91e38a5596db3c2a9f2bdfb76df17d8a6c4293b2f865b5b870f055de1a89a4",
-      "source_base_commit": "68202e096cedc7ee883234a53c8760e4f5711aba",
-      "source_state": "Local working tree"
+      "source_sha256": "6b5c742bd21acd2f1f2441f79c3bee2496d731fa2055270b9a9232f1a1242f6a",
+      "local_sha256": "6b5c742bd21acd2f1f2441f79c3bee2496d731fa2055270b9a9232f1a1242f6a",
+      "source_base_commit": "88b4247b6a97592976bf63fe99f3f8b2dfd250f3",
+      "source_state": "published Git commit"
     },
     {
       "path": "references/ai-enabled-ato/portal/playwright.components.config.ts",
       "repository": "ai-enabled-ato",
       "source_path": "portal/playwright.components.config.ts",
-      "source_sha256": "4b98e8e92337c88b031fcc0fb42d00a39203130711997b0498b5c0cc49336072",
-      "local_sha256": "4b98e8e92337c88b031fcc0fb42d00a39203130711997b0498b5c0cc49336072",
-      "source_base_commit": "a704d07140897a2b31a80d589641741e3cfff4f0",
+      "source_sha256": "84469dace3923c518229db6b4f98f7c0c948d839b4b4fed3097921d7d7ebb29c",
+      "local_sha256": "84469dace3923c518229db6b4f98f7c0c948d839b4b4fed3097921d7d7ebb29c",
+      "source_base_commit": "88b4247b6a97592976bf63fe99f3f8b2dfd250f3",
       "source_state": "published Git commit"
     },
     {
@@ -1997,18 +1997,18 @@
       "path": "references/llm_notable_analysis/llm_notable_analysis_onprem_systemd/frontend/analyst-portal/e2e/fixtures/suite-component-styles.json",
       "repository": "llm_notable_analysis",
       "source_path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/e2e/fixtures/suite-component-styles.json",
-      "source_sha256": "eb91e38a5596db3c2a9f2bdfb76df17d8a6c4293b2f865b5b870f055de1a89a4",
-      "local_sha256": "eb91e38a5596db3c2a9f2bdfb76df17d8a6c4293b2f865b5b870f055de1a89a4",
-      "source_base_commit": "501729fb92a0c2b005df452fb9198190383a2959",
-      "source_state": "Local working tree"
+      "source_sha256": "6b5c742bd21acd2f1f2441f79c3bee2496d731fa2055270b9a9232f1a1242f6a",
+      "local_sha256": "6b5c742bd21acd2f1f2441f79c3bee2496d731fa2055270b9a9232f1a1242f6a",
+      "source_base_commit": "14a28ff1e84da445529e7fad2b22e9898f5c355e",
+      "source_state": "published Git commit"
     },
     {
       "path": "references/llm_notable_analysis/llm_notable_analysis_onprem_systemd/frontend/analyst-portal/playwright.components.config.ts",
       "repository": "llm_notable_analysis",
       "source_path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/playwright.components.config.ts",
-      "source_sha256": "4b98e8e92337c88b031fcc0fb42d00a39203130711997b0498b5c0cc49336072",
-      "local_sha256": "4b98e8e92337c88b031fcc0fb42d00a39203130711997b0498b5c0cc49336072",
-      "source_base_commit": "0559f2d22df8e860cbf7ad229dde7ee7f5390872",
+      "source_sha256": "84469dace3923c518229db6b4f98f7c0c948d839b4b4fed3097921d7d7ebb29c",
+      "local_sha256": "84469dace3923c518229db6b4f98f7c0c948d839b4b4fed3097921d7d7ebb29c",
+      "source_base_commit": "14a28ff1e84da445529e7fad2b22e9898f5c355e",
       "source_state": "published Git commit"
     },
     {
@@ -2051,9 +2051,9 @@
       "path": "references/ai-enabled-threathunting/docs/suite-foundation-contract.json",
       "repository": "ai-enabled-threathunting",
       "source_path": "docs/suite-foundation-contract.json",
-      "source_sha256": "f453630d5d900ccc56f151d386cd8b3c0bc0a3db7b32f8f1fc43a612d696636c",
-      "local_sha256": "f453630d5d900ccc56f151d386cd8b3c0bc0a3db7b32f8f1fc43a612d696636c",
-      "source_base_commit": "658b40bcd1ffa5222924f90af55c317e96c8274a",
+      "source_sha256": "0983dfbce97bc97db66f788f1fab52c55c2eece1db3eaf65064f31af9fb621ea",
+      "local_sha256": "0983dfbce97bc97db66f788f1fab52c55c2eece1db3eaf65064f31af9fb621ea",
+      "source_base_commit": "245da63eae9a4b3d06d75b0408c44ec6a45002d3",
       "source_state": "published Git commit",
       "note": "Only the shared release version is aligned in this archived bundle snapshot; app dependency pins and source hashes remain preserved due documented stack drift."
     },
@@ -2181,18 +2181,18 @@
       "path": "references/ai-enabled-threathunting/frontend/playwright.foundation.config.ts",
       "repository": "ai-enabled-threathunting",
       "source_path": "frontend/playwright.foundation.config.ts",
-      "source_sha256": "192d7f74fcf7c957d43681999e866abc43ca2a0ef0897d70d47fee44ed825d77",
-      "local_sha256": "192d7f74fcf7c957d43681999e866abc43ca2a0ef0897d70d47fee44ed825d77",
-      "source_base_commit": "832b13bc62c5a8b2e6047dbb4d2e87fb98cfb34b",
+      "source_sha256": "ccfb82156eb279b11b845517f3b4aabfbfa363b1e5d43675d9ad3357a41c57dc",
+      "local_sha256": "ccfb82156eb279b11b845517f3b4aabfbfa363b1e5d43675d9ad3357a41c57dc",
+      "source_base_commit": "245da63eae9a4b3d06d75b0408c44ec6a45002d3",
       "source_state": "published Git commit"
     },
     {
       "path": "references/ai-enabled-ato/docs/suite-foundation-contract.json",
       "repository": "ai-enabled-ato",
       "source_path": "docs/suite-foundation-contract.json",
-      "source_sha256": "f453630d5d900ccc56f151d386cd8b3c0bc0a3db7b32f8f1fc43a612d696636c",
-      "local_sha256": "f453630d5d900ccc56f151d386cd8b3c0bc0a3db7b32f8f1fc43a612d696636c",
-      "source_base_commit": "14e3c460d8be4b90b40c556bec7aaf20abe120e4",
+      "source_sha256": "0983dfbce97bc97db66f788f1fab52c55c2eece1db3eaf65064f31af9fb621ea",
+      "local_sha256": "0983dfbce97bc97db66f788f1fab52c55c2eece1db3eaf65064f31af9fb621ea",
+      "source_base_commit": "88b4247b6a97592976bf63fe99f3f8b2dfd250f3",
       "source_state": "published Git commit",
       "note": "Only the shared release version is aligned in this archived bundle snapshot; app dependency pins and source hashes remain preserved due documented stack drift."
     },
@@ -2320,18 +2320,18 @@
       "path": "references/ai-enabled-ato/portal/playwright.foundation.config.ts",
       "repository": "ai-enabled-ato",
       "source_path": "portal/playwright.foundation.config.ts",
-      "source_sha256": "192d7f74fcf7c957d43681999e866abc43ca2a0ef0897d70d47fee44ed825d77",
-      "local_sha256": "192d7f74fcf7c957d43681999e866abc43ca2a0ef0897d70d47fee44ed825d77",
-      "source_base_commit": "a704d07140897a2b31a80d589641741e3cfff4f0",
+      "source_sha256": "ccfb82156eb279b11b845517f3b4aabfbfa363b1e5d43675d9ad3357a41c57dc",
+      "local_sha256": "ccfb82156eb279b11b845517f3b4aabfbfa363b1e5d43675d9ad3357a41c57dc",
+      "source_base_commit": "88b4247b6a97592976bf63fe99f3f8b2dfd250f3",
       "source_state": "published Git commit"
     },
     {
       "path": "references/llm_notable_analysis/docs/suite-foundation-contract.json",
       "repository": "llm_notable_analysis",
       "source_path": "docs/suite-foundation-contract.json",
-      "source_sha256": "f453630d5d900ccc56f151d386cd8b3c0bc0a3db7b32f8f1fc43a612d696636c",
-      "local_sha256": "f453630d5d900ccc56f151d386cd8b3c0bc0a3db7b32f8f1fc43a612d696636c",
-      "source_base_commit": "480909f6aa339397d2b1ed8cce34d9b77e17e7bf",
+      "source_sha256": "0983dfbce97bc97db66f788f1fab52c55c2eece1db3eaf65064f31af9fb621ea",
+      "local_sha256": "0983dfbce97bc97db66f788f1fab52c55c2eece1db3eaf65064f31af9fb621ea",
+      "source_base_commit": "14a28ff1e84da445529e7fad2b22e9898f5c355e",
       "source_state": "published Git commit",
       "note": "Only the shared release version is aligned in this archived bundle snapshot; app dependency pins and source hashes remain preserved due documented stack drift."
     },
@@ -2529,9 +2529,9 @@
       "path": "references/llm_notable_analysis/llm_notable_analysis_onprem_systemd/frontend/analyst-portal/playwright.foundation.config.ts",
       "repository": "llm_notable_analysis",
       "source_path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/playwright.foundation.config.ts",
-      "source_sha256": "192d7f74fcf7c957d43681999e866abc43ca2a0ef0897d70d47fee44ed825d77",
-      "local_sha256": "192d7f74fcf7c957d43681999e866abc43ca2a0ef0897d70d47fee44ed825d77",
-      "source_base_commit": "0559f2d22df8e860cbf7ad229dde7ee7f5390872",
+      "source_sha256": "ccfb82156eb279b11b845517f3b4aabfbfa363b1e5d43675d9ad3357a41c57dc",
+      "local_sha256": "ccfb82156eb279b11b845517f3b4aabfbfa363b1e5d43675d9ad3357a41c57dc",
+      "source_base_commit": "14a28ff1e84da445529e7fad2b22e9898f5c355e",
       "source_state": "published Git commit"
     },
     {
@@ -2676,7 +2676,7 @@
     },
     {
       "path": "suite-foundation-contract.json",
-      "local_sha256": "cdc47ad4a1c60df79128204606829f1f95b608d823438c9a998c8f1e295cfac4"
+      "local_sha256": "0983dfbce97bc97db66f788f1fab52c55c2eece1db3eaf65064f31af9fb621ea"
     },
     {
       "path": "suite-foundation-verification.md",
@@ -3083,7 +3083,7 @@
   "published": null,
   "guidance_amended": "2026-12-12",
   "production_visual_version": "1.15.0",
-  "editorial_revision": "2026-12-14",
+  "editorial_revision": "2026-12-17",
   "previous_published_guidance_commits": {
     "ai-enabled-threathunting": "832b13bc62c5a8b2e6047dbb4d2e87fb98cfb34b",
     "ai-enabled-ato": "a704d07140897a2b31a80d589641741e3cfff4f0",

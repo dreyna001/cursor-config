@@ -12,7 +12,7 @@
     {
       "path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/CaseAttachPicker.tsx",
       "tag": "button",
-      "sha256": "35250ef540b082db907b6297146e6251d661438471069773de5ab4eaaf211f08",
+      "sha256": "4ecd62c7678f25307b940a314c001dd68a43a9f6e8124d7c4e1efebbab5c661a",
       "count": 1,
       "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
     },
@@ -61,7 +61,7 @@
     {
       "path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/PortalSidebar.tsx",
       "tag": "button",
-      "sha256": "9f5dea4791cd281859f1f296502bed03076027c639892618d4d4f52a57635b7c",
+      "sha256": "8b6fd375cde1cede0a09a9c314bf4deeb57ae6e79b9e19bdabc4dc07c2834e79",
       "count": 1,
       "reason": "Specialized navigation, record/disclosure selection or contextual icon; preserve existing layout and domain callbacks."
     },
@@ -103,7 +103,7 @@
     {
       "path": "llm_notable_analysis_onprem_systemd/frontend/analyst-portal/src/components/OnpremAssistantParts.tsx",
       "tag": "button",
-      "sha256": "e91a1c8f24551a0ecc469b8d6cdc65c9a36d6f6c544aecc3d2088f424e171f49",
+      "sha256": "450f7e2adaad9b837baf18d039286c199ae59bf2f63bbbea40da6eece4cf51a2",
       "count": 1,
       "reason": "Saved-conversation record selection row (wrapping title and case name, aria-current) shared by the dock picker and the Assistant page list, as in ATO's AssistantConversationPicker; actions use the shared Button. Browser evidence: e2e/onprem-assistant.spec.ts."
     }

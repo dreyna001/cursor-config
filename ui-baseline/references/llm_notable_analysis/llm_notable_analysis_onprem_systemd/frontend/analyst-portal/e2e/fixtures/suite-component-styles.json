@@ -77,18 +77,18 @@
         "max-width": "none"
       },
       "badge": {
-        "height": "24px",
-        "min-height": "24px",
-        "border-radius": "4px",
+        "height": "16.5px",
+        "min-height": "0px",
+        "border-radius": "0px",
         "font-family": "\"Public Sans\", \"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, sans-serif",
         "font-size": "12px",
         "font-weight": "500",
         "line-height": "16.5px",
-        "background-color": "rgba(31, 111, 235, 0.1)",
+        "background-color": "rgba(0, 0, 0, 0)",
         "color": "rgb(140, 188, 255)",
-        "border-color": "rgba(31, 111, 235, 0.3)",
-        "border-width": "1px",
-        "padding": "2px 8px",
+        "border-color": "rgb(140, 188, 255)",
+        "border-width": "0px",
+        "padding": "0px",
         "max-width": "none"
       },
       "textarea": {
@@ -263,18 +263,18 @@
         "max-width": "none"
       },
       "badge": {
-        "height": "24px",
-        "min-height": "24px",
-        "border-radius": "4px",
+        "height": "16.5px",
+        "min-height": "0px",
+        "border-radius": "0px",
         "font-family": "Public Sans, Source Sans Pro, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif",
         "font-size": "12px",
         "font-weight": "500",
         "line-height": "16.5px",
-        "background-color": "rgba(31, 111, 235, 0.1)",
+        "background-color": "rgba(0, 0, 0, 0)",
         "color": "rgb(140, 188, 255)",
-        "border-color": "rgba(31, 111, 235, 0.3)",
-        "border-width": "1px",
-        "padding": "2px 8px",
+        "border-color": "rgb(140, 188, 255)",
+        "border-width": "0px",
+        "padding": "0px",
         "max-width": "none"
       },
       "textarea": {
@@ -449,18 +449,18 @@
         "max-width": "none"
       },
       "badge": {
-        "height": "24px",
-        "min-height": "24px",
-        "border-radius": "4px",
+        "height": "16.5px",
+        "min-height": "0px",
+        "border-radius": "0px",
         "font-family": "Public Sans, Source Sans Pro, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif",
         "font-size": "12px",
         "font-weight": "500",
         "line-height": "16.5px",
-        "background-color": "rgba(31, 111, 235, 0.1)",
+        "background-color": "rgba(0, 0, 0, 0)",
         "color": "rgb(140, 188, 255)",
-        "border-color": "rgba(31, 111, 235, 0.3)",
-        "border-width": "1px",
-        "padding": "2px 8px",
+        "border-color": "rgb(140, 188, 255)",
+        "border-width": "0px",
+        "padding": "0px",
         "max-width": "none"
       },
       "textarea": {
