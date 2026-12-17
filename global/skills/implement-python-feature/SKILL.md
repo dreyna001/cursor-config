@@ -52,4 +52,4 @@ If contract values change, update the affected linked artifacts in the same chan
 
 ## Output
 
-Follow the global **Implementation Contract** handoff format. Also state why and any dependencies added.
+Report the change, why it was made, any dependencies added, and the checks run and skipped. Keep the report short; full evidence goes in the repository record.
