@@ -24,8 +24,9 @@ mounted SSP workflow. Shared instructions remain in installed global skills:
   to the authorization boundary. Preserve source/citation and accountability in
   supported fields/control text; invent no owner field and apply no blanket name
   filter. Prompt/input fixes do not authorize rewriting saved workspaces.
-- For runtime/deployment changes, use the local runtime rule and
-  [contract](references/runtime-deployment-contract.md). Keep schema-validated
+- For runtime/deployment changes, read current `deployment/README.md`, apply
+  the local runtime rule, and use the [contract](references/runtime-deployment-contract.md).
+  Select the affected Compose, RHEL 9 Podman/Quadlet, or cloud deployment paths. Keep schema-validated
   JSON configuration, secret references, explicit capability dependencies and
   inactive deployment placeholders; do not overwrite live customer settings.
 - For production HTTP changes, read the
@@ -34,6 +35,6 @@ mounted SSP workflow. Shared instructions remain in installed global skills:
 Keep current-profile scope and existing authority/release gates. JSON, DOCX and
 draft OSCAL carry saved revision/provenance/limits; no generic browser/PDF pattern
 may impose a new SSP approval or unsupported format. Local checks do not establish
-live RHEL, identity, database, TLS, backup/recovery or SME qualification.
+live Compose, RHEL 9, identity, database, TLS, backup/recovery or SME qualification.
 The [full AGENTS snapshot](references/repository-agents.md) is historical context;
 current app instructions and source remain authoritative.

@@ -38,15 +38,16 @@
       "destination_sha256": "77e2c3c9517df9465b4ca409a4bf34fcf74747f06e11271563c31adaca1377a8"
     },
     {
-      "source_repository": "cursor-config",
-      "source_path": "codex/skills/engineering-guidance/references/ato-runtime-deployment-contract.md",
-      "source_revision": "087ebd566d7b3f64a585450a215ac606d6cd9c83",
-      "source_file_sha256": "bfefd6a619e9ec3f742f32c1a786d7d8028f89ef987c6318e9a7fd2753019cd2",
+      "source_repository": "ai-enabled-ato",
+      "source_path": "deployment/README.md",
+      "source_revision": "38f19df6e2f909a819ca9c4410a60595f2b54688",
+      "source_file_sha256": "7350691133e28034fb6eb0aed33968585aa26d369e5f2b9e4b25df7d89aa27f9",
       "source_worktree_modified": false,
-      "selection": "full file",
+      "selection": "Current deployment-path selection and qualification guidance.",
       "adapted": true,
       "destination": "skills/ato-ssp-workflow/references/runtime-deployment-contract.md",
-      "destination_sha256": "62e2c9ab6b23ea1a418ffe4257d0b56f2f690326214f5e8473ef03334edd035c"
+      "destination_sha256": "2d11de323179857f9562b8556c099da6b4617e2c395a716645d9e1e3856d9a9f",
+      "adaptation": "Updates the earlier packaged reference against the current app source."
     },
     {
       "source_repository": "ai-enabled-ato",
@@ -93,7 +94,7 @@
     },
     {
       "path": "rules/ato-runtime-deployment-contract.mdc",
-      "sha256": "a40e9bb2cb972ff23617c7aa6a630b938fff7e61a3b3aac6310fe217b3533370"
+      "sha256": "a27c09516888fde4a41c213c43f46e32df94f879c2806e5947e0277eed65bbae"
     },
     {
       "path": "rules/production-http-checkpoints.mdc",
@@ -101,7 +102,7 @@
     },
     {
       "path": "skills/ato-ssp-workflow/SKILL.md",
-      "sha256": "b3ee87e5cbbbfa91ed4a24092ef3983a0951d9d78b5114f52439485120537dfa"
+      "sha256": "5da002ea9935c278bc734eb5b00c03ae89a3544a61389ad596bd8f1f466f0f8f"
     },
     {
       "path": "skills/ato-ssp-workflow/references/production-http-checkpoint.md",
@@ -113,7 +114,7 @@
     },
     {
       "path": "skills/ato-ssp-workflow/references/runtime-deployment-contract.md",
-      "sha256": "62e2c9ab6b23ea1a418ffe4257d0b56f2f690326214f5e8473ef03334edd035c"
+      "sha256": "2d11de323179857f9562b8556c099da6b4617e2c395a716645d9e1e3856d9a9f"
     },
     {
       "path": "skills/ato-ssp-workflow/references/ssp-field-mapping.md",

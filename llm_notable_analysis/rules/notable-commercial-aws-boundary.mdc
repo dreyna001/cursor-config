@@ -1,13 +1,15 @@
 ---
-description: Commercial-only AWS and GovCloud no-touch boundary under s3_notable_pipeline_commercial
+description: Historical AWS boundaries for a requested revival of the retired commercial pipeline
 alwaysApply: false
 ---
 
 # Notable commercial AWS boundary
 
-Only for work under `s3_notable_pipeline_commercial/` in
-`llm_notable_analysis`, read that directory's current `AGENTS.md` and the
-[full boundary snapshot](../skills/notable-incident-workflow/references/commercial-aws-boundary.md).
+Apply only when the user explicitly scopes a revival of the retired
+`s3_notable_pipeline_commercial/` pipeline. Read current `AGENTS.md` and
+approved deployment guidance. The
+[boundary snapshot](../skills/notable-incident-workflow/references/commercial-aws-boundary.md)
+records the historical controls.
 Commercial scope is partition `aws`, region `us-east-1`; fail closed outside it.
 The sibling `s3_notable_pipeline/` is out-of-scope production GovCloud: no edits,
 imports, symlinks, deployments, migrations, deletions, cleanup or copied runtime

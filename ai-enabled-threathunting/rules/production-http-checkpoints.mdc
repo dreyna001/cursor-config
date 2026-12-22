@@ -5,4 +5,12 @@ alwaysApply: false
 
 # Production HTTP security checkpoints
 
-Apply only in `ai-enabled-threathunting` when production HTTP/API, edge, login, health or upload exposure is in scope. Read [the dated app checkpoint](../skills/threat-hunt-reporting/references/production-http-checkpoint.md). Use the installed global engineering router for generic API controls. The dated observations require current-source verification; preserve existing protections. Do not retrofit developer/test instances or expand verification without the requested scope.
+Apply only in `ai-enabled-threathunting` when production HTTP/API, edge, login,
+health or upload exposure is in scope. Read the current app's `AGENTS.md`,
+`docs/production-security.md` and `docs/customer-default-profile.md`.
+
+Use the installed global engineering router for generic API controls. Verify
+the current source, enabled routes and deployment before reporting a gap.
+Preserve existing protections and the requested verification scope. Follow
+`docs/operator-runbook.md` for operational gates and preserve developer/test
+behavior unless the user requests a change.

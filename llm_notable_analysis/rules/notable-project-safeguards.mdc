@@ -7,8 +7,8 @@ alwaysApply: true
 
 Apply only in `llm_notable_analysis`. Read current root `AGENTS.md` and use
 the local `notable-incident-workflow` skill. Current `docs/case-analysis-contract.md`
-and `docs/incident-response-ui-parity.md` define behavior across the four native
-products. Preserve retrieval-bound read-only chat, retired automatic-query
+and `docs/incident-response-ui-parity.md` define behavior across the supported
+deployments. Preserve retrieval-bound read-only chat, retired automatic-query
 boundaries and existing action gates. Documentation and local verification do
 not authorize response execution or deployment.
 

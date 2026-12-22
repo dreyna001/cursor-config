@@ -7,8 +7,7 @@ description: "Change or review ai-enabled-threathunting browser reports and PDF 
 
 Use only in `ai-enabled-threathunting`. Read current root `AGENTS.md` and
 `docs/threat-hunt-reporting-guidance.md` before changing report content or rendering.
-The [full local reporting reference](references/threat-hunt-reporting-guidance.md)
-is a versioned snapshot; current app source and approved contracts win.
+Use current app source to verify the contracts in those documents.
 
 Use installed global `report-export-parity` for reusable cross-surface review and
 `llm-evidence-regression` for changed grounding/output contracts. Shared principles
@@ -37,8 +36,7 @@ files and inspect every page; use desktop Playwright for changed browser behavio
 Respect the user's bounded verification scope and report deferred/unavailable
 checks. Presentation never authorizes searches or model calls.
 
-For operations use current `docs/operator-runbook.md`; the
-[runbook snapshot](references/operator-runbook.md) and
-[full AGENTS snapshot](references/repository-agents.md) preserve local gates.
-For production HTTP changes recheck the
-[dated security checkpoint](references/production-http-checkpoint.md).
+For operations read the current app's `docs/operator-runbook.md`. For
+production HTTP work read `docs/production-security.md` and
+`docs/customer-default-profile.md`. Verify the actual enabled routes and
+deployment before making security claims.

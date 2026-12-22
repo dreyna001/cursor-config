@@ -40,13 +40,14 @@
     {
       "source_repository": "llm_notable_analysis",
       "source_path": "docs/case-analysis-contract.md",
-      "source_revision": "a1f6cadf4821407740f9de4436814f8c2f8ace5e",
-      "source_file_sha256": "ec2896821ebf910a04284f21ce2b7897bd2aa2e089144cc0fd9927e9d57a44bd",
+      "source_revision": "e7d8a6e8d32c33fb75682d2a4d2ffd299c407b21",
+      "source_file_sha256": "db5fff06ff5c1558eea485d14b03e1044ab1c64a25882937189fdce9f559e9b2",
       "source_worktree_modified": false,
-      "selection": "full file",
-      "adapted": false,
+      "selection": "Current explanation policy adapted into the packaged guidance.",
+      "adapted": true,
       "destination": "skills/notable-incident-workflow/references/case-analysis-contract.md",
-      "destination_sha256": "ec2896821ebf910a04284f21ce2b7897bd2aa2e089144cc0fd9927e9d57a44bd"
+      "destination_sha256": "fe86654ae24c373e068b59be2a51f2b56fede9d64e8d89115639a8bc0c815128",
+      "adaptation": "Updates the earlier packaged reference against the current app source."
     },
     {
       "source_repository": "llm_notable_analysis",
@@ -79,11 +80,11 @@
     },
     {
       "path": "rules/notable-commercial-aws-boundary.mdc",
-      "sha256": "a0377fecd0d0b5d41c835f43a4140b980a89622c7911458dbea1bc41870c2144"
+      "sha256": "28a01bb1c97c6060d773902bb4324295032dadcb724ac8cad8cf9a7b4a32c3d3"
     },
     {
       "path": "rules/notable-project-safeguards.mdc",
-      "sha256": "065f48937dbdbf341fa43c5f912d10c64be35105675f8c7101be1c3db211ccbc"
+      "sha256": "eb9a1e2210f8c4d0c0ce5d4f638e0041424e2c573a8597d1de79dbb7ea295adf"
     },
     {
       "path": "rules/production-http-checkpoints.mdc",
@@ -91,11 +92,11 @@
     },
     {
       "path": "skills/notable-incident-workflow/SKILL.md",
-      "sha256": "70b7a04d30f3083580598652d2eec838302651e40fe83fdddd3ca5cd23a5450f"
+      "sha256": "4b80d8dc42b2983618fd98bfd456ff784c516f0b8389d326772b206c5269b26d"
     },
     {
       "path": "skills/notable-incident-workflow/references/case-analysis-contract.md",
-      "sha256": "ec2896821ebf910a04284f21ce2b7897bd2aa2e089144cc0fd9927e9d57a44bd"
+      "sha256": "fe86654ae24c373e068b59be2a51f2b56fede9d64e8d89115639a8bc0c815128"
     },
     {
       "path": "skills/notable-incident-workflow/references/commercial-aws-boundary.md",
