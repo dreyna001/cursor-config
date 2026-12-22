@@ -11,7 +11,7 @@ Applies to on-prem, AWS GovCloud, AWS commercial, and Azure.
 | `alert_reconciliation.key_findings` | Distinct `{text, kind, evidence_fields}` records |
 | `alert_reconciliation.evidence_gaps` | Missing evidence, scoped to supplied inputs |
 | `alert_reconciliation.recommended_actions` | Proposed checks as `{action, reason}` |
-| `competing_hypotheses` | Exactly three likelihood-ranked explanations; overlap and shared evidence allowed |
+| `competing_hypotheses` | Best-fitting adversary explanation with weak support disclosed. Add a benign explanation only with affirmative support. Rank by fit and cite current-alert evidence for each. |
 | `ttp_analysis` | Supported ATT&CK mappings with existing evidence fields and mapping scores |
 | `ioc_extraction` | Existing typed indicator lists; current-alert literals only |
 
@@ -25,12 +25,13 @@ prose with the same source citations.
 
 Hypotheses contain `hypothesis_type`, `hypothesis`, `evidence_support`, and
 `evidence_gaps`. Order explanations by fit to the supplied evidence and context;
-there is no distinctness or benign/adversary type quota. This is a reasoning
-instruction and structural count contract, not a guarantee that a model finds
-the true three most likely causes. Existing archives with zero through three
-explanations remain readable. Use empty support/gap lists when no material
-content is supported. Checks
-are recommendations; the portal does not execute them.
+request the best-fitting adversary explanation and disclose weak support in
+its text and gaps. Include the best-fitting benign explanation only when the
+alert or relevant attributed context affirmatively supports a normal cause.
+Each included explanation needs current-alert evidence. Validation can retain
+partial analyses that lack one type. Existing archives with zero through three
+explanations remain readable. Evidence-gap lists can be empty. Checks remain
+recommendations for analyst review.
 
 The model does not produce an overall confidence, duplicate decision drivers,
 separate evidence/inference summaries, pivots, or application IDs. Initial

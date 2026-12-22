@@ -64,11 +64,11 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "0a07d640f8427afed5f140915b09baa195d0e469727353aa449e67f936d865cf"
+      "sha256": "2dd653cfbec314999036b3915de1478aada6300a5d5768db7fb4eafff8987e19"
     },
     {
       "path": "rules/production-http-checkpoints.mdc",
-      "sha256": "8c13ae93211f24505f0fc3cb61a9cf90b59b6b0ad2b3843b737707770af27af2"
+      "sha256": "3353d7dcf308c26edf61148c32ca840d732f502c4d38a0c33c56b5db64bb571a"
     },
     {
       "path": "rules/threat-hunting-project-safeguards.mdc",
@@ -76,7 +76,7 @@
     },
     {
       "path": "skills/threat-hunt-reporting/SKILL.md",
-      "sha256": "d556e9eb604f29e37b845f96ce37912a55a3e4355257c059c8f6a1f0c07991b9"
+      "sha256": "903eabbb624e47bef69a487e95793cf5f68f0a9b90b948006d2d7b4d571fe5f0"
     },
     {
       "path": "skills/threat-hunt-reporting/references/operator-runbook.md",

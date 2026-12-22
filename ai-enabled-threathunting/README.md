@@ -24,6 +24,7 @@ using these project routes. App safeguards and deployment boundaries stay local.
 `skills/threat-hunt-reporting/references/repository-agents.md` is the full source
 `AGENTS.md` snapshot for comparison. Do not install that snapshot over the app's
 current `AGENTS.md`; its relative links resolve in the original app repository.
-Other packaged references retain product-specific contracts or explicitly dated
-source reviews. They do not grant execution, deployment, publication, model-call
+The four packaged references are historical comparison material. For current
+reporting, operations and HTTP security, follow the current app documents
+named by the skill and the HTTP checkpoint rule. They do not grant execution, deployment, publication, model-call
 or additional verification authority.

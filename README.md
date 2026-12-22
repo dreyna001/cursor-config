@@ -48,6 +48,11 @@ python3 codex/global_setup.py verify --runtime --cwd /path/to/project-one --cwd 
 This change's active installation is WSL only. It does not authorize installing skills in Windows
 or copying private lesson stores, credentials, customer data or runtime state into Git.
 
+### Claude Code on WSL
+
+Use the [WSL Claude Code guidance](global/claude/README.md) to reuse the shared
+packages and install the Claude-specific skills.
+
 ### Cursor installation
 
 On Windows, `.\install-to-user-cursor.ps1` installs only `global/` into the current Cursor profile;
