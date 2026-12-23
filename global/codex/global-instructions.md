@@ -28,6 +28,7 @@ Apply these standing rules. Follow linked guidance when its trigger applies. In 
 - For live application inference during development, tests, demos and evaluations, default to Amazon Bedrock in the team's AWS account using the `DevDataScience-180555414983` profile. Follow any explicitly specified, authorized hosted target and preserve the task's data, account, region and partition boundaries.
 - Use local LLM inference only when the user explicitly requests it. This includes invoking an existing local model, starting a local model server and downloading model weights for a local run. An on-prem application test does not by itself authorize local inference.
 - If Bedrock credentials, model access or endpoint reachability block a run, report the specific blocker and continue applicable checks that require no live model. Do not switch to local inference as a fallback.
+- For application model calls, prompt assembly, conversation history or model selection, follow [LLM context budgets](skills/engineering-guidance/references/llm-context-budgets.md). Keep each application's numbers in its LLM runtime contract.
 
 ## Engineering routes
 

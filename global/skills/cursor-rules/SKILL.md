@@ -48,6 +48,8 @@ For cache, overlapping refresh, extraction reuse or repeated parsing/byte prepar
 
 For model-call, prompt/output-contract or embedding/indexing changes, apply [LLM efficiency with preserved analysis](references/llm-efficiency.md) alongside the relevant engineering references.
 
+For context-window sizing, conversation compaction, token counting or model capability changes, read [LLM context budgets](references/llm-context-budgets.md).
+
 
 For frontend routes, browser history, deep links, or frontend/backend URL
 boundaries, read [URL routing](references/url-routing.md). For compact portals

@@ -14,6 +14,8 @@ Identify repeated copies and transformations. Keep complete evidence and any
 repetition shown necessary for quality; removing duplicate data is not permission
 to summarize, truncate, select fewer sources, lower output limits, skip review or
 switch models. An earlier request is not implicit memory for a later request.
+To fit a request inside the model's context window, follow
+[LLM context budgets](llm-context-budgets.md).
 
 Let application code copy existing data exactly. An approving review can return
 its explicit decision and issues while the application retains the original
