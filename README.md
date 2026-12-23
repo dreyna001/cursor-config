@@ -53,6 +53,12 @@ or copying private lesson stores, credentials, customer data or runtime state in
 Use the [WSL Claude Code guidance](global/claude/README.md) to reuse the shared
 packages and install the Claude-specific skills.
 
+### Shift-left hooks
+
+[global/shift-left/](global/shift-left/README.md) contains the local commit and edit checks:
+TruffleHog secret scan, Grype dependency scan, Claude post-edit lint, and the Windows bridge for
+`\\wsl.localhost` repos. Install with `bash global/shift-left/install.sh` in WSL.
+
 ### Cursor installation
 
 On Windows, `.\install-to-user-cursor.ps1` installs only `global/` into the current Cursor profile;

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Forwards this hook to the repo's own .git/hooks/<name>, if it exists.
+# core.hooksPath replaces .git/hooks. Without this file, repo hooks stop running.
+h="$(git rev-parse --absolute-git-dir)/hooks/$(basename "$0")"
+if [ -x "$h" ]; then
+  exec "$h" "$@"
+fi
+exit 0

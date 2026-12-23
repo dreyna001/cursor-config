@@ -1,0 +1,16 @@
+#!/bin/sh
+# Global shift-left pre-commit hook.
+# Enabled by: git config --global core.hooksPath ~/.git-hooks
+#
+# 1. Secrets and dependency checks: lib/shiftleft_precommit.py.
+#    They block only NEW secrets and NEW high/critical vulnerabilities that this commit adds.
+# 2. If the checks pass, run the repo's own .git/hooks/pre-commit, if it has one.
+
+HOOK_DIR="$(dirname "$(readlink -f "$0")")"
+python3 "$HOOK_DIR/lib/shiftleft_precommit.py" || exit 1
+
+LOCAL_HOOK="$(git rev-parse --absolute-git-dir)/hooks/pre-commit"
+if [ -x "$LOCAL_HOOK" ]; then
+  exec "$LOCAL_HOOK" "$@"
+fi
+exit 0

@@ -15,6 +15,9 @@ overrides in the profile.
   skill. Use the app's current documents to qualify the skill's guidance.
   Preserve existing path-scoped Markdown rules and project-only boundaries.
 
+- The local commit and edit checks (secret scan, dependency scan, post-edit
+  lint, and the Windows bridge) are in [shift-left](../shift-left/README.md).
+
 The ASD-STE100 package comes from [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill/tree/c5026c9e262e62bf8c500a46a195a92b2469765f).
 The plan-review pair and wizard come from [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb).
 Each package keeps its upstream license.

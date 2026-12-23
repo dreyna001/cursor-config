@@ -27,4 +27,17 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
 
 Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
 
+## Shift-left branches
+
+When the plan is for software, the design tree must include these branches. Skip a branch only when it clearly does not apply, and say why in one line.
+
+1. **Acceptance criteria**: What observable result tells us the work is done? Get testable statements, not goals.
+2. **Tests**: Which tests prove each acceptance criterion? Which test do we write first?
+3. **Threat model**: What can an attacker or a bad input do here? Check trust boundaries, auth, input validation and secrets.
+4. **Personal data**: Does this read, store, log or send personal data (PII)? Where does it go, and who can see it?
+5. **Dependencies**: Does this add or upgrade a dependency? Check that a US company makes or maintains it (see the US-made rule in CLAUDE.md), and check its known vulnerabilities and its license.
+6. **Failure and rollback**: How does this fail? How do we undo it? Is any change (data migration, deletion, external call) impossible to reverse? For a delivered customer product, use the production-change-safety skill.
+7. **Observability**: When this fails in production, which log, metric or alert tells us? What does the operator see?
+8. **Platform fix**: Can a hook, a type, a default or a shared component prevent this class of problem everywhere, so that no person or model has to remember it?
+
 The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.

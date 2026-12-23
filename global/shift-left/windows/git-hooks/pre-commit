@@ -1,0 +1,11 @@
+#!/bin/sh
+# Windows git global hook (core.hooksPath). For repos on \\wsl.localhost, run the WSL shift-left hook.
+# For Windows repos, keep normal behavior: run the repo's own .git/hooks/pre-commit, if it has one.
+python "$USERPROFILE/.claude/hooks/wsl_bridge.py" pre-commit
+rc=$?
+if [ $rc -eq 100 ]; then
+  h="$(git rev-parse --absolute-git-dir)/hooks/pre-commit"
+  if [ -x "$h" ]; then exec "$h" "$@"; fi
+  exit 0
+fi
+exit $rc
