@@ -2,6 +2,7 @@
 # Tests for the shift-left hooks. Uses a throwaway repo in /tmp. Safe to run again.
 set -u
 LOG="$HOME/.cache/shiftleft/setup/test.log"
+mkdir -p "$(dirname "$LOG")" || exit 1
 exec >"$LOG" 2>&1
 export PATH="$HOME/.local/bin:$PATH"
 

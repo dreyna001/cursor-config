@@ -2,6 +2,7 @@
 # Live test: a headless WSL Claude session writes a good and a bad file. The post-edit hook must flag only the bad one.
 set -u
 OUT="$HOME/.cache/shiftleft/setup"
+mkdir -p "$OUT" || exit 1
 exec >"$OUT/hooktest.log" 2>&1
 export PATH="$HOME/.local/bin:$PATH"
 echo "claude: $(command -v claude) / $(claude --version 2>&1)"
