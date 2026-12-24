@@ -50,6 +50,8 @@ For model-call, prompt/output-contract or embedding/indexing changes, apply [LLM
 
 For context-window sizing, conversation compaction, token counting or model capability changes, read [LLM context budgets](references/llm-context-budgets.md).
 
+For logging, audit records or traces of model calls, agent tool calls, retrieval, guard checks or human approvals, read [agent and LLM logging](references/agent-audit-logging.md).
+
 
 For frontend routes, browser history, deep links, or frontend/backend URL
 boundaries, read [URL routing](references/url-routing.md). For compact portals

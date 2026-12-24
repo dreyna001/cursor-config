@@ -94,7 +94,7 @@ When the workflow generates queries, rules, commands, or tool inputs:
 - cap time range, cost, result count, and execution time
 - reject placeholders, fake field names, and invented telemetry sources
 - suppress invalid query content instead of emitting partial nonsense
-- log enough metadata for audit and debugging
+- log each query, tool call, approval and guard verdict as [agent and LLM logging](../engineering-guidance/references/agent-audit-logging.md) requires
 
 ## Approval And Automation Rules
 

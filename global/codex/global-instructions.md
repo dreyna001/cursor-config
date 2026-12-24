@@ -29,6 +29,7 @@ Apply these standing rules. Follow linked guidance when its trigger applies. In 
 - Use local LLM inference only when the user explicitly requests it. This includes invoking an existing local model, starting a local model server and downloading model weights for a local run. An on-prem application test does not by itself authorize local inference.
 - If Bedrock credentials, model access or endpoint reachability block a run, report the specific blocker and continue applicable checks that require no live model. Do not switch to local inference as a fallback.
 - For application model calls, prompt assembly, conversation history or model selection, follow [LLM context budgets](skills/engineering-guidance/references/llm-context-budgets.md). Keep each application's numbers in its LLM runtime contract.
+- For logging of model calls, agent tool calls, retrieval, guard checks or approvals, follow [agent and LLM logging](skills/engineering-guidance/references/agent-audit-logging.md). Keep each application's retention, content-capture and alert values in its logging contract.
 
 ## Engineering routes
 
