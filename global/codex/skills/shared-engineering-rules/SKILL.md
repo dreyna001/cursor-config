@@ -29,6 +29,6 @@ Use these workflows when a source refers to a Cursor-specific skill.
 | security-code-review | review-security and the relevant language skill |
 | windows-agent-shell-fallback | Use the WSL shell in this installation. Consult the original for Windows-native work within scope. |
 
-The [original Cursor skills](references/cursor-skills/) preserve any
+The [original Cursor skills](../../../skills/) preserve any
 tool-specific detail needed when maintaining that integration. Actions require
 the current user's authorized scope.
