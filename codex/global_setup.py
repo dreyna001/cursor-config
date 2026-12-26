@@ -20,6 +20,14 @@ from typing import Any
 
 OWNER = "dreyna001/cursor-config"
 SOURCE_MANIFEST = "install-manifest.json"
+LINUX_ONLY_SKILLS = {
+    "asd-ste100",
+    "contextual-learning",
+    "grill-me",
+    "grilling",
+    "shared-engineering-rules",
+    "wizard",
+}
 INSTALLED_MANIFEST = "cursor-config-install-manifest.json"
 BACKUP_PARENT = "backups"
 BACKUP_PREFIX = "cursor-config-migration-"
@@ -117,7 +125,7 @@ def without_linux_learning(content: str) -> str:
 
 def platform_skills(metadata: dict[str, Any]) -> dict[str, Any]:
     return {name: value for name, value in metadata.items()
-            if name != "contextual-learning" or sys.platform.startswith("linux")}
+            if name not in LINUX_ONLY_SKILLS or sys.platform.startswith("linux")}
 
 
 def source_manifest_path(source_root: Path) -> Path:
@@ -132,7 +140,7 @@ def make_source_manifest(
         "owner": OWNER,
         "global_instructions": "global-instructions.md",
         "global_instructions_nonlinux": "global-instructions.nonlinux.md",
-        "linux_only_skills": sorted(set(skills) & {"contextual-learning"}),
+        "linux_only_skills": sorted(set(skills) & LINUX_ONLY_SKILLS),
         "skills_root": "skills",
         "skill_count": len(skills),
         "skills": sorted(skills),

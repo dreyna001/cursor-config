@@ -174,13 +174,18 @@ class GlobalSetupTests(unittest.TestCase):
             self.assertIn("Linux learning activation", (self.codex_home / "AGENTS.md").read_text())
             self.assertTrue(global_setup.verify_static(self.source, self.codex_home, self.agents_home)["valid"])
 
-    def test_nonlinux_excludes_learning_from_discovery_and_harness(self):
+    def test_nonlinux_excludes_wsl_skills_from_discovery_and_harness(self):
         self.learning_fixture()
+        self.add_skill("grill-me", "WSL plan-review entrypoint")
+        global_setup.write_source_manifest(self.source, apply=True)
+        manifest = global_setup.read_json(global_setup.source_manifest_path(self.source))
+        self.assertEqual(manifest["linux_only_skills"], ["contextual-learning", "grill-me"])
         for platform in ("win32", "darwin"):
             with self.subTest(platform=platform), patch.object(global_setup.sys, "platform", platform):
                 result = global_setup.install(self.source, self.codex_home, self.agents_home, apply=True)
                 self.assertEqual(result["skill_count"], 2)
                 self.assertFalse((self.agents_home / "skills/contextual-learning").exists())
+                self.assertFalse((self.agents_home / "skills/grill-me").exists())
                 text = (self.codex_home / "AGENTS.md").read_text()
                 self.assertNotIn("Linux learning activation", text)
                 self.assertIn("# Shared rules", text)

@@ -9,7 +9,7 @@ Local, deterministic checks that find problems before code leaves the workstatio
 | Syntax and lint | Each Claude file edit | Python `compile`, `node --check`, `bash -n`, JSON parse; project `ruff`, `eslint`, `tsc` when present | Claude receives the error and must fix it. |
 | Rule and skill sync | Each Windows Claude session start | `sync_to_windows.sh` | Nothing. It copies the WSL rules, skills and bridge files to Windows. |
 
-The matching agent rules are in the "Shift left" section of the personal WSL `~/.claude/CLAUDE.md`. The plan-review branches are in [grilling](../claude/skills/grilling/SKILL.md).
+The WSL Claude profile and [global Codex instructions](../codex/global-instructions.md) both carry the shift-left rules. The Git hook applies to commits from either agent. Codex runs the affected syntax and lint checks as part of its verification. The plan-review workflow has [Claude](../claude/skills/grilling/SKILL.md) and [Codex](../codex/skills/grilling/SKILL.md) entrypoints.
 
 ## Network use
 

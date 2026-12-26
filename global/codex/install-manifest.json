@@ -3,7 +3,12 @@
   "global_instructions_nonlinux": "global-instructions.nonlinux.md",
   "independent_nonlinux_instructions": true,
   "linux_only_skills": [
-    "contextual-learning"
+    "asd-ste100",
+    "contextual-learning",
+    "grill-me",
+    "grilling",
+    "shared-engineering-rules",
+    "wizard"
   ],
   "owner": "dreyna001/cursor-config",
   "runtime_entrypoints": {
@@ -12,10 +17,11 @@
     "skills": "$HOME/.agents/skills"
   },
   "schema_version": 1,
-  "skill_count": 61,
+  "skill_count": 66,
   "skills": [
     "agentic-security-workflows",
     "ai-use-case-delivery-framework",
+    "asd-ste100",
     "aws-architecture-diagram",
     "aws-deployment",
     "aws-elastic-beanstalk",
@@ -34,6 +40,8 @@
     "engineering-guidance",
     "evidence-field-mapping",
     "fastmcp",
+    "grill-me",
+    "grilling",
     "implement-python-feature",
     "incremental-implementation",
     "integration-scope-planning",
@@ -71,9 +79,11 @@
     "review-security",
     "security-best-practices",
     "self-explanatory-ui",
+    "shared-engineering-rules",
     "source-driven-development",
     "terraform-cloud-deployment-standard",
     "use-case-scope-review",
+    "wizard",
     "write-python-tests"
   ],
   "skills_root": "skills"
